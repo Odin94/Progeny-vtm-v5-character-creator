@@ -393,6 +393,7 @@ export default function CreatorPage() {
             <AppShell
                 padding="0"
                 header={{ height: 52 }}
+                data-focus-accent="red"
                 className={classes.root}
                 classNames={{
                     header: classes.header,

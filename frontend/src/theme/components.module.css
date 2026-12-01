@@ -118,6 +118,7 @@
 
 .input {
     color: var(--pg-ink);
+    caret-color: var(--input-bd-focus);
     transition:
         border-color var(--pg-dur-fast) var(--ease-out),
         box-shadow var(--pg-dur-fast) var(--ease-out),

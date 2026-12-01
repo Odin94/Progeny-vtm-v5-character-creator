@@ -142,7 +142,6 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                                 placeholder="Select your generation"
                                 aria-label="Generation"
                                 data={availableOptions}
-                                color="grape"
                                 size="md"
                                 allowDeselect={false}
                                 className={classes.select}

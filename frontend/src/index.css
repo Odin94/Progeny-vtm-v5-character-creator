@@ -70,7 +70,11 @@
 
     /* ---- Selection + focus ---------------------------------------------- */
     --pg-selection-bg: color-mix(in srgb, var(--mantine-primary-color-filled) 45%, transparent);
-    --pg-focus-ring: color-mix(in srgb, var(--mantine-primary-color-4) 60%, transparent);
+    --pg-focus-ring: color-mix(
+        in srgb,
+        var(--pg-surface-focus, var(--mantine-primary-color-4)) 60%,
+        transparent
+    );
 
     /* ---- Spacing (4px grid) --------------------------------------------- */
     --pg-space-1: 4px;
@@ -148,6 +152,11 @@
 
     /* Legacy (quoted value was never valid; kept so nothing referencing it breaks). */
     --text-color: var(--pg-ink-2);
+}
+
+/* Apply the surface's focus color to portalled dialogs as well as page content. */
+:root:has([data-focus-accent="red"]) {
+    --pg-surface-focus: var(--mantine-color-red-4);
 }
 
 @media (prefers-reduced-motion: reduce) {

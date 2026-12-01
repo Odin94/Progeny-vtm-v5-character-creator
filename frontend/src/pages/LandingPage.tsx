@@ -270,7 +270,7 @@ export default function LandingPage() {
     }
 
     return (
-        <div className="landing">
+        <div className="landing" data-focus-accent="red">
             <header className="landing__topbar">
                 <AppTopbar />
             </header>
