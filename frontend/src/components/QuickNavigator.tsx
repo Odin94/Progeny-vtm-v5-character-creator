@@ -45,6 +45,7 @@ const FEATURE_GUIDES = [
     { slug: "character-sheet", label: "Character sheet" },
     { slug: "account-and-multiple-characters", label: "Account & multiple characters" },
     { slug: "coteries", label: "Coteries & playing together" },
+    { slug: "homebrew", label: "Homebrew" },
     { slug: "credits-and-contact", label: "Credits & contact" }
 ] as const
 

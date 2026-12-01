@@ -15,6 +15,7 @@ import { Route as FeaturesCharacterCreationRouteImport } from './routes/features
 import { Route as FeaturesCharacterSheetRouteImport } from './routes/features.character-sheet'
 import { Route as FeaturesCoteriesRouteImport } from './routes/features.coteries'
 import { Route as FeaturesCreditsAndContactRouteImport } from './routes/features.credits-and-contact'
+import { Route as FeaturesHomebrewRouteImport } from './routes/features.homebrew'
 import { Route as HomebrewRouteImport } from './routes/homebrew'
 import { Route as HomebrewLibraryRouteImport } from './routes/homebrew.library'
 import { Route as HomebrewLibraryCollectionIdRouteImport } from './routes/homebrew.library.$collectionId'
@@ -63,6 +64,11 @@ const FeaturesCoteriesRoute = FeaturesCoteriesRouteImport.update({
 const FeaturesCreditsAndContactRoute = FeaturesCreditsAndContactRouteImport.update({
   id: '/features/credits-and-contact',
   path: '/features/credits-and-contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeaturesHomebrewRoute = FeaturesHomebrewRouteImport.update({
+  id: '/features/homebrew',
+  path: '/features/homebrew',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomebrewRoute = HomebrewRouteImport.update({
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/features/character-sheet': typeof FeaturesCharacterSheetRoute
   '/features/coteries': typeof FeaturesCoteriesRoute
   '/features/credits-and-contact': typeof FeaturesCreditsAndContactRoute
+  '/features/homebrew': typeof FeaturesHomebrewRoute
   '/sheet': typeof SheetRoute
   '/homebrew': typeof HomebrewRoute
   '/homebrew/library': typeof HomebrewLibraryRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/features/character-sheet': typeof FeaturesCharacterSheetRoute
   '/features/coteries': typeof FeaturesCoteriesRoute
   '/features/credits-and-contact': typeof FeaturesCreditsAndContactRoute
+  '/features/homebrew': typeof FeaturesHomebrewRoute
   '/sheet': typeof SheetRoute
   '/homebrew': typeof HomebrewRoute
   '/homebrew/library': typeof HomebrewLibraryRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/features/character-sheet': typeof FeaturesCharacterSheetRoute
   '/features/coteries': typeof FeaturesCoteriesRoute
   '/features/credits-and-contact': typeof FeaturesCreditsAndContactRoute
+  '/features/homebrew': typeof FeaturesHomebrewRoute
   '/sheet': typeof SheetRoute
   '/homebrew': typeof HomebrewRoute
   '/homebrew/library': typeof HomebrewLibraryRoute
@@ -171,10 +180,10 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/create' | '/features' | '/features/account-and-multiple-characters' | '/features/character-creation' | '/features/character-sheet' | '/features/coteries' | '/features/credits-and-contact' | '/homebrew' | '/homebrew/library' | '/homebrew/library/$collectionId' | '/homebrew/$collectionId' | '/me' | '/sheet' | '/coteries/$coterieId' | '/auth/callback' | '/admin'
+  fullPaths: '/' | '/create' | '/features' | '/features/account-and-multiple-characters' | '/features/character-creation' | '/features/character-sheet' | '/features/coteries' | '/features/credits-and-contact' | '/features/homebrew' | '/homebrew' | '/homebrew/library' | '/homebrew/library/$collectionId' | '/homebrew/$collectionId' | '/me' | '/sheet' | '/coteries/$coterieId' | '/auth/callback' | '/admin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/create' | '/features' | '/features/account-and-multiple-characters' | '/features/character-creation' | '/features/character-sheet' | '/features/coteries' | '/features/credits-and-contact' | '/homebrew' | '/homebrew/library' | '/homebrew/library/$collectionId' | '/homebrew/$collectionId' | '/me' | '/sheet' | '/coteries/$coterieId' | '/auth/callback' | '/admin'
-  id: '__root__' | '/' | '/create' | '/features' | '/features/account-and-multiple-characters' | '/features/character-creation' | '/features/character-sheet' | '/features/coteries' | '/features/credits-and-contact' | '/homebrew' | '/homebrew/library' | '/homebrew/library/$collectionId' | '/homebrew/$collectionId' | '/me' | '/sheet' | '/coteries/$coterieId' | '/auth/callback' | '/admin'
+  to: '/' | '/create' | '/features' | '/features/account-and-multiple-characters' | '/features/character-creation' | '/features/character-sheet' | '/features/coteries' | '/features/credits-and-contact' | '/features/homebrew' | '/homebrew' | '/homebrew/library' | '/homebrew/library/$collectionId' | '/homebrew/$collectionId' | '/me' | '/sheet' | '/coteries/$coterieId' | '/auth/callback' | '/admin'
+  id: '__root__' | '/' | '/create' | '/features' | '/features/account-and-multiple-characters' | '/features/character-creation' | '/features/character-sheet' | '/features/coteries' | '/features/credits-and-contact' | '/features/homebrew' | '/homebrew' | '/homebrew/library' | '/homebrew/library/$collectionId' | '/homebrew/$collectionId' | '/me' | '/sheet' | '/coteries/$coterieId' | '/auth/callback' | '/admin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -187,6 +196,7 @@ export interface RootRouteChildren {
   FeaturesCharacterSheetRoute: typeof FeaturesCharacterSheetRoute
   FeaturesCoteriesRoute: typeof FeaturesCoteriesRoute
   FeaturesCreditsAndContactRoute: typeof FeaturesCreditsAndContactRoute
+  FeaturesHomebrewRoute: typeof FeaturesHomebrewRoute
   SheetRoute: typeof SheetRoute
   HomebrewRoute: typeof HomebrewRoute
   HomebrewLibraryRoute: typeof HomebrewLibraryRoute
@@ -253,6 +263,13 @@ declare module '@tanstack/react-router' {
       path: '/features/credits-and-contact'
       fullPath: '/features/credits-and-contact'
       preLoaderRoute: typeof FeaturesCreditsAndContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features/homebrew': {
+      id: '/features/homebrew'
+      path: '/features/homebrew'
+      fullPath: '/features/homebrew'
+      preLoaderRoute: typeof FeaturesHomebrewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/homebrew': {
@@ -331,6 +348,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeaturesCharacterSheetRoute: FeaturesCharacterSheetRoute,
   FeaturesCoteriesRoute: FeaturesCoteriesRoute,
   FeaturesCreditsAndContactRoute: FeaturesCreditsAndContactRoute,
+  FeaturesHomebrewRoute: FeaturesHomebrewRoute,
   SheetRoute: SheetRoute,
   HomebrewRoute: HomebrewRoute,
   HomebrewLibraryRoute: HomebrewLibraryRoute,

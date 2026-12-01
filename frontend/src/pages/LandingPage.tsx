@@ -37,6 +37,7 @@ const GUIDE_CHAPTERS = [
     { to: "/features/character-sheet", title: "Character sheet" },
     { to: "/features/account-and-multiple-characters", title: "Account & multiple characters" },
     { to: "/features/coteries", title: "Coteries & playing together" },
+    { to: "/features/homebrew", title: "Homebrew" },
     { to: "/features/credits-and-contact", title: "Credits & contact" }
 ] as const
 

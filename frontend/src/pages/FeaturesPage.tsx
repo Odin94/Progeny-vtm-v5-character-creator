@@ -27,6 +27,17 @@ import modesImage from "~/assets/feature-docs-images/character-sheet/5modes.png"
 import healthWillpowerHungerImage from "~/assets/feature-docs-images/character-sheet/6health-wp-hunger.png"
 import menuImage from "~/assets/feature-docs-images/character-sheet/7menu.jpeg"
 import chatImage from "~/assets/feature-docs-images/character-sheet/8chat.png"
+import loresheetImage from "~/assets/feature-docs-images/character-creation/loresheets.jpeg"
+import diceSettingsImage from "~/assets/feature-docs-images/character-sheet/dice-settings.png"
+import entryNotesImage from "~/assets/feature-docs-images/character-sheet/entry-notes.png"
+import privateNotesImage from "~/assets/feature-docs-images/character-sheet/private-notes.png"
+import quickNavigatorImage from "~/assets/feature-docs-images/character-sheet/quick-navigator.png"
+import shareImage from "~/assets/feature-docs-images/account/share.png"
+import myHomebrewImage from "~/assets/feature-docs-images/homebrew/my-homebrew.jpeg"
+import loresheetEditorImage from "~/assets/feature-docs-images/homebrew/loresheet-editor.jpeg"
+import libraryImage from "~/assets/feature-docs-images/homebrew/library.jpeg"
+import libraryEntryImage from "~/assets/feature-docs-images/homebrew/library-entry.jpeg"
+import publishImage from "~/assets/feature-docs-images/homebrew/publish.png"
 import { CONTACT_LINKS } from "~/constants/contactLinks"
 import { useAuth } from "~/hooks/useAuth"
 import { trackFeatureGuideNavigationSelected } from "~/utils/analytics"
@@ -43,6 +54,7 @@ type FeaturePageId =
     | "character-sheet"
     | "account-and-multiple-characters"
     | "coteries"
+    | "homebrew"
     | "credits-and-contact"
 
 type FeaturePagePath = `/features/${FeaturePageId}`
@@ -76,7 +88,7 @@ const featurePages: FeaturePage[] = [
                             to create their character without constraints.
                         </Text>
                         <Text component="p">
-                            Simply click “Embrace a new Character” on the{" "}
+                            Simply click “Embrace a new character” on the{" "}
                             <Anchor component={Link} to="/">
                                 home page
                             </Anchor>{" "}
@@ -84,23 +96,50 @@ const featurePages: FeaturePage[] = [
                         </Text>
                         <FeatureImage
                             src={landingImage}
-                            alt="Progeny landing page with the Embrace a New Character button"
+                            alt="Home page with the Embrace a new character button"
                         />
                         <Text component="p">
-                            You can use the side bar to navigate between steps and change your mind
+                            You can use the sidebar to navigate between steps and change your mind
                             on previous entries, for example, change attributes after picking your
                             disciplines. Some choices will reset other choices. If you pick a
                             different clan, it will reset your chosen discipline as the new clan has
                             access to a different set of disciplines.
                         </Text>
                         <Text component="p">
-                            On the left you will see a live-updated overview of your character as
-                            you build it (not shown on small screens).
+                            On wider screens you will see an overview of your character on the left
+                            as you build it. On a smaller screen, tap the step bar to open the full
+                            list of steps.
                         </Text>
                         <FeatureImage
                             src={creatorImage}
                             alt="Progeny guided character creator with a character overview"
                         />
+                    </>
+                )
+            },
+            {
+                id: "loresheets",
+                title: "Picking loresheets",
+                content: (
+                    <>
+                        <Text component="p">
+                            In the Merits step, open the Loresheets tab and pick the one you want to
+                            use. You can search by name. Click anywhere on a tier to pick it, or
+                            click it again to unpick it. Its dots tell you how many points it uses
+                            from your merit or flaw budget.
+                        </Text>
+                        <FeatureImage
+                            src={loresheetImage}
+                            alt="Picking the Rebel Cell tier from a loresheet in the creator"
+                        />
+                        <Text component="p">
+                            If your Storyteller has written a loresheet for your chronicle, you can
+                            add it to a{" "}
+                            <Anchor component={Link} to="/features/homebrew">
+                                Homebrew collection
+                            </Anchor>{" "}
+                            so it shows up here as an option.
+                        </Text>
                     </>
                 )
             },
@@ -112,12 +151,13 @@ const featurePages: FeaturePage[] = [
                         <Text component="p">
                             By default, your character will be saved in your browser. This means
                             that clearing your browser data may delete your character. To keep your
-                            character safe, you can download it as a <code>.json</code> file, and
-                            re-import it later.
+                            character safe, click Save File to download it as a <code>.json</code>{" "}
+                            file. You can load it again from the creator sidebar or the sheet menu.
+                            Both places also let you drop the file into the file picker.
                         </Text>
                         <FeatureImage
                             src={importExportImage}
-                            alt="Progeny import and export options"
+                            alt="Loading a character file from the creator"
                         />
                         <Text component="p">
                             You can also sign up for a free account to save your character in the
@@ -126,8 +166,9 @@ const featurePages: FeaturePage[] = [
                         </Text>
                         <Text component="p">
                             If you want to use your character outside of Progeny, you can export it
-                            to Inconnu or Foundry VTT (WoD5E). You can find detailed instructions on
-                            the export page.
+                            to Inconnu or Foundry VTT (WoD5E). The last step of the creator has a
+                            print-ready PDF, your Progeny save file, and separate downloads for
+                            Foundry JSON, Inconnu JSON, and Inconnu Discord commands.
                         </Text>
                         <FeatureImage src={exportImage} alt="Progeny character export options" />
                     </>
@@ -156,17 +197,19 @@ const featurePages: FeaturePage[] = [
                 content: (
                     <>
                         <Text component="p">
-                            By clicking the dice button on the top right, you can open the dice roll
-                            modal. Here you can either free-roll a number of dice, or roll with a
-                            pool selected from your attributes, skills, and disciplines.
+                            Click the dice button at the top right of the sheet to open the roller.
+                            On the Custom tab, set the number of dice and click Roll Dice. You’ll
+                            see the dice land on the sheet and the result in the roller.
                         </Text>
                         <FeatureImage
                             src={rollDiceImage}
-                            alt="Character sheet dice rolling modal"
+                            alt="A 3D roll on the character sheet with its result in the dice roller"
                         />
                         <Text component="p">
-                            After a roll, you can click non-hunger dice to reroll them using
-                            willpower.
+                            After a roll, click up to three regular dice and then Reroll to spend
+                            one Willpower. Hunger dice can’t be rerolled this way. You can click
+                            Sort dice to line up the dice or Remove dice to clear them. Both options
+                            are also in the right-click menu on the 3D dice.
                         </Text>
                         <FeatureImage
                             src={rerollImage}
@@ -177,23 +220,44 @@ const featurePages: FeaturePage[] = [
                             Your hunger will be updated automatically.
                         </Text>
                         <Text component="p">
-                            While on the “Selected Pool” tab, you can click attributes, skills, or
-                            disciplines on your sheet to roll their value. The dice roller will
-                            automatically offer other modifiers that may apply, like Blood Surge,
-                            bonuses from merits, and bonuses from disciplines.
+                            To build a pool, click an attribute and then a skill, a Discipline, or
+                            another attribute on the sheet. The Selected pool tab will show the
+                            total and let you tick any modifiers that apply, such as a specialty,
+                            Blood Surge, or a bonus from a Merit or Discipline power.
                         </Text>
                         <FeatureImage
                             src={selectedPoolImage}
                             alt="Character sheet selected dice pool tab"
                         />
                         <Text component="p">
-                            The character sheet has quick-roll buttons for rouse checks next to your
-                            hunger, and for remorse checks next to your humanity.
+                            There are also quick-roll buttons next to Hunger and Humanity on the
+                            sheet for Rouse Checks and Remorse Tests.
                         </Text>
                         <FeatureImage
                             src={quickRollImage}
                             alt="Character sheet quick-roll controls"
                         />
+                    </>
+                )
+            },
+            {
+                id: "dice-settings",
+                title: "Dice settings",
+                content: (
+                    <>
+                        <Text component="p">
+                            If you want to change how the 3D dice are thrown, open Throw settings at
+                            the bottom of the roller. You can always go back to the original
+                            settings with Reset to default.
+                        </Text>
+                        <FeatureImage
+                            src={diceSettingsImage}
+                            alt="Throw settings in the 3D dice roller"
+                        />
+                        <Text component="p">
+                            If you prefer the old roller, open Dice rolling settings and switch on
+                            Use legacy dice roller. Progeny remembers your choice in this browser.
+                        </Text>
                     </>
                 )
             },
@@ -204,21 +268,19 @@ const featurePages: FeaturePage[] = [
                     <>
                         <FeatureImage src={modesImage} alt="Character sheet play mode selector" />
                         <Text component="p">
-                            While in play mode, you can only edit the dynamic parts of your
-                            character: taken damage on your health, willpower, humanity, and hunger.
-                            Health and willpower damage is filled from left to right. One click
-                            indicates superficial damage, two clicks indicate aggravated damage.
-                            Clicking again clears the damage. Humanity stains fill from right to
-                            left.
+                            In Play mode, you can track damage, Hunger, and Humanity stains during a
+                            session. Health and Willpower damage fill from left to right. Click a
+                            box to mark superficial damage, click it again for aggravated damage,
+                            and click again to clear it. Humanity stains fill from right to left.
                         </Text>
                         <FeatureImage
                             src={healthWillpowerHungerImage}
                             alt="Character sheet health, willpower, and hunger controls"
                         />
                         <Text component="p">
-                            In XP mode and Free edit mode you can change all aspects of your
-                            character. XP is spent automatically in XP mode, and you can’t spend
-                            more than you have.
+                            Use XP mode to buy upgrades. Progeny spends the XP for you and shows you
+                            why a pick is blocked if you can’t afford it. Use Free mode when you
+                            want to make changes without spending XP.
                         </Text>
                         <Text component="p">
                             Free edit mode lets you switch your clan bane to the alternative bane
@@ -229,6 +291,33 @@ const featurePages: FeaturePage[] = [
                             the text to leave an empty input box and confirm. You can’t manually
                             remove specialties that you got through predator types.
                         </Text>
+                    </>
+                )
+            },
+            {
+                id: "taking-notes",
+                title: "Taking notes",
+                content: (
+                    <>
+                        <Text component="p">
+                            If you want to remember something about a Discipline power, Merit, or
+                            Flaw, click the note icon on its card. The note saves as you type. You
+                            can add or edit it in Play, XP, and Free mode.
+                        </Text>
+                        <FeatureImage
+                            src={entryNotesImage}
+                            alt="Editing a custom note on the Compel power card"
+                        />
+                        <Text component="p">
+                            For longer notes, save your character to your account and click the
+                            Private Notes button next to the mode selector. Progeny saves your notes
+                            as you type. You can use Version history to go back to an earlier
+                            version. These notes are private, even if you share the character.
+                        </Text>
+                        <FeatureImage
+                            src={privateNotesImage}
+                            alt="Private notes editor for a saved character"
+                        />
                     </>
                 )
             },
@@ -257,18 +346,47 @@ const featurePages: FeaturePage[] = [
                 )
             },
             {
+                id: "quick-navigator",
+                title: "Quick navigator",
+                content: (
+                    <>
+                        <Text component="p">
+                            Press <kbd>⌘K</kbd> on a Mac or <kbd>Ctrl+K</kbd> on Windows or Linux to
+                            open the quick navigator. Start typing to find a page or a chapter of
+                            this guide. If you’re signed in, you can also find your coteries and
+                            Homebrew collections here.
+                        </Text>
+                        <Text component="p">
+                            Try searching for “export” to download the character you’re working on.
+                            You can save the PDF, Progeny JSON, or files for Foundry and Inconnu
+                            from here without opening the sheet menu.
+                        </Text>
+                        <FeatureImage
+                            src={quickNavigatorImage}
+                            alt="Quick navigator showing character export commands"
+                        />
+                    </>
+                )
+            },
+            {
                 id: "playing-online",
                 title: "Playing online",
                 content: (
                     <>
                         <Text component="p">
-                            You can create and join chats to play with friends online. These chat
-                            messages are not stored long-term and will be deleted after the chat was
-                            inactive for some time for privacy. By default, all your dice rolls are
-                            shared automatically in chat.
+                            Click the chat button on the sheet to create a session or join one. If
+                            you’re hosting, send your friends the session ID so they can join you.
+                            Your dice rolls are shared automatically while you’re connected. You can
+                            turn this off with Share my rolls in the chat.
                         </Text>
-                        <FeatureImage src={chatImage} alt="Character sheet chat" />
-                        <Text component="p">Using chat requires that you are signed in.</Text>
+                        <FeatureImage
+                            src={chatImage}
+                            alt="Create or join a chat from the character sheet"
+                        />
+                        <Text component="p">
+                            You need to be signed in to use chat. Messages are temporary and will be
+                            lost after the chat closes.
+                        </Text>
                     </>
                 )
             }
@@ -311,8 +429,8 @@ const featurePages: FeaturePage[] = [
                     <>
                         <List withPadding>
                             <List.Item>
-                                Give yourself a nickname to be displayed to other players you
-                                interact with on Progeny—this way your email address stays private.
+                                Under Profile, give yourself a nickname to display to other players
+                                on Progeny. This keeps your full email address private.
                             </List.Item>
                             <List.Item>
                                 If you don’t set a username, parts of your email address may be used
@@ -345,14 +463,19 @@ const featurePages: FeaturePage[] = [
                             alt="Account page character management"
                         />
                         <Text component="p">
-                            Loading a new character automatically saves your previous character, so
-                            you won’t lose your changes.
+                            If you switch characters with a browser draft open, Progeny can ask
+                            whether you want to save the draft first. Saved characters sync to your
+                            account as you edit them.
                         </Text>
                         <Text component="p">
-                            You can also share your characters with other players by their nickname.
-                            Those players will be able to see your character and any changes you
-                            make to it, but they won’t be able to make edits to your character.
+                            To share a saved character, open its actions menu and choose Share.
+                            Enter your friend’s Progeny nickname. They’ll be able to open your sheet
+                            and see your changes. You’ll still be the only one who can edit it.
                         </Text>
+                        <FeatureImage
+                            src={shareImage}
+                            alt="Sharing a saved character by nickname"
+                        />
                     </>
                 )
             },
@@ -388,7 +511,12 @@ const featurePages: FeaturePage[] = [
                             live summary and updates of their characters. Everyone can see the
                             current level of health, hunger, and willpower of all characters.
                         </Text>
-                        <FeatureImage src={coteriesImage} alt="Account page coterie management" />
+                        <FeatureImage src={coteriesImage} alt="Coteries tab on the account page" />
+                        <Text component="p">
+                            Open your coterie and click Invite player to get a link for a friend.
+                            Once they’ve joined, they can add a character from the Coteries tab on
+                            their account page.
+                        </Text>
                         <Text component="p">
                             Coteries come with a coterie-specific chat that all members can join at
                             any time. This chat works like any other chat on Progeny: auto-shared
@@ -414,6 +542,120 @@ const featurePages: FeaturePage[] = [
                             src={coterieDetailsImage}
                             alt="Coterie details page with character summaries and chat"
                         />
+                    </>
+                )
+            }
+        ]
+    },
+    {
+        id: "homebrew",
+        title: "Homebrew",
+        path: "/features/homebrew",
+        intro: (
+            <Text component="p">
+                If your chronicle uses rules you wrote yourself, you can keep them together in a{" "}
+                <Anchor component={Link} to="/homebrew">
+                    Homebrew collection
+                </Anchor>
+                . You can use your own collections or copy one from the Community Library.
+            </Text>
+        ),
+        sections: [
+            {
+                id: "creating-a-collection",
+                title: "Creating a collection",
+                content: (
+                    <>
+                        <Text component="p">
+                            Sign in, open My Homebrew, and click New collection. Give it a name and
+                            click Create collection. You can then pick a type under Rules and click
+                            Add rule. For example, pick Loresheet to fill in its name and the
+                            description for each level.
+                        </Text>
+                        <FeatureImage
+                            src={loresheetEditorImage}
+                            alt="Editing a homebrew loresheet with the preview open"
+                        />
+                        <Text component="p">
+                            You can see what the rule looks like in the preview as you write it.
+                            Save the rule when you’re done, then click Save changes on the
+                            collection page.
+                        </Text>
+                    </>
+                )
+            },
+            {
+                id: "using-a-collection",
+                title: "Using a collection",
+                content: (
+                    <>
+                        <Text component="p">
+                            On My Homebrew, switch on Enable for all my characters to use the
+                            collection with your own characters. You’ll find its rules alongside the
+                            other options in the creator and on the sheet. Merits and Flaws from a
+                            collection show up under Homebrew in the creator.
+                        </Text>
+                        <FeatureImage
+                            src={myHomebrewImage}
+                            alt="My Homebrew with a collection enabled for all characters"
+                        />
+                        <Text component="p">
+                            If you run a coterie, open its actions menu from the Coteries tab and
+                            choose Manage Homebrew. Pick the collections you want everyone in the
+                            coterie to be able to use.
+                        </Text>
+                    </>
+                )
+            },
+            {
+                id: "community-library",
+                title: "Browsing the Community Library",
+                content: (
+                    <>
+                        <Text component="p">
+                            You can browse the public{" "}
+                            <Anchor component={Link} to="/homebrew/library">
+                                Community Library
+                            </Anchor>{" "}
+                            without signing in. Search by collection name, author, or tag, or filter
+                            by what the collection contains.
+                        </Text>
+                        <FeatureImage
+                            src={libraryImage}
+                            alt="Community Library search with published homebrew collections"
+                        />
+                        <Text component="p">
+                            Open a collection to read its rules. If you want to use or change it,
+                            sign in and click Copy to my account. You get your own editable copy in
+                            My Homebrew.
+                        </Text>
+                        <FeatureImage
+                            src={libraryEntryImage}
+                            alt="A published collection with the Copy to my account button"
+                        />
+                    </>
+                )
+            },
+            {
+                id: "publishing-a-collection",
+                title: "Publishing a collection",
+                content: (
+                    <>
+                        <Text component="p">
+                            To share a collection in the Community Library, click Request to publish
+                            and choose the collection you want to submit. Only submit rules you
+                            wrote or have permission to share.
+                        </Text>
+                        <FeatureImage
+                            src={publishImage}
+                            alt="Community Library form for submitting a collection for review"
+                        />
+                        <Text component="p">
+                            Progeny submits a copy of the collection as it is now for review. If you
+                            edit it later, submit it again to update the public version. The last
+                            approved version stays in the library while the update is being
+                            reviewed. You can check the status under Your publication requests.
+                        </Text>
                     </>
                 )
             }
@@ -743,6 +985,15 @@ export default function FeaturesPage({ pageId }: FeaturesPageProps) {
                 rightSection={<IconArrowUpRight size={16} />}
             >
                 Open character sheet
+            </Button>
+        ) : pageId === "homebrew" ? (
+            <Button
+                variant="default"
+                component={Link}
+                to="/homebrew"
+                rightSection={<IconArrowUpRight size={16} />}
+            >
+                Open Homebrew
             </Button>
         ) : showsAccountAction && isAuthenticated ? (
             <Button
