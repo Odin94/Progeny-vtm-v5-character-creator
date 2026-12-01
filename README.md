@@ -32,6 +32,13 @@ pnpm start
 
 * (optional) create `frontend/.env` file and enter environment variables like `VITE_VARIABLE_NAME = 'some value'`
 
+### Translation catalogs
+
+The app starts in English. From `frontend/`, run `pnpm run i18n:extract` after marking UI text
+with Lingui macros. Commit the updated `src/locales/{en,de,fr}/messages.po` catalogs. Translators
+fill the `msgstr` fields in the German and French catalogs. English supplies the fallback for
+missing translations.
+
 ### Backend
 ```bash
 cd backend

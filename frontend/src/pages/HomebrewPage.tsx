@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Button, Switch, Tooltip } from "@mantine/core"
 import {
     IconBook2,
@@ -60,9 +61,9 @@ const HomebrewPage = () => {
 
     const header = (
         <PageHeader
-            title="My Homebrew"
+            title={t`My Homebrew`}
             icon={<IconBook2 size={30} stroke={1.5} />}
-            description="Build original rules collections and enable them for your coteries."
+            description={t`Build original rules collections and enable them for your coteries.`}
             actions={
                 isAuthenticated ? (
                     <>
@@ -72,10 +73,10 @@ const HomebrewPage = () => {
                             variant="default"
                             leftSection={<IconBooks size={17} />}
                         >
-                            Community Library
+                            {t`Community Library`}
                         </Button>
                         <Button onClick={createCollection} leftSection={<IconPlus size={17} />}>
-                            New collection
+                            {t`New collection`}
                         </Button>
                     </>
                 ) : null
@@ -99,15 +100,15 @@ const HomebrewPage = () => {
                 <Panel tone="ornate" p={0}>
                     <EmptyState
                         icon={<IconBook2 size={26} stroke={1.5} />}
-                        title="Sign in to create Homebrew"
-                        description="Write Disciplines, Merits, Loresheets and more for your chronicle."
+                        title={t`Sign in to create Homebrew`}
+                        description={t`Write Disciplines, Merits, Loresheets and more for your chronicle.`}
                         actions={
                             <>
                                 <Button onClick={signIn} loading={isSigningIn}>
-                                    Sign in
+                                    {t`Sign in`}
                                 </Button>
                                 <Button component={Link} to="/homebrew/library" variant="default">
-                                    Browse the public library
+                                    {t`Browse the public library`}
                                 </Button>
                             </>
                         }
@@ -127,15 +128,15 @@ const HomebrewPage = () => {
         contextMenu.open(event, [
             {
                 key: "open",
-                label: "Open collection",
+                label: t`Open collection`,
                 icon: <IconExternalLink size={14} />,
                 onClick: () => openCollection(collection.id)
             },
             {
                 key: "toggle",
                 label: collection.enabledForAccount
-                    ? "Disable for my characters"
-                    : "Enable for all my characters",
+                    ? t`Disable for my characters`
+                    : t`Enable for all my characters`,
                 icon: collection.enabledForAccount ? (
                     <IconToggleLeft size={14} />
                 ) : (
@@ -147,7 +148,7 @@ const HomebrewPage = () => {
             { type: "divider", key: "divider" },
             {
                 key: "delete",
-                label: "Delete…",
+                label: t`Delete…`,
                 color: "red",
                 icon: <IconTrash size={14} />,
                 onClick: () => setDeleteTarget(collection)
@@ -164,7 +165,7 @@ const HomebrewPage = () => {
                 <Panel tone="inset" p={0}>
                     <EmptyState
                         compact
-                        title="Could not load your collections"
+                        title={t`Could not load your collections`}
                         description={collectionsError.message}
                         actions={
                             <Button
@@ -173,7 +174,7 @@ const HomebrewPage = () => {
                                 loading={isRefetching}
                                 onClick={() => refetch()}
                             >
-                                Try again
+                                {t`Try again`}
                             </Button>
                         }
                     />
@@ -182,15 +183,15 @@ const HomebrewPage = () => {
                 <Panel tone="ornate" p={0}>
                     <EmptyState
                         icon={<IconBook2 size={26} stroke={1.5} />}
-                        title="Your workbench is empty."
-                        description="Start a collection for your Disciplines, Powers, Loresheets, Merits, Flaws, and Clans."
+                        title={t`Your workbench is empty.`}
+                        description={t`Start a collection for your Disciplines, Powers, Loresheets, Merits, Flaws, and Clans.`}
                         actions={
                             <>
                                 <Button onClick={createCollection}>
-                                    Create your first collection
+                                    {t`Create your first collection`}
                                 </Button>
                                 <Button component={Link} to="/homebrew/library" variant="default">
-                                    Browse the library
+                                    {t`Browse the library`}
                                 </Button>
                             </>
                         }
@@ -290,7 +291,7 @@ const HomebrewPage = () => {
                         onSuccess: () => setDeleteTarget(null)
                     })
                 }}
-                title="Delete Homebrew Collection"
+                title={t`Delete Homebrew Collection`}
                 body={
                     <>
                         This removes <strong>{deleteTarget?.name}</strong> from every coterie.

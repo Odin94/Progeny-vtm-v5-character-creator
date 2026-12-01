@@ -1,4 +1,5 @@
 import { defineConfig } from "vite"
+import { lingui } from "@lingui/vite-plugin"
 import react from "@vitejs/plugin-react"
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer"
 
@@ -35,6 +36,12 @@ export default defineConfig({
         }
     },
     plugins: [
+        lingui({
+            cwd: __dirname,
+            macroTransform: true,
+            failOnMissing: true,
+            failOnCompileError: true
+        }),
         react({
             jsxImportSource: "@emotion/react",
             babel: {

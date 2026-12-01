@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { downloadVttCharacter, type VttDownloadFormat } from "../vttDownloads"
 import { useDisclosure } from "@mantine/hooks"
 import {
@@ -85,14 +86,15 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
     }
 
     const charName = character.name?.trim() || ""
-    const displayTitle = charName || "Your Kindred Awaits"
+    const displayTitle = charName || t`Your Kindred Awaits`
     const clanLogo = character.clan ? clans[character.clan as ClanName]?.logo : undefined
     const clanName = character.homebrewClan?.name ?? character.clan
+    const sireName = character.sire?.trim()
     const lineage = [
         clanName || null,
         character.generation ? `${ordinal(character.generation)} generation` : null,
         character.predatorType.name || null,
-        character.sire?.trim() ? `Childe of ${character.sire.trim()}` : null
+        sireName ? t`Childe of ${sireName}` : null
     ].filter((part): part is string => Boolean(part))
 
     const reveal = (delay: number) => ({
@@ -156,17 +158,17 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
         pdfStage === "loading" ? (
             <>
                 <Dots filled={1} total={2} />
-                Loading the sheet…
+                {t`Loading the sheet…`}
             </>
         ) : pdfStage === "filling" ? (
             <>
                 <Dots filled={2} total={2} />
-                Filling in {charName || "your character"}…
+                {charName ? t`Filling in ${charName}…` : t`Filling in your character…`}
             </>
         ) : pdfStage === "done" ? (
-            "PDF ready"
+            t`PDF ready`
         ) : (
-            "Print-ready character sheet"
+            t`Print-ready character sheet`
         )
 
     return (
@@ -184,7 +186,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                 <div style={generatorScrollableContentStyle}>
                     <div className={classes.page}>
                         <motion.header className={classes.hero} {...reveal(0)}>
-                            <span className="pg-eyebrow">Character complete</span>
+                            <span className="pg-eyebrow">{t`Character complete`}</span>
                             <span className={classes.sigil} aria-hidden="true">
                                 {clanLogo ? (
                                     <span
@@ -208,18 +210,18 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                             ) : null}
                             <p className={classes.saved}>
                                 <IconCheck size={14} stroke={2.2} />
-                                Saved in this browser.
+                                {t`Saved in this browser.`}
                             </p>
                         </motion.header>
 
                         <motion.div className={classes.groups} {...reveal(0.06)}>
                             <section className={classes.group}>
-                                <SectionHeader title="Take it to the table" />
+                                <SectionHeader title={t`Take it to the table`} />
                                 <ActionCard
                                     primary
                                     icon={<IconBook size={20} stroke={1.7} />}
-                                    label="Character Sheet"
-                                    description="Play this character right away"
+                                    label={t`Character Sheet`}
+                                    description={t`Play this character right away`}
                                     onClick={handleCharacterSheet}
                                 />
                                 <ActionCard
@@ -231,7 +233,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                                             <IconFileText size={20} stroke={1.7} />
                                         )
                                     }
-                                    label="Download PDF"
+                                    label={t`Download PDF`}
                                     description={pdfDescription}
                                     state={pdfStage === "done" ? "done" : undefined}
                                     busy={pdfBusy}
@@ -245,11 +247,11 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                                             <IconDownload size={20} stroke={1.7} />
                                         )
                                     }
-                                    label="Save File"
+                                    label={t`Save File`}
                                     description={
                                         jsonDone
-                                            ? "Save file ready"
-                                            : "JSON save file to load later"
+                                            ? t`Save file ready`
+                                            : t`JSON save file to load later`
                                     }
                                     state={jsonDone ? "done" : undefined}
                                     onClick={handleDownloadJSON}
@@ -257,7 +259,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                             </section>
 
                             <section className={classes.group}>
-                                <SectionHeader title="Export to other tools" />
+                                <SectionHeader title={t`Export to other tools`} />
                                 <ExportList
                                     character={character}
                                     setDownloadError={setDownloadError}
@@ -269,7 +271,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                             <Alert
                                 icon={<IconAlertCircle size="1rem" />}
                                 color="red"
-                                title="The download didn't work"
+                                title={t`The download didn't work`}
                                 withCloseButton
                                 onClose={() => setDownloadError(undefined)}
                             >
@@ -286,12 +288,12 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                                         </span>
                                         <div>
                                             <p className={classes.accountTitle}>
-                                                Create a free account
+                                                {t`Create a free account`}
                                             </p>
                                             <ul className={classes.accountList}>
-                                                <li>Manage multiple characters in the cloud</li>
-                                                <li>Run play sessions online</li>
-                                                <li>Share your characters with your friends</li>
+                                                <li>{t`Manage multiple characters in the cloud`}</li>
+                                                <li>{t`Run play sessions online`}</li>
+                                                <li>{t`Share your characters with your friends`}</li>
                                             </ul>
                                         </div>
                                         <Button
@@ -300,7 +302,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                                             leftSection={<IconUserPlus size={16} stroke={1.8} />}
                                             onClick={signIn}
                                         >
-                                            Create Account
+                                            {t`Create Account`}
                                         </Button>
                                     </div>
                                 </Panel>
@@ -313,7 +315,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                                 leftSection={<IconHelpHexagon size={16} stroke={1.7} />}
                                 onClick={handleOpenFeatures}
                             >
-                                Feature Guide
+                                {t`Feature Guide`}
                             </Button>
                             {hasAnalyticsConsent ? (
                                 <Button
@@ -321,7 +323,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                                     leftSection={<IconMessageCircle size={16} stroke={1.7} />}
                                     onClick={handleOpenSupport}
                                 >
-                                    Feedback & support
+                                    {t`Feedback & support`}
                                 </Button>
                             ) : (
                                 <Button
@@ -329,7 +331,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                                     leftSection={<IconCookie size={16} stroke={1.7} />}
                                     onClick={openCookiePreferences}
                                 >
-                                    Cookie preferences
+                                    {t`Cookie preferences`}
                                 </Button>
                             )}
                             <Button
@@ -338,7 +340,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                                 leftSection={<IconTrash size={15} stroke={1.7} />}
                                 onClick={openResetModal}
                             >
-                                Reset character
+                                {t`Reset character`}
                             </Button>
                         </div>
 

@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core"
+import { msg, t } from "@lingui/core/macro"
 import { notifications } from "@mantine/notifications"
 import {
     createSpotlight,
@@ -41,42 +43,42 @@ export const [quickNavigatorStore, quickNavigator] = createSpotlight()
 const ICON = { size: 18, stroke: 1.6 } as const
 
 const FEATURE_GUIDES = [
-    { slug: "character-creation", label: "Character creation" },
-    { slug: "character-sheet", label: "Character sheet" },
-    { slug: "account-and-multiple-characters", label: "Account & multiple characters" },
-    { slug: "coteries", label: "Coteries & playing together" },
-    { slug: "homebrew", label: "Homebrew" },
-    { slug: "credits-and-contact", label: "Credits & contact" }
+    { slug: "character-creation", label: msg`Character creation` },
+    { slug: "character-sheet", label: msg`Character sheet` },
+    { slug: "account-and-multiple-characters", label: msg`Account & multiple characters` },
+    { slug: "coteries", label: msg`Coteries & playing together` },
+    { slug: "homebrew", label: msg`Homebrew` },
+    { slug: "credits-and-contact", label: msg`Credits & contact` }
 ] as const
 
 const EXPORT_ACTIONS = [
     {
         format: "pdf",
-        label: "Download PDF",
+        label: msg`Download PDF`,
         keywords: ["export", "print", "character sheet", "blank sheet"],
         icon: IconFileTypePdf
     },
     {
         format: "progeny-json",
-        label: "Download character JSON",
+        label: msg`Download character JSON`,
         keywords: ["save file", "backup", "export json", "native json", "json download"],
         icon: IconDownload
     },
     {
         format: "foundry-json",
-        label: "Export Foundry VTT JSON",
+        label: msg`Export Foundry VTT JSON`,
         keywords: ["download", "file", "foundry json", "vtt export"],
         icon: IconDeviceGamepad2
     },
     {
         format: "inconnu-json",
-        label: "Export Inconnu JSON",
+        label: msg`Export Inconnu JSON`,
         keywords: ["download", "discord", "file", "inconnu export"],
         icon: IconBrandDiscord
     },
     {
         format: "inconnu-commands",
-        label: "Download Inconnu Discord commands",
+        label: msg`Download Inconnu Discord commands`,
         keywords: ["export", "bot", "discord text", "command export"],
         icon: IconBrandDiscord
     }
@@ -90,8 +92,8 @@ const exportCharacter = async (format: VttDownloadFormat | "pdf" | "progeny-json
         const result = stored ? characterIntake.read(stored, "local-storage") : null
         if (result && !result.success) {
             notifications.show({
-                title: "Could not export character",
-                message: "Open the character creator to recover this draft.",
+                title: t`Could not export character`,
+                message: t`Open the character creator to recover this draft.`,
                 color: "red"
             })
             return
@@ -104,8 +106,8 @@ const exportCharacter = async (format: VttDownloadFormat | "pdf" | "progeny-json
             isCharacterEmpty(character)
         ) {
             notifications.show({
-                title: "No character to export",
-                message: "Create or load a character first."
+                title: t`No character to export`,
+                message: t`Create or load a character first.`
             })
             return
         }
@@ -124,8 +126,8 @@ const exportCharacter = async (format: VttDownloadFormat | "pdf" | "progeny-json
     } catch (error) {
         console.error(error)
         notifications.show({
-            title: "Could not export character",
-            message: "Try the download again.",
+            title: t`Could not export character`,
+            message: t`Try the download again.`,
             color: "red"
         })
     }
@@ -153,23 +155,23 @@ export const QuickNavigator = () => {
         const pages: SpotlightActionData[] = [
             {
                 id: "home",
-                label: "Home",
-                description: "Landing page",
+                label: t`Home`,
+                description: t`Landing page`,
                 leftSection: <IconHome {...ICON} />,
                 onClick: go("/")
             },
             {
                 id: "create",
-                label: "Character creator",
-                description: "Guided step-by-step creation",
+                label: t`Character creator`,
+                description: t`Guided step-by-step creation`,
                 keywords: ["generator", "new", "create", "wizard"],
                 leftSection: <IconDroplet {...ICON} />,
                 onClick: go("/create")
             },
             {
                 id: "sheet",
-                label: "Character sheet",
-                description: "Play, track damage, roll dice",
+                label: t`Character sheet`,
+                description: t`Play, track damage, roll dice`,
                 keywords: ["play", "dice", "roll"],
                 leftSection: <IconNotebook {...ICON} />,
                 onClick: go("/sheet")
@@ -177,31 +179,31 @@ export const QuickNavigator = () => {
             isAuthenticated
                 ? {
                       id: "account",
-                      label: "Account",
-                      description: "Characters, coteries and settings",
+                      label: t`Account`,
+                      description: t`Characters, coteries and settings`,
                       keywords: ["me", "profile", "characters"],
                       leftSection: <IconUserCircle {...ICON} />,
                       onClick: go("/me")
                   }
                 : {
                       id: "sign-in",
-                      label: "Sign in",
-                      description: "Save characters and join coteries",
+                      label: t`Sign in`,
+                      description: t`Save characters and join coteries`,
                       keywords: ["login", "account"],
                       leftSection: <IconLogin2 {...ICON} />,
                       onClick: () => signIn()
                   },
             {
                 id: "homebrew",
-                label: "My homebrew",
-                description: "Author custom rules and collections",
+                label: t`My homebrew`,
+                description: t`Author custom rules and collections`,
                 leftSection: <IconBook2 {...ICON} />,
                 onClick: go("/homebrew")
             },
             {
                 id: "homebrew-library",
-                label: "Homebrew library",
-                description: "Browse community collections",
+                label: t`Homebrew library`,
+                description: t`Browse community collections`,
                 keywords: ["community", "public", "browse"],
                 leftSection: <IconBooks {...ICON} />,
                 onClick: go("/homebrew/library")
@@ -210,7 +212,7 @@ export const QuickNavigator = () => {
                 ? [
                       {
                           id: "admin",
-                          label: "Admin",
+                          label: t`Admin`,
                           leftSection: <IconUserShield {...ICON} />,
                           onClick: go("/admin")
                       }
@@ -218,7 +220,7 @@ export const QuickNavigator = () => {
                 : []),
             {
                 id: "cookies",
-                label: "Cookie preferences",
+                label: t`Cookie preferences`,
                 keywords: ["privacy", "analytics", "consent"],
                 leftSection: <IconCookie {...ICON} />,
                 onClick: () => openCookiePreferences()
@@ -226,12 +228,12 @@ export const QuickNavigator = () => {
         ]
 
         const groups: SpotlightActionGroupData[] = [
-            { group: "Pages", actions: pages },
+            { group: t`Pages`, actions: pages },
             {
-                group: "Character exports",
+                group: t`Character exports`,
                 actions: EXPORT_ACTIONS.map(({ format, label, keywords, icon: ExportIcon }) => ({
                     id: `download-${format}`,
-                    label,
+                    label: i18n._(label),
                     keywords: [...keywords],
                     leftSection: <ExportIcon {...ICON} />,
                     onClick: () => void exportCharacter(format)
@@ -241,7 +243,7 @@ export const QuickNavigator = () => {
 
         if (coteries?.length) {
             groups.push({
-                group: "Coteries",
+                group: t`Coteries`,
                 actions: coteries.map((coterie) => ({
                     id: `coterie-${coterie.id}`,
                     label: coterie.name,
@@ -254,7 +256,7 @@ export const QuickNavigator = () => {
 
         if (collections?.length) {
             groups.push({
-                group: "Homebrew collections",
+                group: t`Homebrew collections`,
                 actions: collections.map((collection) => ({
                     id: `homebrew-${collection.id}`,
                     label: collection.name,
@@ -267,10 +269,10 @@ export const QuickNavigator = () => {
         }
 
         groups.push({
-            group: "Guide",
+            group: t`Guide`,
             actions: FEATURE_GUIDES.map((guide) => ({
                 id: `guide-${guide.slug}`,
-                label: guide.label,
+                label: i18n._(guide.label),
                 keywords: ["features", "help", "guide"],
                 leftSection: <IconInfoCircle {...ICON} />,
                 onClick: go(`/features/${guide.slug}`)
@@ -285,7 +287,7 @@ export const QuickNavigator = () => {
             store={quickNavigatorStore}
             actions={actions}
             shortcut={["mod + K"]}
-            nothingFound="No matches"
+            nothingFound={t`No matches`}
             highlightQuery
             limit={40}
             scrollable
@@ -305,8 +307,8 @@ export const QuickNavigator = () => {
             }}
             searchProps={{
                 leftSection: <IconSearch size={18} stroke={1.6} />,
-                placeholder: "Jump to a page or export…",
-                "aria-label": "Search pages and exports"
+                placeholder: t`Jump to a page or export…`,
+                "aria-label": t`Search pages and exports`
             }}
         />
     )

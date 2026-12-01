@@ -13,8 +13,10 @@ import "@mantine/notifications/styles.css"
 import "@mantine/spotlight/styles.css"
 import React from "react"
 import ReactDOM from "react-dom/client"
+import { I18nProvider } from "@lingui/react"
 import { RouterProvider, createRouter } from "@tanstack/react-router"
 import "./index.css"
+import { i18n } from "./i18n"
 import { routeTree } from "./routeTree.gen"
 import "./components/HomebrewFormControls.css"
 import RenderProfiler from "./components/RenderProfiler"
@@ -35,9 +37,11 @@ const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement)
 
 root.render(
     <React.StrictMode>
-        <RenderProfiler id="Router">
-            <RouterProvider router={router} />
-        </RenderProfiler>
+        <I18nProvider i18n={i18n}>
+            <RenderProfiler id="Router">
+                <RouterProvider router={router} />
+            </RenderProfiler>
+        </I18nProvider>
     </React.StrictMode>
 )
 

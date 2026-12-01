@@ -6,6 +6,7 @@
     "scripts": {
         "start": "vite",
         "dev": "vite",
+        "i18n:extract": "lingui extract",
         "build": "vite build && posthog-cli --dotenv-file .env sourcemap inject --directory ./build --exclude '**/VtM5e_ENG_CharacterSheet_2pMINI_noTxtRichFields-*' && posthog-cli --dotenv-file .env sourcemap upload --directory ./build --exclude '**/VtM5e_ENG_CharacterSheet_2pMINI_noTxtRichFields-*' --release-name progeny-vtm-v5-character-generator --delete-after",
         "serve": "vite preview",
         "lint": "oxlint src",
@@ -32,6 +33,8 @@
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.3.1",
         "@jridgewell/trace-mapping": "^0.3.31",
+        "@lingui/core": "^6.12.0",
+        "@lingui/react": "^6.12.0",
         "@mantine/colors-generator": "^9.2.1",
         "@mantine/core": "^9.2.1",
         "@mantine/emotion": "^9.2.1",
@@ -65,6 +68,8 @@
         "zustand": "^5.0.13"
     },
     "devDependencies": {
+        "@lingui/cli": "^6.12.0",
+        "@lingui/vite-plugin": "^6.12.0",
         "@playwright/test": "^1.60.0",
         "@posthog/cli": "^0.7.34",
         "@testing-library/dom": "^10.4.1",

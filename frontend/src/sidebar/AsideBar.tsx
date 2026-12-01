@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core"
+import { t } from "@lingui/core/macro"
 import { ScrollArea, Tooltip, UnstyledButton } from "@mantine/core"
 import { IconCheck, IconLock } from "@tabler/icons-react"
 import { Character } from "../data/Character"
@@ -76,7 +78,7 @@ const AsideBar = ({ selectedStep, setSelectedStep, character }: AsideBarProps) =
     return (
         <nav
             className={`${classes.root} ${compact ? classes.compact : ""}`}
-            aria-label="Character creation steps"
+            aria-label={t`Character creation steps`}
         >
             <div className={classes.head}>
                 <div className={classes.progressText}>
@@ -139,7 +141,7 @@ const AsideBar = ({ selectedStep, setSelectedStep, character }: AsideBarProps) =
                                     </span>
                                 </span>
                                 <span className={classes.text}>
-                                    <span className={classes.label}>{step.label}</span>
+                                    <span className={classes.label}>{i18n._(step.label)}</span>
                                     {summary && (isCompleted || isCurrent) ? (
                                         <span className={classes.meta}>{summary}</span>
                                     ) : null}
@@ -152,7 +154,10 @@ const AsideBar = ({ selectedStep, setSelectedStep, character }: AsideBarProps) =
                                 {isAccessible ? (
                                     button
                                 ) : (
-                                    <Tooltip label="Finish the earlier steps first" position="left">
+                                    <Tooltip
+                                        label={t`Finish the earlier steps first`}
+                                        position="left"
+                                    >
                                         <span className={classes.stepTooltipTarget} tabIndex={0}>
                                             {button}
                                         </span>

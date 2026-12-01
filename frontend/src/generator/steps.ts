@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { Character, containsBloodSorcery } from "~/data/Character"
 import { canAccessOblivionCeremonies } from "~/data/Ceremonies"
 
@@ -29,23 +31,23 @@ export type GeneratorStepId =
 
 export type GeneratorStep = {
     id: GeneratorStepId
-    label: string
+    label: MessageDescriptor
     progressKey?: GeneratorProgressKey
 }
 
 const allGeneratorSteps: GeneratorStep[] = [
-    { id: "clan", label: "Clan", progressKey: "clan" },
-    { id: "attributes", label: "Attributes", progressKey: "attributes" },
-    { id: "skills", label: "Skills", progressKey: "skills" },
-    { id: "generation", label: "Generation", progressKey: "generation" },
-    { id: "predator-type", label: "Predator Type", progressKey: "predatorType" },
-    { id: "basics", label: "Basics", progressKey: "name" },
-    { id: "disciplines", label: "Disciplines", progressKey: "disciplines" },
-    { id: "rituals", label: "Rituals" },
-    { id: "ceremonies", label: "Ceremonies" },
-    { id: "touchstones", label: "Touchstones", progressKey: "touchstones" },
-    { id: "merits", label: "Merits", progressKey: "merits" },
-    { id: "final", label: "Final" }
+    { id: "clan", label: msg`Clan`, progressKey: "clan" },
+    { id: "attributes", label: msg`Attributes`, progressKey: "attributes" },
+    { id: "skills", label: msg`Skills`, progressKey: "skills" },
+    { id: "generation", label: msg`Generation`, progressKey: "generation" },
+    { id: "predator-type", label: msg`Predator Type`, progressKey: "predatorType" },
+    { id: "basics", label: msg`Basics`, progressKey: "name" },
+    { id: "disciplines", label: msg`Disciplines`, progressKey: "disciplines" },
+    { id: "rituals", label: msg`Rituals` },
+    { id: "ceremonies", label: msg`Ceremonies` },
+    { id: "touchstones", label: msg`Touchstones`, progressKey: "touchstones" },
+    { id: "merits", label: msg`Merits`, progressKey: "merits" },
+    { id: "final", label: msg`Final` }
 ]
 
 export const defaultGeneratorStepId: GeneratorStepId = "clan"

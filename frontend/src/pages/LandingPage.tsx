@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core"
+import { msg, t } from "@lingui/core/macro"
 import {
     beginSaveAndStartNewAttempt,
     reportCharacterOperationFailure
@@ -33,12 +35,12 @@ import { transitionCharacter } from "~/modules/characterTransition"
 import "./LandingPage.css"
 
 const GUIDE_CHAPTERS = [
-    { to: "/features/character-creation", title: "Character creation" },
-    { to: "/features/character-sheet", title: "Character sheet" },
-    { to: "/features/account-and-multiple-characters", title: "Account & multiple characters" },
-    { to: "/features/coteries", title: "Coteries & playing together" },
-    { to: "/features/homebrew", title: "Homebrew" },
-    { to: "/features/credits-and-contact", title: "Credits & contact" }
+    { to: "/features/character-creation", title: msg`Character creation` },
+    { to: "/features/character-sheet", title: msg`Character sheet` },
+    { to: "/features/account-and-multiple-characters", title: msg`Account & multiple characters` },
+    { to: "/features/coteries", title: msg`Coteries & playing together` },
+    { to: "/features/homebrew", title: msg`Homebrew` },
+    { to: "/features/credits-and-contact", title: msg`Credits & contact` }
 ] as const
 
 const HERO_CONTACT_LINKS = [CONTACT_LINKS.reddit, CONTACT_LINKS.bluesky, CONTACT_LINKS.kofi]
@@ -244,7 +246,11 @@ export default function LandingPage() {
         }
     }
 
-    const accountLabel = isAuthenticated ? "Your account" : isSigningIn ? "Signing in…" : "Sign in"
+    const accountLabel = isAuthenticated
+        ? t`Your account`
+        : isSigningIn
+          ? t`Signing in…`
+          : t`Sign in`
 
     const heroContainer: Variants = {
         hidden: {},
@@ -296,11 +302,10 @@ export default function LandingPage() {
                             Progeny
                         </motion.h1>
                         <motion.p className="landing__lede" variants={heroItem}>
-                            Character creation for Vampire: The Masquerade V5
+                            {t`Character creation for Vampire: The Masquerade V5`}
                         </motion.p>
                         <motion.p className="landing__hero-copy" variants={heroItem}>
-                            Create your character here and use it anywhere: export to PDF and
-                            virtual tabletops, or play from the Progeny online character sheet.
+                            {t`Create your character here and use it anywhere: export to PDF and virtual tabletops, or play from the Progeny online character sheet.`}
                         </motion.p>
 
                         <motion.div className="landing__ctas" variants={heroItem}>
@@ -319,7 +324,7 @@ export default function LandingPage() {
                                 data-analytics-autocapture="start-character"
                                 onClick={openGenerator}
                             >
-                                Embrace a new character
+                                {t`Embrace a new character`}
                             </Button>
                             <Button
                                 size="sm"
@@ -363,7 +368,7 @@ export default function LandingPage() {
                     </motion.div>
 
                     <a href="#chapters" className="landing__scroll-cue">
-                        <span>Read on</span>
+                        <span>{t`Read on`}</span>
                         <IconArrowDown size={14} stroke={1.6} aria-hidden="true" />
                     </a>
                 </section>
@@ -377,13 +382,11 @@ export default function LandingPage() {
                         <div className="landing__intro">
                             <div className="landing__intro-heading">
                                 <h2 id="chapters-title" className="landing__section-title">
-                                    Create, play, and share
+                                    {t`Create, play, and share`}
                                 </h2>
                             </div>
                             <p className="landing__intro-copy">
-                                The creator is the first step. Progeny also gives you a dedicated
-                                sheet for active play and account features for keeping your
-                                chronicles organized.
+                                {t`The creator is the first step. Progeny also gives you a dedicated sheet for active play and account features for keeping your chronicles organized.`}
                             </p>
                         </div>
 
@@ -393,10 +396,10 @@ export default function LandingPage() {
                                 id="creation-explainer"
                                 plate={embracePlate}
                                 plateFocus="58% 40%"
-                                title="Guided character creation"
+                                title={t`Guided character creation`}
                                 bullets={[
-                                    "Save and edit your character in your browser",
-                                    "Export to PDF, an importable save file or to Foundry"
+                                    t`Save and edit your character in your browser`,
+                                    t`Export to PDF, an importable save file or to Foundry`
                                 ]}
                                 action={
                                     <Button
@@ -405,7 +408,7 @@ export default function LandingPage() {
                                         data-analytics-autocapture="start-character"
                                         onClick={openGenerator}
                                     >
-                                        Start creating
+                                        {t`Start creating`}
                                     </Button>
                                 }
                             />
@@ -414,11 +417,11 @@ export default function LandingPage() {
                                 id="sheet-explainer"
                                 plate={sheetPlate}
                                 plateFocus="50% 45%"
-                                title="Character sheet"
+                                title={t`Character sheet`}
                                 bullets={[
-                                    "Highly automated online character sheet",
-                                    "Use free-edit or XP-spending mode to grow your character",
-                                    "Powerful dice roller, including one-click rouse check and remorse rolls"
+                                    t`Highly automated online character sheet`,
+                                    t`Use free-edit or XP-spending mode to grow your character`,
+                                    t`Powerful dice roller, including one-click rouse check and remorse rolls`
                                 ]}
                             />
                             <Chapter
@@ -426,17 +429,15 @@ export default function LandingPage() {
                                 id="account-explainer"
                                 plate={coteriePlate}
                                 plateFocus="50% 50%"
-                                title="Play online"
+                                title={t`Play online`}
                                 bullets={[
-                                    "Create an account to manage your characters in the cloud",
-                                    "Share your characters with your coterie",
-                                    "Chat and auto-share dice rolls in play sessions"
+                                    t`Create an account to manage your characters in the cloud`,
+                                    t`Share your characters with your coterie`,
+                                    t`Chat and auto-share dice rolls in play sessions`
                                 ]}
                                 body={
                                     <p>
-                                        Your account saves your characters, arranges them into
-                                        coteries and shares read-only versions with your friends.
-                                        Account features, like all of Progeny, are completely free.
+                                        {t`Your account saves your characters, arranges them into coteries and shares read-only versions with your friends. Account features, like all of Progeny, are completely free.`}
                                     </p>
                                 }
                                 action={
@@ -446,7 +447,7 @@ export default function LandingPage() {
                                         loading={!isAuthenticated && isSigningIn}
                                         onClick={openAccountArea}
                                     >
-                                        {isAuthenticated ? "Account" : accountLabel}
+                                        {isAuthenticated ? t`Account` : accountLabel}
                                     </Button>
                                 }
                             />
@@ -463,11 +464,10 @@ export default function LandingPage() {
                         >
                             <div className="landing__guide-copy">
                                 <h2 id="guide-title" className="landing__section-title">
-                                    Feature guide
+                                    {t`Feature guide`}
                                 </h2>
                                 <p className="landing__intro-copy">
-                                    Walkthroughs, tips and visual references for every part of
-                                    Progeny.
+                                    {t`Walkthroughs, tips and visual references for every part of Progeny.`}
                                 </p>
                                 <Button
                                     variant="default"
@@ -477,11 +477,11 @@ export default function LandingPage() {
                                     onClick={() => trackFeatureGuideOpened("landing-page")}
                                     className="landing__guide-button"
                                 >
-                                    Open the guide
+                                    {t`Open the guide`}
                                 </Button>
                             </div>
-                            <nav className="landing__toc" aria-label="Feature guide contents">
-                                <p className="landing__toc-label">Contents</p>
+                            <nav className="landing__toc" aria-label={t`Feature guide contents`}>
+                                <p className="landing__toc-label">{t`Contents`}</p>
                                 <ol>
                                     {GUIDE_CHAPTERS.map((chapter, index) => (
                                         <li key={chapter.to}>
@@ -493,7 +493,7 @@ export default function LandingPage() {
                                                 }
                                             >
                                                 <span className="landing__toc-title">
-                                                    {chapter.title}
+                                                    {i18n._(chapter.title)}
                                                 </span>
                                                 <span className="landing__toc-leader" />
                                                 <span className="landing__toc-number">
@@ -527,8 +527,8 @@ export default function LandingPage() {
                         </Button>
                     </div>
 
-                    <nav className="landing__footer-links" aria-label="Contact">
-                        <span className="landing__footer-label">Contact</span>
+                    <nav className="landing__footer-links" aria-label={t`Contact`}>
+                        <span className="landing__footer-label">{t`Contact`}</span>
                         <SupportConversationButton
                             source="landing-page"
                             color="gray"
@@ -547,7 +547,7 @@ export default function LandingPage() {
                 </div>
             </footer>
 
-            <Modal opened={creditsOpened} onClose={closeCredits} title="Credits" size="lg">
+            <Modal opened={creditsOpened} onClose={closeCredits} title={t`Credits`} size="lg">
                 <Stack gap="md" className="landing__credits">
                     <Text>
                         PDF template, FavIcon, discipline icons, and dice result icons by{" "}

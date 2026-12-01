@@ -1,3 +1,5 @@
+import { i18n, type MessageDescriptor } from "@lingui/core"
+import { msg, t } from "@lingui/core/macro"
 import { ScrollArea, Select, Stack } from "@mantine/core"
 import { IconDroplet, IconSparkles, IconStar, IconSkull } from "@tabler/icons-react"
 import { Panel } from "~/components/ui"
@@ -30,16 +32,16 @@ type GenerationPickerProps = {
 
 type GenerationOption = {
     value: string
-    label: string
-    tier: string
+    label: MessageDescriptor
+    tier: MessageDescriptor
 }
 
 const generationOptions: GenerationOption[] = [
-    { value: "14", label: "14th Gen - Childer", tier: "Childer" },
-    { value: "13", label: "13th Gen - Neonate", tier: "Neonate" },
-    { value: "12", label: "12th Gen - Neonate", tier: "Neonate" },
-    { value: "11", label: "11th Gen - Ancilla", tier: "Ancilla" },
-    { value: "10", label: "10th Gen - Ancilla", tier: "Ancilla" }
+    { value: "14", label: msg`14th Gen - Childer`, tier: msg`Childer` },
+    { value: "13", label: msg`13th Gen - Neonate`, tier: msg`Neonate` },
+    { value: "12", label: msg`12th Gen - Neonate`, tier: msg`Neonate` },
+    { value: "11", label: msg`11th Gen - Ancilla`, tier: msg`Ancilla` },
+    { value: "10", label: msg`10th Gen - Ancilla`, tier: msg`Ancilla` }
 ]
 
 const getGenerationSummary = (generation: number) => {
@@ -123,8 +125,8 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                             accentText="Generation"
                             description={
                                 isThinBlood
-                                    ? "Thin-bloods can only begin at 14th generation."
-                                    : "Your generation sets your starting Blood Potency and bonus XP."
+                                    ? t`Thin-bloods can only begin at 14th generation.`
+                                    : t`Your generation sets your starting Blood Potency and bonus XP.`
                             }
                             marginBottom={phoneScreen ? 12 : 16}
                         />
@@ -133,9 +135,12 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                             <Select
                                 value={selectedGenerationValue}
                                 onChange={handleGenerationChange}
-                                placeholder="Select your generation"
-                                aria-label="Generation"
-                                data={availableOptions}
+                                placeholder={t`Select your generation`}
+                                aria-label={t`Generation`}
+                                data={availableOptions.map(({ value, label }) => ({
+                                    value,
+                                    label: i18n._(label)
+                                }))}
                                 size="md"
                                 allowDeselect={false}
                                 className={classes.select}
@@ -149,7 +154,7 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                                 <Panel p={phoneScreen ? "md" : "lg"} className={classes.summary}>
                                     <div className={classes.numeralRow}>
                                         <span className={classes.tier}>
-                                            {selectedGeneration.tier}
+                                            {i18n._(selectedGeneration.tier)}
                                         </span>
                                         <span className={classes.numeral}>
                                             {selectedNumber}
@@ -188,7 +193,7 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                                                     size={12}
                                                     className={classes.statIcon}
                                                 />
-                                                Blood Potency
+                                                {t`Blood Potency`}
                                             </span>
                                         </div>
                                         {generationSummary.bonusXp > 0 ? (
@@ -201,7 +206,7 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                                                         size={12}
                                                         className={classes.statIcon}
                                                     />
-                                                    Bonus XP
+                                                    {t`Bonus XP`}
                                                 </span>
                                             </div>
                                         ) : null}
@@ -215,7 +220,7 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                                                         size={12}
                                                         className={classes.statIcon}
                                                     />
-                                                    Additional Merits
+                                                    {t`Additional Merits`}
                                                 </span>
                                             </div>
                                         ) : null}
@@ -229,7 +234,7 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                                                         size={12}
                                                         className={classes.statIcon}
                                                     />
-                                                    Additional Flaws
+                                                    {t`Additional Flaws`}
                                                 </span>
                                             </div>
                                         ) : null}

@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Burger, Button, Kbd, Text, Tooltip, UnstyledButton } from "@mantine/core"
 import { notifications } from "@mantine/notifications"
 import { IconLogout, IconSearch, IconUserShield } from "@tabler/icons-react"
@@ -39,15 +40,15 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
         onSuccess: async () => {
             await refreshIdentityBoundQueries(queryClient)
             notifications.show({
-                title: "Impersonation stopped",
-                message: "You are back in your superadmin account.",
+                title: t`Impersonation stopped`,
+                message: t`You are back in your superadmin account.`,
                 color: "green"
             })
         },
         onError: (error) => {
             notifications.show({
-                title: "Could not stop impersonation",
-                message: error instanceof Error ? error.message : "Please try again.",
+                title: t`Could not stop impersonation`,
+                message: error instanceof Error ? error.message : t`Please try again.`,
                 color: "red"
             })
         }
@@ -55,8 +56,8 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
 
     const isSheetPage = location.pathname === "/sheet"
     const creatorNavLink = isSheetPage
-        ? ({ to: "/create", label: "Generator" } as const)
-        : ({ to: "/sheet", label: "Sheet" } as const)
+        ? ({ to: "/create", label: t`Generator` } as const)
+        : ({ to: "/sheet", label: t`Sheet` } as const)
     const isAccountPage = location.pathname === "/me"
     const isAdminPage = location.pathname.startsWith("/admin")
 
@@ -72,12 +73,12 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
     return (
         <div className={classes.bar} data-impersonating={isImpersonating || undefined}>
             <div className={classes.inner}>
-                <Link to="/" className={classes.brand} aria-label="Progeny home">
+                <Link to="/" className={classes.brand} aria-label={t`Progeny home`}>
                     <BrandMark size={22} className={classes.brandMark} />
                     <span className={classes.wordmark}>Progeny</span>
                 </Link>
 
-                <nav className={classes.nav} aria-label="Main">
+                <nav className={classes.nav} aria-label={t`Main`}>
                     <Link to={creatorNavLink.to} className={classes.navLink}>
                         {creatorNavLink.label}
                     </Link>
@@ -89,7 +90,7 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
                         data-active={isAccountPage || undefined}
                         data-pending={isSigningIn || undefined}
                     >
-                        {isAuthenticated ? "Account" : isSigningIn ? "Signing in…" : "Sign in"}
+                        {isAuthenticated ? t`Account` : isSigningIn ? t`Signing in…` : t`Sign in`}
                     </a>
                     {canUseAdminTools ? (
                         <Link
@@ -98,7 +99,7 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
                             className={classes.navLink}
                             data-active={isAdminPage || undefined}
                         >
-                            Admin
+                            {t`Admin`}
                         </Link>
                     ) : null}
 
@@ -119,7 +120,7 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
                                 onClick={() => stopMutation.mutate()}
                                 className={classes.stopButton}
                             >
-                                Stop
+                                {t`Stop`}
                             </Button>
                         </div>
                     ) : null}
@@ -127,7 +128,7 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
                     <Tooltip
                         label={
                             <span className={classes.searchTooltip}>
-                                Quick navigation <Kbd>{isMacPlatform() ? "⌘" : "Ctrl"}</Kbd>
+                                {t`Quick navigation`} <Kbd>{isMacPlatform() ? "⌘" : "Ctrl"}</Kbd>
                                 <Kbd>K</Kbd>
                             </span>
                         }
@@ -136,7 +137,7 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
                         <UnstyledButton
                             className={classes.searchTrigger}
                             onClick={() => quickNavigator.open()}
-                            aria-label="Open quick navigation"
+                            aria-label={t`Open quick navigation`}
                         >
                             <IconSearch size={16} stroke={1.8} />
                             <span className={classes.searchKbd} aria-hidden="true">
@@ -149,7 +150,7 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
                         <Burger
                             opened={asideBar.show}
                             onClick={asideBar.onToggle}
-                            aria-label={asideBar.show ? "Close side bar" : "Open side bar"}
+                            aria-label={asideBar.show ? t`Close side bar` : t`Open side bar`}
                             size="sm"
                             color={isImpersonating ? "#261700" : "var(--pg-ink-2)"}
                             className={classes.burger}

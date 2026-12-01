@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core"
+import { t } from "@lingui/core/macro"
 import { UnstyledButton } from "@mantine/core"
 import { IconChevronDown } from "@tabler/icons-react"
 import type { Character } from "../data/Character"
@@ -26,6 +28,9 @@ const StepProgressStrip = ({
     const steps = getVisibleGeneratorSteps(character)
     const activeIndex = steps.findIndex((step) => step.id === selectedStep)
     const current = steps[activeIndex]
+    const stepLabel = current ? i18n._(current.label) : ""
+    const stepNumber = activeIndex + 1
+    const totalSteps = steps.length
 
     return (
         <UnstyledButton
@@ -33,9 +38,11 @@ const StepProgressStrip = ({
             style={{ height: STEP_PROGRESS_STRIP_HEIGHT }}
             data-open={stepsOpen || undefined}
             aria-expanded={stepsOpen}
-            aria-label={`Step ${activeIndex + 1} of ${steps.length}: ${current?.label ?? ""}. ${
-                stepsOpen ? "Hide" : "Show"
-            } all steps`}
+            aria-label={
+                stepsOpen
+                    ? t`Step ${stepNumber} of ${totalSteps}: ${stepLabel}. Hide all steps`
+                    : t`Step ${stepNumber} of ${totalSteps}: ${stepLabel}. Show all steps`
+            }
             onClick={(event) => {
                 // The canvas behind closes the drawer on click; keep this toggle self-contained.
                 event.stopPropagation()
@@ -44,11 +51,11 @@ const StepProgressStrip = ({
         >
             <span className={classes.stripRow}>
                 <span className={classes.stripCount}>
-                    {activeIndex + 1} / {steps.length}
+                    {stepNumber} / {totalSteps}
                 </span>
-                <span className={classes.stripLabel}>{current?.label}</span>
+                <span className={classes.stripLabel}>{stepLabel}</span>
                 <span className={classes.stripAction}>
-                    Steps
+                    {t`Steps`}
                     <IconChevronDown size={14} className={classes.stripChevron} />
                 </span>
             </span>

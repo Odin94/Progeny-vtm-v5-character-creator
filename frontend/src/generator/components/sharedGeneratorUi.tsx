@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Box, Button, Stack, Text, VisuallyHidden, type ButtonProps } from "@mantine/core"
 import { IconArrowRight } from "@tabler/icons-react"
 import { motion, useReducedMotion } from "framer-motion"
@@ -254,7 +255,7 @@ export type GeneratorConfirmButtonProps = Omit<ButtonProps, "children"> & {
  * The generator's primary "Confirm"/"Continue" button: red fill and a trailing arrow. When `disabledReason` is set the button is disabled and a tooltip says why.
  */
 export const GeneratorConfirmButton = ({
-    children = "Confirm",
+    children = t`Confirm`,
     disabledReason,
     disabled,
     hideIcon,

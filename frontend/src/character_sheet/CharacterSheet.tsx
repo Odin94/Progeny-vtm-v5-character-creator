@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { ActionIcon, createTheme, MantineProvider, SegmentedControl, Tooltip } from "@mantine/core"
 import { useLocalStorage } from "@mantine/hooks"
 import { useCallback, useEffect, useMemo } from "react"
@@ -209,10 +210,10 @@ const CharacterSheet = ({ character, setCharacter }: CharacterSheetProps) => {
                                                 {
                                                     label: (
                                                         <Tooltip
-                                                            label="Lock editing, except for hunger, health etc."
+                                                            label={t`Lock editing, except for hunger, health etc.`}
                                                             position="bottom"
                                                         >
-                                                            <span>Play</span>
+                                                            <span>{t`Play`}</span>
                                                         </Tooltip>
                                                     ),
                                                     value: "play"
@@ -220,10 +221,10 @@ const CharacterSheet = ({ character, setCharacter }: CharacterSheetProps) => {
                                                 {
                                                     label: (
                                                         <Tooltip
-                                                            label="Spend XP to upgrade your character"
+                                                            label={t`Spend XP to upgrade your character`}
                                                             position="bottom"
                                                         >
-                                                            <span>XP</span>
+                                                            <span>{t`XP`}</span>
                                                         </Tooltip>
                                                     ),
                                                     value: "xp"
@@ -231,10 +232,16 @@ const CharacterSheet = ({ character, setCharacter }: CharacterSheetProps) => {
                                                 {
                                                     label: (
                                                         <Tooltip
-                                                            label="Free edit, no XP costs"
+                                                            label={t`Free edit, no XP costs`}
                                                             position="bottom"
                                                         >
-                                                            <span>Free</span>
+                                                            <span>
+                                                                {t({
+                                                                    message: "Free",
+                                                                    comment:
+                                                                        "Sheet mode for editing without spending XP"
+                                                                })}
+                                                            </span>
                                                         </Tooltip>
                                                     ),
                                                     value: "free"
@@ -255,13 +262,13 @@ const CharacterSheet = ({ character, setCharacter }: CharacterSheetProps) => {
                                     hasCharacterAccess={!!loadedCharacter}
                                     primaryColor={primaryColor}
                                 />
-                                <Tooltip label="Roll dice" withArrow>
+                                <Tooltip label={t`Roll dice`} withArrow>
                                     <ActionIcon
                                         className={classes.toolbarButton}
                                         size="lg"
                                         variant="filled"
                                         color={primaryColor}
-                                        aria-label="Open dice roller"
+                                        aria-label={t`Open dice roller`}
                                         onClick={openDiceRoller}
                                     >
                                         <IconDice size={20} stroke={1.7} />

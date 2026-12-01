@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { getGenerationExperience } from "~/data/Generation"
 import { changeSheetPredatorType } from "../utils/changePredatorType"
 import { getCharacterDraftIdentity } from "~/utils/characterDraft"
@@ -133,7 +134,7 @@ const TopData = ({ options }: TopDataProps) => {
 
     const clanSelect = (
         <Select
-            placeholder="Select a clan"
+            placeholder={t`Select a clan`}
             data={Object.keys(clans)
                 .filter((clanName) => clanName !== "")
                 .map((clanName) => ({
@@ -188,7 +189,7 @@ const TopData = ({ options }: TopDataProps) => {
 
     const predatorTypeSelect = (
         <Select
-            placeholder="Select a predator type"
+            placeholder={t`Select a predator type`}
             data={Object.keys(predatorTypes)
                 .filter((predatorTypeName) => predatorTypeName !== "")
                 .map((predatorTypeName) => ({
@@ -271,15 +272,15 @@ const TopData = ({ options }: TopDataProps) => {
                         {isFreeMode ? (
                             <TextInput
                                 className={classes.nameInput}
-                                aria-label="Character name"
+                                aria-label={t`Character name`}
                                 value={nameField.value}
                                 onChange={(e) => nameField.onChange(e.target.value)}
-                                placeholder="Unnamed Character"
+                                placeholder={t`Unnamed Character`}
                                 color={primaryColor}
                             />
                         ) : (
                             <h1 className={classes.name} data-empty={!character.name || undefined}>
-                                {character.name || "Unnamed Character"}
+                                {character.name || t`Unnamed Character`}
                             </h1>
                         )}
                         {identityDetails.length > 0 || character.homebrewClan ? (
@@ -296,8 +297,8 @@ const TopData = ({ options }: TopDataProps) => {
                 </div>
 
                 <div className={classes.ledger}>
-                    {showClanField ? <LedgerField label="Clan">{clanSelect}</LedgerField> : null}
-                    <LedgerField label="Predator type">
+                    {showClanField ? <LedgerField label={t`Clan`}>{clanSelect}</LedgerField> : null}
+                    <LedgerField label={t`Predator type`}>
                         {isFreeMode ? (
                             predatorTypeSelect
                         ) : (
@@ -305,9 +306,9 @@ const TopData = ({ options }: TopDataProps) => {
                         )}
                     </LedgerField>
                     {isFreeMode ? (
-                        <LedgerField label="Generation">
+                        <LedgerField label={t`Generation`}>
                             <NumberInput
-                                aria-label="Generation"
+                                aria-label={t`Generation`}
                                 value={generationField.value}
                                 onChange={(value) => {
                                     const numValue =
@@ -322,10 +323,10 @@ const TopData = ({ options }: TopDataProps) => {
                             />
                         </LedgerField>
                     ) : null}
-                    <LedgerField label="Sire">
+                    <LedgerField label={t`Sire`}>
                         {isFreeMode ? (
                             <TextInput
-                                aria-label="Sire"
+                                aria-label={t`Sire`}
                                 value={sireField.value}
                                 onChange={(e) => sireField.onChange(e.target.value)}
                                 placeholder="—"
@@ -336,10 +337,10 @@ const TopData = ({ options }: TopDataProps) => {
                             <FieldText value={character.sire} />
                         )}
                     </LedgerField>
-                    <LedgerField label="Player">
+                    <LedgerField label={t`Player`}>
                         {isFreeMode ? (
                             <TextInput
-                                aria-label="Player"
+                                aria-label={t`Player`}
                                 value={playerField.value}
                                 onChange={(e) => playerField.onChange(e.target.value)}
                                 placeholder="—"
@@ -350,7 +351,7 @@ const TopData = ({ options }: TopDataProps) => {
                             <FieldText value={character.player} />
                         )}
                     </LedgerField>
-                    <LedgerField label="Experience" wideOnMobile={isExperienceSpentEditable}>
+                    <LedgerField label={t`Experience`} wideOnMobile={isExperienceSpentEditable}>
                         <span
                             className={classes.xpAvailable}
                             data-overspent={availableXP < 0 || undefined}
@@ -359,12 +360,12 @@ const TopData = ({ options }: TopDataProps) => {
                         </span>
                         {isExperienceEditable ? (
                             <div className={classes.xpMeta}>
-                                <span>spent</span>
+                                <span>{t`spent`}</span>
                                 <div className={classes.xpEdit}>
                                     {isExperienceSpentEditable ? (
                                         <NumberInput
                                             className={classes.xpInput}
-                                            aria-label="Experience spent"
+                                            aria-label={t`Experience spent`}
                                             value={experienceSpentField.value}
                                             onChange={experienceSpentField.onChange}
                                             min={0}
@@ -378,7 +379,7 @@ const TopData = ({ options }: TopDataProps) => {
                                     <span>/</span>
                                     <NumberInput
                                         className={classes.xpInput}
-                                        aria-label="Total experience"
+                                        aria-label={t`Total experience`}
                                         value={experienceField.value}
                                         onChange={experienceField.onChange}
                                         min={0}
@@ -390,19 +391,21 @@ const TopData = ({ options }: TopDataProps) => {
                             </div>
                         ) : (
                             <span className={classes.xpMeta}>
-                                spent {spentXP} / {character.experience}
+                                {t`spent ${spentXP} / ${character.experience}`}
                             </span>
                         )}
-                        {availableXP < 0 ? <span className={classes.xpMeta}>Overspent</span> : null}
+                        {availableXP < 0 ? (
+                            <span className={classes.xpMeta}>{t`Overspent`}</span>
+                        ) : null}
                     </LedgerField>
                 </div>
 
                 <div className={classes.motives}>
                     <div className={classes.motive}>
-                        <span className={classes.label}>Ambition</span>
+                        <span className={classes.label}>{t`Ambition`}</span>
                         {isFreeMode ? (
                             <TextInput
-                                aria-label="Ambition"
+                                aria-label={t`Ambition`}
                                 value={ambitionField.value}
                                 onChange={(e) => ambitionField.onChange(e.target.value)}
                                 placeholder="—"
@@ -419,10 +422,10 @@ const TopData = ({ options }: TopDataProps) => {
                         )}
                     </div>
                     <div className={classes.motive}>
-                        <span className={classes.label}>Desire</span>
+                        <span className={classes.label}>{t`Desire`}</span>
                         {isFreeMode ? (
                             <TextInput
-                                aria-label="Desire"
+                                aria-label={t`Desire`}
                                 value={desireField.value}
                                 onChange={(e) => desireField.onChange(e.target.value)}
                                 placeholder="—"

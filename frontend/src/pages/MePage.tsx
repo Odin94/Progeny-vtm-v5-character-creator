@@ -1,3 +1,5 @@
+import { i18n, type MessageDescriptor } from "@lingui/core"
+import { msg, t } from "@lingui/core/macro"
 import { CHARACTER_CONFLICT_EVENT } from "~/components/CharacterConflictModal"
 import { reportCharacterOperationFailure } from "~/utils/characterOperationAnalytics"
 import { CharacterOperationError } from "~/utils/characterOperationError"
@@ -86,10 +88,10 @@ import { isCharacterVitals } from "~/utils/characterVitals"
 import type { CharacterVitals } from "~/utils/characterVitals"
 import { trackCharacterSwitchBlockedUnnamed, trackFeatureGuideOpened } from "~/utils/analytics"
 
-const TAB_META: Record<MeTab, { label: string; icon: typeof IconDroplet }> = {
-    characters: { label: "Characters", icon: IconDroplet },
-    coteries: { label: "Coteries", icon: IconUsersGroup },
-    profile: { label: "Profile", icon: IconUser }
+const TAB_META: Record<MeTab, { label: MessageDescriptor; icon: typeof IconDroplet }> = {
+    characters: { label: msg`Characters`, icon: IconDroplet },
+    coteries: { label: msg`Coteries`, icon: IconUsersGroup },
+    profile: { label: msg`Profile`, icon: IconUser }
 }
 
 type Character = {
@@ -1666,7 +1668,7 @@ const MePage = ({ tab, onTabChange }: MePageProps = {}) => {
             <MeShell>
                 <PageHeader
                     className={classes.header}
-                    title={displayName || "Account"}
+                    title={displayName || t`Account`}
                     actions={
                         <div className={classes.headerActions}>
                             <Button
@@ -1677,7 +1679,7 @@ const MePage = ({ tab, onTabChange }: MePageProps = {}) => {
                                 leftSection={<IconBook2 size={16} />}
                                 onClick={() => trackFeatureGuideOpened("account-page")}
                             >
-                                Feature guide
+                                {t`Feature guide`}
                             </Button>
                             <Button
                                 component={Link}
@@ -1686,7 +1688,7 @@ const MePage = ({ tab, onTabChange }: MePageProps = {}) => {
                                 color="gray"
                                 leftSection={<IconFlask size={16} />}
                             >
-                                Homebrew
+                                {t`Homebrew`}
                             </Button>
                             <SupportConversationButton
                                 source="account-page"
@@ -1694,7 +1696,7 @@ const MePage = ({ tab, onTabChange }: MePageProps = {}) => {
                                 color="gray"
                                 leftSection={<IconMessageCircle size={16} />}
                             >
-                                Feedback & Support
+                                {t`Feedback & Support`}
                             </SupportConversationButton>
                             <Button
                                 onClick={signOut}
@@ -1703,7 +1705,7 @@ const MePage = ({ tab, onTabChange }: MePageProps = {}) => {
                                 color="gray"
                                 leftSection={<IconLogout size={16} />}
                             >
-                                Sign Out
+                                {t`Sign Out`}
                             </Button>
                         </div>
                     }
@@ -1730,7 +1732,7 @@ const MePage = ({ tab, onTabChange }: MePageProps = {}) => {
                                         className={classes.tab}
                                         leftSection={<Icon size={16} stroke={1.6} />}
                                     >
-                                        {TAB_META[tab].label}
+                                        {i18n._(TAB_META[tab].label)}
                                         {count !== undefined ? (
                                             <span className={classes.tabCount}>{count}</span>
                                         ) : null}
