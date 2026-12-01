@@ -25,9 +25,9 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 92px;
-    height: 92px;
-    margin-bottom: var(--pg-space-2);
+    width: 80px;
+    height: 80px;
+    margin-bottom: var(--pg-space-1);
 }
 
 .sigil::before {
@@ -36,29 +36,19 @@
     inset: 10px;
     transform: rotate(45deg);
     border: 1px solid var(--pg-border-gold);
-    background:
-        radial-gradient(circle, rgba(176, 30, 47, 0.32), transparent 70%), var(--pg-surface-1);
-    box-shadow:
-        var(--pg-glow-blood),
-        inset 0 0 0 4px var(--pg-surface-1),
-        inset 0 0 0 5px rgba(212, 175, 100, 0.2);
+    background: var(--pg-surface-1);
 }
 
 .sigilMark {
     position: relative;
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(
-        180deg,
-        var(--pg-ink) 0%,
-        color-mix(in srgb, var(--pg-blood-bright) 60%, var(--pg-ink)) 100%
-    );
+    width: 44px;
+    height: 44px;
+    background: var(--pg-ink);
     -webkit-mask: var(--sigil) center / contain no-repeat;
     mask: var(--sigil) center / contain no-repeat;
-    filter: drop-shadow(0 0 10px rgba(220, 52, 70, 0.45));
 }
 
-.sigil svg {
+.sigil > img {
     position: relative;
 }
 
@@ -71,9 +61,6 @@
     letter-spacing: 0.04em;
     color: var(--pg-ink);
     text-wrap: balance;
-    text-shadow:
-        0 2px 24px rgba(0, 0, 0, 0.7),
-        0 0 40px rgba(176, 30, 47, 0.35);
 }
 
 .ornament {
@@ -127,6 +114,8 @@
 /* ---- Actions -------------------------------------------------------------- */
 
 .groups {
+    --pg-accent: var(--pg-blood-bright);
+
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--pg-space-8) var(--pg-space-6);
@@ -157,7 +146,7 @@
     border: 1px solid var(--pg-border);
     border-radius: var(--pg-radius-lg);
     background: color-mix(in srgb, var(--pg-surface-2) 92%, transparent);
-    box-shadow: var(--pg-shadow-2), var(--pg-shadow-inset-top);
+    box-shadow: var(--pg-shadow-inset-top);
     color: inherit;
     font: inherit;
     text-align: left;
@@ -165,8 +154,7 @@
     transition:
         transform var(--pg-dur-press) var(--ease-out),
         border-color var(--pg-dur-fast) var(--ease-out),
-        background-color var(--pg-dur-fast) var(--ease-out),
-        box-shadow var(--pg-dur-base) var(--ease-out);
+        background-color var(--pg-dur-fast) var(--ease-out);
 }
 
 .action:active:not(:disabled) {
@@ -185,7 +173,7 @@
 @media (hover: hover) and (pointer: fine) {
     .action:not(:disabled):hover {
         border-color: var(--pg-border-blood);
-        box-shadow: var(--pg-shadow-3), var(--pg-glow-blood);
+        background-color: var(--pg-surface-3);
     }
 
     .action:not(:disabled):hover .actionArrow {
@@ -202,16 +190,13 @@
 
 .action[data-primary] {
     border-color: rgba(255, 220, 220, 0.14);
-    background:
-        radial-gradient(120% 140% at 0% 0%, rgba(220, 52, 70, 0.4), transparent 60%),
-        linear-gradient(
-            135deg,
-            var(--pg-blood-deep) 0%,
-            color-mix(in srgb, var(--pg-violet) 45%, var(--pg-surface-2)) 140%
-        );
-    box-shadow:
-        var(--pg-shadow-3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    background: color-mix(in srgb, var(--pg-blood) 64%, var(--pg-surface-2));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .action[data-primary]:not(:disabled):hover {
+        background-color: color-mix(in srgb, var(--pg-blood) 80%, var(--pg-surface-2));
+    }
 }
 
 .action[data-state="done"] {
@@ -225,14 +210,12 @@
     height: 42px;
     flex: none;
     border-radius: var(--pg-radius-md);
-    border: 1px solid var(--pg-border-blood);
-    background: rgba(176, 30, 47, 0.14);
+    border: 1px solid var(--pg-border);
     color: var(--pg-blood-bright);
 }
 
 .action[data-primary] .actionIcon {
-    border-color: rgba(255, 230, 230, 0.3);
-    background: rgba(0, 0, 0, 0.22);
+    background: rgba(0, 0, 0, 0.12);
     color: var(--pg-ink);
 }
 
@@ -291,7 +274,7 @@
     border: 1px solid var(--pg-border);
     border-radius: var(--pg-radius-lg);
     background: color-mix(in srgb, var(--pg-surface-1) 92%, transparent);
-    box-shadow: var(--pg-shadow-2), var(--pg-shadow-inset-top);
+    box-shadow: var(--pg-shadow-inset-top);
 }
 
 .exportRow {
@@ -388,9 +371,6 @@
     place-items: center;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
-    border: 1px solid var(--pg-border-gold);
-    background: rgba(212, 175, 100, 0.08);
     color: var(--pg-gold);
 }
 

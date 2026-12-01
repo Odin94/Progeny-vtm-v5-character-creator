@@ -16,7 +16,6 @@ import {
 import { nightfallScrollAreaStyles, nightfallScrollbarSize } from "./sharedScrollAreaStyles"
 import {
     GeneratorConfirmButton,
-    GeneratorSectionDivider,
     GeneratorStepFooter,
     GeneratorStepHero,
     getGeneratorFieldStyles
@@ -125,14 +124,9 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                             description={
                                 isThinBlood
                                     ? "Thin-bloods can only begin at 14th generation."
-                                    : "Default choice is '13th Gen - Neonate'"
+                                    : "Your generation sets your starting Blood Potency and bonus XP."
                             }
                             marginBottom={phoneScreen ? 12 : 16}
-                        />
-
-                        <GeneratorSectionDivider
-                            label="Generation"
-                            marginY={phoneScreen ? "sm" : "md"}
                         />
 
                         <Stack align="center" gap={phoneScreen ? "md" : "lg"}>
@@ -152,11 +146,7 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                             {phoneScreen ? confirmButton : null}
 
                             {selectedGeneration ? (
-                                <Panel
-                                    tone="ornate"
-                                    p={phoneScreen ? "md" : "lg"}
-                                    className={classes.summary}
-                                >
+                                <Panel p={phoneScreen ? "md" : "lg"} className={classes.summary}>
                                     <div className={classes.numeralRow}>
                                         <span className={classes.tier}>
                                             {selectedGeneration.tier}
@@ -165,7 +155,6 @@ const GenerationPicker = ({ character, setCharacter, nextStep }: GenerationPicke
                                             {selectedNumber}
                                             <sup>th</sup>
                                         </span>
-                                        <span className={classes.numeralLabel}>Generation</span>
                                         <div className={classes.ladder} aria-hidden="true">
                                             {ladder.map((rung, index) => (
                                                 <span key={rung} style={{ display: "contents" }}>

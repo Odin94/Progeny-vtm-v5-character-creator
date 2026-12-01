@@ -208,8 +208,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                             ) : null}
                             <p className={classes.saved}>
                                 <IconCheck size={14} stroke={2.2} />
-                                Saved in this browser. Take it to the table, or export it for your
-                                favourite tools.
+                                Saved in this browser.
                             </p>
                         </motion.header>
 

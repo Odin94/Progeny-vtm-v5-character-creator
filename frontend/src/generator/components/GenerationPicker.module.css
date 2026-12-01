@@ -30,7 +30,6 @@
     line-height: 1;
     letter-spacing: 0.02em;
     color: var(--pg-ink);
-    text-shadow: 0 0 28px rgba(220, 52, 70, 0.45);
 }
 
 .numeral sup {
@@ -40,13 +39,7 @@
     vertical-align: 0.9em;
 }
 
-.numeralLabel {
-    font-family: var(--pg-font-lore);
-    font-size: 1.05rem;
-    color: var(--pg-ink-3);
-}
-
-/* Generation ladder: 10th (left) to 14th (right), current rung lit. */
+/* Generation ladder: 10th (left) to 14th (right). */
 .ladder {
     display: flex;
     align-items: center;
@@ -74,7 +67,6 @@
 .rung[data-current] {
     border-color: var(--pg-blood-bright);
     background: var(--pg-blood-bright);
-    box-shadow: 0 0 10px rgba(220, 52, 70, 0.7);
 }
 
 .rungLine {
