@@ -47,6 +47,15 @@
     overflow: hidden;
 }
 
+.usersTable {
+    min-width: 760px;
+}
+
+.compactPresence,
+.compactActions {
+    display: none;
+}
+
 .userCell {
     display: flex;
     flex-direction: column;
@@ -66,6 +75,7 @@
 .userEmail {
     font-size: 0.8125rem;
     color: var(--pg-ink-3);
+    overflow-wrap: anywhere;
 }
 
 .presence {
@@ -154,4 +164,40 @@
 
 .tabList > * {
     flex: none;
+}
+
+@media (max-width: 52em) {
+    .usersTable {
+        min-width: 0;
+        table-layout: fixed;
+    }
+
+    .desktopColumn {
+        display: none;
+    }
+
+    .compactPresence {
+        display: block;
+    }
+
+    .compactPresence .presence {
+        white-space: normal;
+    }
+
+    .compactActions {
+        display: table-cell;
+        width: 96px;
+    }
+}
+
+@media (max-width: 36em) {
+    .tabList {
+        flex-wrap: wrap;
+        overflow: visible;
+    }
+
+    .tabList > * {
+        padding-inline: var(--pg-space-2);
+        min-width: 0;
+    }
 }

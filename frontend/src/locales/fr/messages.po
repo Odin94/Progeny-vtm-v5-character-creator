@@ -27,7 +27,7 @@ msgstr ""
 msgid "14th Gen - Childer"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:93
+#: src/components/AppTopbar.tsx:94
 #: src/components/QuickNavigator.tsx:182
 #: src/pages/LandingPage.tsx:450
 #: src/pages/MePage.tsx:1671
@@ -39,6 +39,15 @@ msgstr ""
 msgid "Account & multiple characters"
 msgstr ""
 
+#: src/pages/AdminImpersonationPage.tsx:347
+#: src/pages/AdminImpersonationPage.tsx:542
+msgid "Actions"
+msgstr ""
+
+#: src/pages/AdminImpersonationPage.tsx:341
+msgid "Actions for {candidateLabel}"
+msgstr ""
+
 #: src/generator/components/GenerationPicker.tsx:237
 msgid "Additional Flaws"
 msgstr ""
@@ -47,7 +56,8 @@ msgstr ""
 msgid "Additional Merits"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:102
+#: src/components/AppTopbar.tsx:101
+#: src/components/AppTopbar.tsx:104
 #: src/components/QuickNavigator.tsx:215
 msgid "Admin"
 msgstr ""
@@ -167,7 +177,7 @@ msgstr ""
 msgid "Clan"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:153
+#: src/components/AppTopbar.tsx:156
 msgid "Close side bar"
 msgstr ""
 
@@ -212,7 +222,7 @@ msgstr ""
 msgid "Could not load your collections"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:50
+#: src/components/AppTopbar.tsx:51
 msgid "Could not stop impersonation"
 msgstr ""
 
@@ -372,7 +382,7 @@ msgstr ""
 msgid "Generation"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:59
+#: src/components/AppTopbar.tsx:60
 msgid "Generator"
 msgstr ""
 
@@ -410,7 +420,7 @@ msgstr ""
 msgid "Homebrew library"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:43
+#: src/components/AppTopbar.tsx:44
 msgid "Impersonation stopped"
 msgstr ""
 
@@ -434,7 +444,7 @@ msgstr ""
 msgid "Lock editing, except for hunger, health etc."
 msgstr ""
 
-#: src/components/AppTopbar.tsx:81
+#: src/components/AppTopbar.tsx:82
 msgid "Main"
 msgstr ""
 
@@ -479,11 +489,11 @@ msgstr ""
 msgid "Open dice roller"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:140
+#: src/components/AppTopbar.tsx:143
 msgid "Open quick navigation"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:153
+#: src/components/AppTopbar.tsx:156
 msgid "Open side bar"
 msgstr ""
 
@@ -528,7 +538,7 @@ msgstr ""
 msgid "Player"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:51
+#: src/components/AppTopbar.tsx:52
 msgid "Please try again."
 msgstr ""
 
@@ -552,11 +562,11 @@ msgstr ""
 msgid "Profile"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:76
+#: src/components/AppTopbar.tsx:77
 msgid "Progeny home"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:131
+#: src/components/AppTopbar.tsx:134
 msgid "Quick navigation"
 msgstr ""
 
@@ -624,11 +634,11 @@ msgstr ""
 msgid "Share your characters with your friends"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:60
+#: src/components/AppTopbar.tsx:61
 msgid "Sheet"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:93
+#: src/components/AppTopbar.tsx:94
 #: src/components/QuickNavigator.tsx:190
 #: src/pages/HomebrewPage.tsx:108
 #: src/pages/LandingPage.tsx:253
@@ -643,7 +653,7 @@ msgstr ""
 msgid "Sign Out"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:93
+#: src/components/AppTopbar.tsx:94
 #: src/pages/LandingPage.tsx:252
 msgid "Signing in…"
 msgstr ""
@@ -690,7 +700,7 @@ msgstr ""
 msgid "Steps"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:123
+#: src/components/AppTopbar.tsx:126
 msgid "Stop"
 msgstr ""
 
@@ -747,7 +757,7 @@ msgstr ""
 msgid "XP"
 msgstr ""
 
-#: src/components/AppTopbar.tsx:44
+#: src/components/AppTopbar.tsx:45
 msgid "You are back in your superadmin account."
 msgstr ""
 

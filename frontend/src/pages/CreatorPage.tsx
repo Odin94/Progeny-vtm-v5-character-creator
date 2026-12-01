@@ -45,10 +45,8 @@ export default function CreatorPage() {
     globals.isSmallScreen = useMediaQuery(`(max-width: ${globals.smallScreenW}px)`)
     // Firefox mobile's browser chrome can cover the bottom of a 100vh layout. Dynamic viewport
     // units follow the currently visible viewport, keeping the generator's action buttons usable.
-    const creatorViewportHeight = globals.isPhoneScreen ? "100dvh" : "100vh"
-    const creatorContentHeight = globals.isPhoneScreen
-        ? "calc(100dvh - 52px)"
-        : "calc(100vh - 52px)"
+    const creatorViewportHeight = "100dvh"
+    const creatorContentHeight = "calc(100dvh - 52px)"
     const showDossier = viewportWidth >= 1200
     const dossierWidth = showDossier ? (viewportWidth >= 1408 ? 300 : 250) : 0
     const asideWidth = globals.isSmallScreen ? Math.min(300, viewportWidth - 56) : 220
@@ -463,6 +461,26 @@ export default function CreatorPage() {
                                 character={character}
                             />
                         </RenderProfiler>
+                        {!showDossier ? (
+                            <div className={classes.drawerActions}>
+                                <Sidebar
+                                    actionsOnly
+                                    character={character}
+                                    onLoadFromFile={(file) => {
+                                        if (file) setShowAsideBar(false)
+                                        openLoadModal(file)
+                                    }}
+                                    onLoadSavedCharacter={(characterId) => {
+                                        setShowAsideBar(false)
+                                        return handleLoadSavedCharacter(characterId)
+                                    }}
+                                    onCreateCharacter={() => {
+                                        setShowAsideBar(false)
+                                        return handleCreateCharacter()
+                                    }}
+                                />
+                            </div>
+                        ) : null}
                     </AppShell.Aside>
                 )}
                 <div

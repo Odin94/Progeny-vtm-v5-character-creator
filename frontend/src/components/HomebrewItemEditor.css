@@ -108,6 +108,16 @@
 }
 
 @media (max-width: 48em) {
+    .hb-editor-modal__inner {
+        /* Keep the editor inside the visible viewport when the first field takes focus. */
+        width: 100dvw;
+        height: 100dvh;
+    }
+
+    .hb-editor-modal {
+        min-width: 0;
+    }
+
     .hb-editor {
         grid-template-columns: minmax(0, 1fr);
     }

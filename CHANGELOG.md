@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep navigation, creator file import, Homebrew editors, and admin user actions reachable on small screens.
+
 - Refresh the feature guide screenshots and add guides for Homebrew, loresheets, notes, dice settings, and the quick navigator.
 
 - Make dice modifier rows clickable across their full width, fix the 3D dice context menu, and move Sort dice and Remove dice next to the roll controls.

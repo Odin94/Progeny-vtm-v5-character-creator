@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro"
 import { Burger, Button, Kbd, Text, Tooltip, UnstyledButton } from "@mantine/core"
+import { useMediaQuery } from "@mantine/hooks"
 import { notifications } from "@mantine/notifications"
 import { IconLogout, IconSearch, IconUserShield } from "@tabler/icons-react"
 import { Link, useLocation, useNavigate } from "@tanstack/react-router"
@@ -30,7 +31,7 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
     const location = useLocation()
     const queryClient = useQueryClient()
     const { isAuthenticated, signIn, isSigningIn, user } = useAuth()
-    const smallScreen = globals.isSmallScreen
+    const smallScreen = useMediaQuery(`(max-width: ${globals.smallScreenW}px)`)
     const impersonation = user?.impersonation
     const isImpersonating = !!impersonation?.active
     const canUseAdminTools = user?.actorIsSuperadmin && !isImpersonating
@@ -96,10 +97,12 @@ const AppTopbar = ({ asideBar }: AppTopbarProps) => {
                         <Link
                             to="/admin"
                             search={{ tab: "users" }}
-                            className={classes.navLink}
+                            className={`${classes.navLink} ${classes.adminLink}`}
+                            aria-label={t`Admin`}
                             data-active={isAdminPage || undefined}
                         >
-                            {t`Admin`}
+                            <span className={classes.adminLabel}>{t`Admin`}</span>
+                            <IconUserShield size={16} className={classes.adminIcon} aria-hidden />
                         </Link>
                     ) : null}
 

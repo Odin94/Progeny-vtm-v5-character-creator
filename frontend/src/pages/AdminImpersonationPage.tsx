@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useDebouncedValue } from "@mantine/hooks"
 import { Badge, Button, Pagination, Skeleton, Switch, Table, Tabs, TextInput } from "@mantine/core"
 import { notifications } from "@mantine/notifications"
@@ -241,12 +242,25 @@ const AdminImpersonationPage = () => {
         ? usersQuery.data.users.map((candidate) => {
               const isSelf = candidate.id === user?.id
               const blockReason = impersonationBlockReason(candidate)
+              const candidateLabel = getUserLabel(candidate)
               const lastActiveLabel = candidate.lastActiveAt
                   ? new Date(candidate.lastActiveAt).toLocaleString([], {
                         dateStyle: "short",
                         timeStyle: "short"
                     })
                   : null
+              const presence = (
+                  <span className={classes.presence} data-active={candidate.isActive || undefined}>
+                      {candidate.isActive || lastActiveLabel ? (
+                          <span className={classes.presenceDot} />
+                      ) : null}
+                      {candidate.isActive
+                          ? "Active"
+                          : lastActiveLabel
+                            ? `Seen ${lastActiveLabel}`
+                            : "—"}
+                  </span>
+              )
 
               return (
                   <Table.Tr
@@ -258,9 +272,9 @@ const AdminImpersonationPage = () => {
                           <div className={classes.userCell}>
                               <div className={classes.userName}>
                                   {candidate.nameTagEnabled && candidate.nameTagVisible ? (
-                                      <NameTag name={getUserLabel(candidate)} size="xs" />
+                                      <NameTag name={candidateLabel} size="xs" />
                                   ) : (
-                                      <span>{getUserLabel(candidate)}</span>
+                                      <span>{candidateLabel}</span>
                                   )}
                                   {candidate.isSuperadmin ? (
                                       <Badge color="gold" variant="light" size="sm">
@@ -269,24 +283,11 @@ const AdminImpersonationPage = () => {
                                   ) : null}
                               </div>
                               <span className={classes.userEmail}>{candidate.email}</span>
+                              <div className={classes.compactPresence}>{presence}</div>
                           </div>
                       </Table.Td>
-                      <Table.Td>
-                          {candidate.isActive ? (
-                              <span className={classes.presence} data-active>
-                                  <span className={classes.presenceDot} />
-                                  Active
-                              </span>
-                          ) : lastActiveLabel ? (
-                              <span className={classes.presence}>
-                                  <span className={classes.presenceDot} />
-                                  Seen {lastActiveLabel}
-                              </span>
-                          ) : (
-                              <span className={classes.presence}>—</span>
-                          )}
-                      </Table.Td>
-                      <Table.Td>
+                      <Table.Td className={classes.desktopColumn}>{presence}</Table.Td>
+                      <Table.Td className={classes.desktopColumn}>
                           <DisabledReason
                               reason={
                                   isSelf ? "You can't change your own superadmin status" : undefined
@@ -302,7 +303,7 @@ const AdminImpersonationPage = () => {
                               />
                           </DisabledReason>
                       </Table.Td>
-                      <Table.Td>
+                      <Table.Td className={classes.desktopColumn}>
                           <Switch
                               checked={candidate.nameTagEnabled}
                               disabled={toggleNameTagMutation.isPending}
@@ -315,7 +316,7 @@ const AdminImpersonationPage = () => {
                               aria-label={`Set ${candidate.email} name tag access`}
                           />
                       </Table.Td>
-                      <Table.Td ta="right">
+                      <Table.Td ta="right" className={classes.desktopColumn}>
                           <DisabledReason reason={blockReason}>
                               <Button
                                   size="xs"
@@ -332,6 +333,19 @@ const AdminImpersonationPage = () => {
                                   Impersonate
                               </Button>
                           </DisabledReason>
+                      </Table.Td>
+                      <Table.Td ta="right" className={classes.compactActions}>
+                          <Button
+                              size="xs"
+                              variant="default"
+                              aria-label={t`Actions for ${candidateLabel}`}
+                              aria-haspopup="menu"
+                              onClick={(event) =>
+                                  contextMenu.open(event, userMenuEntries(candidate))
+                              }
+                          >
+                              {t`Actions`}
+                          </Button>
                       </Table.Td>
                   </Table.Tr>
               )
@@ -491,16 +505,41 @@ const AdminImpersonationPage = () => {
                                         />
                                     ) : (
                                         <>
-                                            <Table.ScrollContainer minWidth={760}>
-                                                <Table verticalSpacing="sm" highlightOnHover>
+                                            <Table.ScrollContainer minWidth={0}>
+                                                <Table
+                                                    className={classes.usersTable}
+                                                    verticalSpacing="sm"
+                                                    highlightOnHover
+                                                >
                                                     <Table.Thead>
                                                         <Table.Tr>
                                                             <Table.Th>User</Table.Th>
-                                                            <Table.Th>Activity</Table.Th>
-                                                            <Table.Th>Superadmin</Table.Th>
-                                                            <Table.Th>Name tag</Table.Th>
-                                                            <Table.Th ta="right">
+                                                            <Table.Th
+                                                                className={classes.desktopColumn}
+                                                            >
+                                                                Activity
+                                                            </Table.Th>
+                                                            <Table.Th
+                                                                className={classes.desktopColumn}
+                                                            >
+                                                                Superadmin
+                                                            </Table.Th>
+                                                            <Table.Th
+                                                                className={classes.desktopColumn}
+                                                            >
+                                                                Name tag
+                                                            </Table.Th>
+                                                            <Table.Th
+                                                                ta="right"
+                                                                className={classes.desktopColumn}
+                                                            >
                                                                 Impersonation
+                                                            </Table.Th>
+                                                            <Table.Th
+                                                                ta="right"
+                                                                className={classes.compactActions}
+                                                            >
+                                                                {t`Actions`}
                                                             </Table.Th>
                                                         </Table.Tr>
                                                     </Table.Thead>

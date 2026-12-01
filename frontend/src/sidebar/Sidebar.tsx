@@ -27,6 +27,7 @@ import { useCharacters } from "../hooks/useCharacters"
 
 export type SidebarProps = {
     character: Character
+    actionsOnly?: boolean
     onLoadFromFile: (file: File | null) => void
     onLoadSavedCharacter: (characterId: string) => Promise<void>
     onCreateCharacter: () => Promise<void>
@@ -39,6 +40,7 @@ type SidebarCharacterOption = {
 
 const Sidebar = ({
     character,
+    actionsOnly = false,
     onLoadFromFile,
     onLoadSavedCharacter,
     onCreateCharacter
@@ -234,7 +236,7 @@ const Sidebar = ({
                 {contextMenu.menu}
             </Modal>
 
-            <div className={classes.root}>
+            <div className={actionsOnly ? undefined : classes.root}>
                 <div className={classes.actions}>
                     <FileButton onChange={onLoadFromFile} accept="application/json">
                         {(props) => (
@@ -280,76 +282,78 @@ const Sidebar = ({
                     ) : null}
                 </div>
 
-                <ScrollArea className={classes.scroll} type="hover" scrollbarSize={8}>
-                    <div className={classes.dossier}>
-                        {notDefault(character, "clan") || clanName ? (
-                            <div
-                                className={classes.identity}
-                                style={{ "--clan": clanColor } as CSSProperties}
-                            >
-                                {officialClan ? (
-                                    <span className={classes.sigilWrap}>
+                {!actionsOnly ? (
+                    <ScrollArea className={classes.scroll} type="hover" scrollbarSize={8}>
+                        <div className={classes.dossier}>
+                            {notDefault(character, "clan") || clanName ? (
+                                <div
+                                    className={classes.identity}
+                                    style={{ "--clan": clanColor } as CSSProperties}
+                                >
+                                    {officialClan ? (
+                                        <span className={classes.sigilWrap}>
+                                            <span
+                                                className={classes.sigil}
+                                                style={
+                                                    {
+                                                        "--sigil": `url("${clans[officialClan].logo}")`
+                                                    } as CSSProperties
+                                                }
+                                                aria-hidden="true"
+                                            />
+                                        </span>
+                                    ) : null}
+                                    <div className={classes.identityText}>
                                         <span
-                                            className={classes.sigil}
-                                            style={
-                                                {
-                                                    "--sigil": `url("${clans[officialClan].logo}")`
-                                                } as CSSProperties
-                                            }
-                                            aria-hidden="true"
-                                        />
-                                    </span>
-                                ) : null}
-                                <div className={classes.identityText}>
-                                    <span
-                                        className={classes.name}
-                                        data-placeholder={!hasName || undefined}
-                                    >
-                                        {hasName ? character.name : "Unnamed"}
-                                    </span>
-                                    <span className={classes.lineage}>
-                                        <b>{clanName}</b>
-                                        {notDefault(character, "generation")
-                                            ? ` · ${character.generation}th gen.`
-                                            : null}
-                                        {notDefault(character, "predatorType")
-                                            ? ` · ${character.predatorType.name}`
-                                            : null}
-                                    </span>
+                                            className={classes.name}
+                                            data-placeholder={!hasName || undefined}
+                                        >
+                                            {hasName ? character.name : "Unnamed"}
+                                        </span>
+                                        <span className={classes.lineage}>
+                                            <b>{clanName}</b>
+                                            {notDefault(character, "generation")
+                                                ? ` · ${character.generation}th gen.`
+                                                : null}
+                                            {notDefault(character, "predatorType")
+                                                ? ` · ${character.predatorType.name}`
+                                                : null}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
-                        ) : (
-                            <Text className={classes.muted} ta="center" py="lg">
-                                Pick a clan to begin.
-                            </Text>
-                        )}
-                        {notDefault(character, "name") ? (
-                            <BasicsDisplay character={character} />
-                        ) : null}
-                        {notDefault(character, "attributes") ? (
-                            <AttributesDisplay attributes={character.attributes} />
-                        ) : null}
-                        {notDefault(character, "skills") ? (
-                            <SkillDisplay skills={character.skills} />
-                        ) : null}
-                        {notDefault(character, "disciplines") ? (
-                            <DisciplineDisplay
-                                powers={character.disciplines}
-                                rituals={character.rituals}
-                                ceremonies={character.ceremonies}
-                            />
-                        ) : null}
-                        {notDefault(character, "touchstones") ? (
-                            <TouchstoneDisplay touchstones={character.touchstones} />
-                        ) : null}
-                        {notDefault(character, "merits") || notDefault(character, "flaws") ? (
-                            <MeritsAndFlawsDisplay
-                                merits={character.merits}
-                                flaws={character.flaws}
-                            />
-                        ) : null}
-                    </div>
-                </ScrollArea>
+                            ) : (
+                                <Text className={classes.muted} ta="center" py="lg">
+                                    Pick a clan to begin.
+                                </Text>
+                            )}
+                            {notDefault(character, "name") ? (
+                                <BasicsDisplay character={character} />
+                            ) : null}
+                            {notDefault(character, "attributes") ? (
+                                <AttributesDisplay attributes={character.attributes} />
+                            ) : null}
+                            {notDefault(character, "skills") ? (
+                                <SkillDisplay skills={character.skills} />
+                            ) : null}
+                            {notDefault(character, "disciplines") ? (
+                                <DisciplineDisplay
+                                    powers={character.disciplines}
+                                    rituals={character.rituals}
+                                    ceremonies={character.ceremonies}
+                                />
+                            ) : null}
+                            {notDefault(character, "touchstones") ? (
+                                <TouchstoneDisplay touchstones={character.touchstones} />
+                            ) : null}
+                            {notDefault(character, "merits") || notDefault(character, "flaws") ? (
+                                <MeritsAndFlawsDisplay
+                                    merits={character.merits}
+                                    flaws={character.flaws}
+                                />
+                            ) : null}
+                        </div>
+                    </ScrollArea>
+                ) : null}
             </div>
         </>
     )

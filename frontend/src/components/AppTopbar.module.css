@@ -62,6 +62,10 @@
     min-width: 0;
 }
 
+.adminIcon {
+    display: none;
+}
+
 .navLink {
     position: relative;
     display: inline-flex;
@@ -197,6 +201,7 @@
 @media (max-width: 40em), (hover: none) {
     .searchTrigger {
         width: 34px;
+        flex: none;
         padding: 0;
         justify-content: center;
         border-color: transparent;
@@ -232,6 +237,59 @@
 
 .burger {
     margin-left: 4px;
+}
+
+@media (max-width: 28em) {
+    .adminLink {
+        justify-content: center;
+        width: 34px;
+        padding-inline: 0;
+        flex: none;
+    }
+
+    .adminLabel {
+        display: none;
+    }
+
+    .adminIcon {
+        display: block;
+    }
+}
+
+@media (max-width: 22.5em) {
+    .inner {
+        gap: var(--pg-space-2);
+        padding-inline: var(--pg-space-3);
+    }
+
+    .brand {
+        gap: 5px;
+    }
+
+    .wordmark {
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+    }
+
+    .navLink:not(.adminLink) {
+        padding-inline: 4px;
+        letter-spacing: 0.07em;
+    }
+
+    .navLink::after {
+        inset-inline: 4px;
+    }
+
+    .searchTrigger,
+    .burger {
+        margin-inline-start: 0;
+    }
+
+    /* Leave room for privileged navigation while retaining the brand mark. */
+    .inner:has(.adminLink) .wordmark,
+    .bar[data-impersonating] .wordmark {
+        display: none;
+    }
 }
 
 @media (max-width: 30em) {

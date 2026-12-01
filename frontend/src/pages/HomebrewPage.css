@@ -180,8 +180,9 @@
         flex-wrap: wrap;
     }
 
-    .hb-rules-header > :last-child {
+    .hb-rules-header > :has(> .hb-rules-toolbar) {
         flex: 1 1 100%;
+        min-width: 0;
     }
 }
 
@@ -193,6 +194,7 @@
     .hb-rules-toolbar .mantine-Select-root {
         flex: 1;
         width: auto;
+        min-width: 0;
     }
 }
 

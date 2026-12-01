@@ -44,6 +44,12 @@
         visibility 0s linear 0s;
 }
 
+.drawerActions {
+    flex: none;
+    padding-top: var(--pg-space-3);
+    border-top: 1px solid var(--pg-border);
+}
+
 .scrim {
     position: fixed;
     inset: var(--pg-topbar-h) 0 0 0;

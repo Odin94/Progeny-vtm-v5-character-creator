@@ -92,6 +92,7 @@ export const GrimoireEntry = ({
                     variant="light"
                     color="red"
                     fullWidth
+                    className={classes.entryAction}
                     disabled={Boolean(lockedReason)}
                     leftSection={
                         lockedReason ? (

@@ -236,6 +236,16 @@
     }
 }
 
+@media (max-width: 22.5em) {
+    .tile {
+        padding-inline: 5px;
+    }
+
+    .name {
+        font-size: 0.75rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .nudge:not(:disabled):not([data-picked])::after {
         animation: none;

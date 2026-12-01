@@ -64,6 +64,7 @@ const HomebrewEditorFrame = ({
                 </span>
             }
             classNames={{
+                inner: "hb-editor-modal__inner",
                 content: "hb-editor-modal",
                 header: "hb-editor-modal__header",
                 body: "hb-editor-modal__body"

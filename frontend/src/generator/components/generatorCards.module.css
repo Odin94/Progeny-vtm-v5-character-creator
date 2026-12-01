@@ -623,6 +623,18 @@
     gap: var(--pg-space-2);
 }
 
+.entryAction {
+    height: auto;
+    min-height: var(--button-height);
+    padding-block: 4px;
+}
+
+.entryAction :global(.mantine-Button-label) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+}
+
 .chosenMark {
     display: inline-flex;
     align-items: center;
