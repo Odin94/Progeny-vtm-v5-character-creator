@@ -243,9 +243,6 @@
 
 .landing__intro {
     position: relative;
-    display: grid;
-    gap: var(--pg-space-5);
-    align-items: end;
     padding-bottom: clamp(28px, 4vw, 40px);
     margin-bottom: clamp(48px, 7vw, 88px);
 }
@@ -649,11 +646,6 @@
 }
 
 @media (min-width: 62em) {
-    .landing__intro {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-        gap: var(--pg-space-12);
-    }
-
     .landing__guide-panel {
         grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
         align-items: center;

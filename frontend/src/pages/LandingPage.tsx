@@ -380,14 +380,9 @@ export default function LandingPage() {
                 >
                     <div className="landing__container">
                         <div className="landing__intro">
-                            <div className="landing__intro-heading">
-                                <h2 id="chapters-title" className="landing__section-title">
-                                    {t`Create, play, and share`}
-                                </h2>
-                            </div>
-                            <p className="landing__intro-copy">
-                                {t`The creator is the first step. Progeny also gives you a dedicated sheet for active play and account features for keeping your chronicles organized.`}
-                            </p>
+                            <h2 id="chapters-title" className="landing__section-title">
+                                {t`Create, play, and share`}
+                            </h2>
                         </div>
 
                         <ol className="landing__chapter-index">
@@ -398,8 +393,9 @@ export default function LandingPage() {
                                 plateFocus="58% 40%"
                                 title={t`Guided character creation`}
                                 bullets={[
-                                    t`Save and edit your character in your browser`,
-                                    t`Export to PDF, an importable save file or to Foundry`
+                                    t`Step by step creation, easy to use even for newcomers`,
+                                    t`Use without an account: Your character is saved in your browser`,
+                                    t`Export to PDF, Foundry or Inconnu - or play in Progeny`
                                 ]}
                                 action={
                                     <Button
@@ -421,7 +417,8 @@ export default function LandingPage() {
                                 bullets={[
                                     t`Highly automated online character sheet`,
                                     t`Use free-edit or XP-spending mode to grow your character`,
-                                    t`Powerful dice roller, including one-click rouse check and remorse rolls`
+                                    t`Powerful dice roller, including one-click rouse check and remorse rolls`,
+                                    t`Auto-share your dice rolls with your coterie & Storyteller (optional)`
                                 ]}
                             />
                             <Chapter

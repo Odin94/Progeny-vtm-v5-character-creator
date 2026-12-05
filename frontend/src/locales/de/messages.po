@@ -29,7 +29,7 @@ msgstr ""
 
 #: src/components/AppTopbar.tsx:94
 #: src/components/QuickNavigator.tsx:182
-#: src/pages/LandingPage.tsx:450
+#: src/pages/LandingPage.tsx:447
 #: src/pages/MePage.tsx:1671
 msgid "Account"
 msgstr ""
@@ -78,6 +78,10 @@ msgstr ""
 
 #: src/components/QuickNavigator.tsx:199
 msgid "Author custom rules and collections"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:421
+msgid "Auto-share your dice rolls with your coterie & Storyteller (optional)"
 msgstr ""
 
 #: src/generator/steps.ts:44
@@ -144,7 +148,7 @@ msgstr ""
 #: src/components/QuickNavigator.tsx:47
 #: src/components/QuickNavigator.tsx:173
 #: src/pages/LandingPage.tsx:39
-#: src/pages/LandingPage.tsx:420
+#: src/pages/LandingPage.tsx:416
 msgid "Character sheet"
 msgstr ""
 
@@ -160,7 +164,7 @@ msgstr ""
 msgid "Characters, coteries and settings"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:436
+#: src/pages/LandingPage.tsx:433
 msgid "Chat and auto-share dice rolls in play sessions"
 msgstr ""
 
@@ -189,12 +193,12 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:530
-#: src/pages/LandingPage.tsx:531
+#: src/pages/LandingPage.tsx:527
+#: src/pages/LandingPage.tsx:528
 msgid "Contact"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:484
+#: src/pages/LandingPage.tsx:481
 msgid "Contents"
 msgstr ""
 
@@ -234,7 +238,7 @@ msgstr ""
 msgid "Create Account"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:434
+#: src/pages/LandingPage.tsx:431
 msgid "Create an account to manage your characters in the cloud"
 msgstr ""
 
@@ -250,11 +254,11 @@ msgstr ""
 msgid "Create your first collection"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:385
+#: src/pages/LandingPage.tsx:384
 msgid "Create, play, and share"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:550
+#: src/pages/LandingPage.tsx:547
 msgid "Credits"
 msgstr ""
 
@@ -325,11 +329,11 @@ msgstr ""
 msgid "Export to other tools"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:402
-msgid "Export to PDF, an importable save file or to Foundry"
+#: src/pages/LandingPage.tsx:398
+msgid "Export to PDF, Foundry or Inconnu - or play in Progeny"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:467
+#: src/pages/LandingPage.tsx:464
 #: src/pages/MePage.tsx:1682
 msgid "Feature guide"
 msgstr ""
@@ -338,7 +342,7 @@ msgstr ""
 msgid "Feature Guide"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:483
+#: src/pages/LandingPage.tsx:480
 msgid "Feature guide contents"
 msgstr ""
 
@@ -390,7 +394,7 @@ msgstr ""
 msgid "Guide"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:399
+#: src/pages/LandingPage.tsx:394
 msgid "Guided character creation"
 msgstr ""
 
@@ -398,7 +402,7 @@ msgstr ""
 msgid "Guided step-by-step creation"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:422
+#: src/pages/LandingPage.tsx:418
 msgid "Highly automated online character sheet"
 msgstr ""
 
@@ -501,7 +505,7 @@ msgstr ""
 msgid "Open the character creator to recover this draft."
 msgstr ""
 
-#: src/pages/LandingPage.tsx:480
+#: src/pages/LandingPage.tsx:477
 msgid "Open the guide"
 msgstr ""
 
@@ -521,7 +525,7 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:432
+#: src/pages/LandingPage.tsx:429
 msgid "Play online"
 msgstr ""
 
@@ -542,7 +546,7 @@ msgstr ""
 msgid "Please try again."
 msgstr ""
 
-#: src/pages/LandingPage.tsx:424
+#: src/pages/LandingPage.tsx:420
 msgid "Powerful dice roller, including one-click rouse check and remorse rolls"
 msgstr ""
 
@@ -590,10 +594,6 @@ msgstr ""
 msgid "Run play sessions online"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:401
-msgid "Save and edit your character in your browser"
-msgstr ""
-
 #: src/components/QuickNavigator.tsx:191
 msgid "Save characters and join coteries"
 msgstr ""
@@ -626,7 +626,7 @@ msgstr ""
 msgid "Select your generation"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:435
+#: src/pages/LandingPage.tsx:432
 msgid "Share your characters with your coterie"
 msgstr ""
 
@@ -684,7 +684,7 @@ msgstr ""
 msgid "Start a collection for your Disciplines, Powers, Loresheets, Merits, Flaws, and Clans."
 msgstr ""
 
-#: src/pages/LandingPage.tsx:411
+#: src/pages/LandingPage.tsx:407
 msgid "Start creating"
 msgstr ""
 
@@ -694,6 +694,10 @@ msgstr ""
 
 #: src/sidebar/StepProgressStrip.tsx:44
 msgid "Step {stepNumber} of {totalSteps}: {stepLabel}. Show all steps"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:396
+msgid "Step by step creation, easy to use even for newcomers"
 msgstr ""
 
 #: src/sidebar/StepProgressStrip.tsx:58
@@ -706,10 +710,6 @@ msgstr ""
 
 #: src/generator/components/Final.tsx:219
 msgid "Take it to the table"
-msgstr ""
-
-#: src/pages/LandingPage.tsx:389
-msgid "The creator is the first step. Progeny also gives you a dedicated sheet for active play and account features for keeping your chronicles organized."
 msgstr ""
 
 #: src/generator/components/Final.tsx:274
@@ -741,11 +741,15 @@ msgstr ""
 msgid "Unnamed Character"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:423
+#: src/pages/LandingPage.tsx:419
 msgid "Use free-edit or XP-spending mode to grow your character"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:470
+#: src/pages/LandingPage.tsx:397
+msgid "Use without an account: Your character is saved in your browser"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:467
 msgid "Walkthroughs, tips and visual references for every part of Progeny."
 msgstr ""
 
@@ -765,7 +769,7 @@ msgstr ""
 msgid "Your account"
 msgstr ""
 
-#: src/pages/LandingPage.tsx:440
+#: src/pages/LandingPage.tsx:437
 msgid "Your account saves your characters, arranges them into coteries and shares read-only versions with your friends. Account features, like all of Progeny, are completely free."
 msgstr ""
 
