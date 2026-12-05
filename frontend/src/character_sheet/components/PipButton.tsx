@@ -1,5 +1,6 @@
 import { Tooltip } from "@mantine/core"
-import { memo, useRef, useState, type CSSProperties } from "react"
+import { useWindowEvent } from "@mantine/hooks"
+import { memo, useRef, useState, type CSSProperties, type RefObject } from "react"
 import classes from "./pips.module.css"
 
 type PipButtonProps = {
@@ -36,6 +37,36 @@ export const getPipStagger = (
     const steps = isFilling ? index - firstChangingIndex : firstChangingIndex - index
     if (steps < 0) return { delay: 0, changed: false }
     return { delay: Math.min(steps, MAX_STAGGER_STEPS) * STAGGER_MS, changed: true }
+}
+
+function PipTooltip({
+    target,
+    label,
+    onDismiss
+}: {
+    target: RefObject<HTMLButtonElement | null>
+    label: string
+    onDismiss: () => void
+}) {
+    useWindowEvent(
+        "keydown",
+        (event) => {
+            if (event.key !== "Escape") return
+            event.stopPropagation()
+            onDismiss()
+        },
+        { capture: true }
+    )
+
+    return (
+        <Tooltip
+            target={target}
+            label={label}
+            opened
+            events={{ hover: false, focus: false, touch: false }}
+            withArrow
+        />
+    )
 }
 
 const PipButton = ({
@@ -87,14 +118,15 @@ const PipButton = ({
                     <span className={classes.fill} />
                 </span>
             </button>
-            {/* A sheet has hundreds of pips. Create a floating tooltip only when needed. */}
+            {/* Mount lazily, with visibility controlled by the pip rather than the delay group. */}
             {tooltipLabel && (hovered || focused) ? (
-                <Tooltip
+                <PipTooltip
                     target={buttonRef}
                     label={tooltipLabel}
-                    defaultOpened
-                    events={{ hover: false, focus: false, touch: false }}
-                    withArrow
+                    onDismiss={() => {
+                        setHovered(false)
+                        setFocused(false)
+                    }}
                 />
             ) : null}
         </>

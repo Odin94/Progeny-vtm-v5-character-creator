@@ -1,4 +1,15 @@
-import { Box, Button, Center, Group, Loader, Tabs, Text, Textarea, TextInput } from "@mantine/core"
+import {
+    Box,
+    Button,
+    Center,
+    Group,
+    Loader,
+    Tabs,
+    Text,
+    Textarea,
+    TextInput,
+    Tooltip
+} from "@mantine/core"
 import { IconArrowLeft } from "@tabler/icons-react"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import posthog from "posthog-js"
@@ -520,8 +531,14 @@ const MeritFlawSelectModal = ({ opened, onClose, options, type }: MeritFlawSelec
         tone: "accent" | "blood"
     ) => {
         const existingLevel = getExistingLevel(item)
-        return (
-            <OptionCard disabled={!!blockedReason} {...navProps}>
+        const availableLevels = item.cost.filter((level) => level > existingLevel)
+        const nextLevel = Math.min(...availableLevels)
+        const xpHint =
+            mode === "xp" && availableLevels.length > 0
+                ? `${type === "merit" && availableLevels.length > 1 ? "From " : ""}${getCostForItem(item, nextLevel)} XP`
+                : undefined
+        const card = (
+            <OptionCard disabled={!!blockedReason} aria-description={xpHint} {...navProps}>
                 <OptionHead
                     name={item.name}
                     tags={
@@ -540,6 +557,7 @@ const MeritFlawSelectModal = ({ opened, onClose, options, type }: MeritFlawSelec
                 {blockedReason ? <DisabledLine>{blockedReason}</DisabledLine> : null}
             </OptionCard>
         )
+        return xpHint ? <Tooltip label={xpHint}>{card}</Tooltip> : card
     }
 
     const renderLevelPicker = (meritFlaw: DisplayMeritFlaw) => (
@@ -570,10 +588,12 @@ const MeritFlawSelectModal = ({ opened, onClose, options, type }: MeritFlawSelec
                         return (
                             <PipButton
                                 key={level}
+                                index={level - 1}
+                                label="Level"
                                 filled={selectedLevel >= level}
                                 onClick={() => setSelectedLevel(level)}
                                 disabledReason={disabledReason}
-                                xpCost={type === "flaw" || mode !== "xp" ? undefined : cost}
+                                xpCost={mode === "xp" ? cost : undefined}
                             />
                         )
                     })}
@@ -875,10 +895,12 @@ const MeritFlawSelectModal = ({ opened, onClose, options, type }: MeritFlawSelec
                                 return (
                                     <PipButton
                                         key={level}
+                                        index={level - 1}
+                                        label="Level"
                                         filled={customLevel >= level}
                                         onClick={() => setCustomLevel(level)}
                                         disabledReason={disabledReason}
-                                        xpCost={type === "flaw" || mode !== "xp" ? undefined : cost}
+                                        xpCost={mode === "xp" ? cost : undefined}
                                     />
                                 )
                             })}
