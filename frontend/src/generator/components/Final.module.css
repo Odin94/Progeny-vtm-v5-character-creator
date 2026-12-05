@@ -340,6 +340,14 @@
     color: var(--pg-ink-2);
 }
 
+.steps:focus {
+    outline: none;
+}
+
+.steps code {
+    white-space: nowrap;
+}
+
 .secondaryRow {
     display: flex;
     flex-wrap: wrap;

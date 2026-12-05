@@ -1,4 +1,5 @@
 import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { downloadVttCharacter, type VttDownloadFormat } from "../vttDownloads"
 import { useDisclosure } from "@mantine/hooks"
 import {
@@ -639,6 +640,40 @@ function ExportList({
                         >
                             Inconnu (Discord Bot)
                         </a>
+                        <Popover
+                            position="bottom"
+                            width={260}
+                            withArrow
+                            shadow="md"
+                            trapFocus
+                            returnFocus
+                        >
+                            <Popover.Target>
+                                <IconButton
+                                    size="sm"
+                                    label={t`How to import into Inconnu`}
+                                    icon={<IconQuestionMark size={14} stroke={2} />}
+                                />
+                            </Popover.Target>
+                            <Popover.Dropdown>
+                                <ol className={classes.steps} tabIndex={-1} data-autofocus>
+                                    <li>
+                                        <Trans>Download the Inconnu JSON file.</Trans>
+                                    </li>
+                                    <li>
+                                        <Trans>
+                                            Run <code>/character import</code> in Discord.
+                                        </Trans>
+                                    </li>
+                                    <li>
+                                        <Trans>
+                                            Choose <strong>Progeny</strong> for <code>source</code>,
+                                            attach the JSON under <code>file</code>, and submit.
+                                        </Trans>
+                                    </li>
+                                </ol>
+                            </Popover.Dropdown>
+                        </Popover>
                     </span>
                     <span className={classes.exportDescription}>
                         For the Inconnu Discord character manager

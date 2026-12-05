@@ -116,7 +116,7 @@ msgstr ""
 msgid "Ceremonies"
 msgstr ""
 
-#: src/generator/components/Final.tsx:189
+#: src/generator/components/Final.tsx:198
 msgid "Character complete"
 msgstr ""
 
@@ -152,7 +152,7 @@ msgstr ""
 msgid "Character sheet"
 msgstr ""
 
-#: src/generator/components/Final.tsx:223
+#: src/generator/components/Final.tsx:232
 msgid "Character Sheet"
 msgstr ""
 
@@ -168,12 +168,16 @@ msgstr ""
 msgid "Chat and auto-share dice rolls in play sessions"
 msgstr ""
 
-#: src/generator/components/Final.tsx:97
+#: src/generator/components/Final.tsx:106
 msgid "Childe of {sireName}"
 msgstr ""
 
 #: src/generator/components/GenerationPicker.tsx:40
 msgid "Childer"
+msgstr ""
+
+#: src/generator/components/Final.tsx:669
+msgid "Choose <0>Progeny</0> for <1>source</1>, attach the JSON under <2>file</2>, and submit."
 msgstr ""
 
 #: src/character_sheet/sections/TopData.tsx:300
@@ -189,7 +193,7 @@ msgstr ""
 msgid "Community Library"
 msgstr ""
 
-#: src/generator/components/sharedGeneratorUi.tsx:258
+#: src/generator/components/sharedGeneratorUi.tsx:268
 msgid "Confirm"
 msgstr ""
 
@@ -203,7 +207,7 @@ msgid "Contents"
 msgstr ""
 
 #: src/components/QuickNavigator.tsx:223
-#: src/generator/components/Final.tsx:334
+#: src/generator/components/Final.tsx:343
 msgid "Cookie preferences"
 msgstr ""
 
@@ -230,11 +234,11 @@ msgstr ""
 msgid "Could not stop impersonation"
 msgstr ""
 
-#: src/generator/components/Final.tsx:291
+#: src/generator/components/Final.tsx:300
 msgid "Create a free account"
 msgstr ""
 
-#: src/generator/components/Final.tsx:305
+#: src/generator/components/Final.tsx:314
 msgid "Create Account"
 msgstr ""
 
@@ -297,8 +301,12 @@ msgid "Download Inconnu Discord commands"
 msgstr ""
 
 #: src/components/QuickNavigator.tsx:57
-#: src/generator/components/Final.tsx:236
+#: src/generator/components/Final.tsx:245
 msgid "Download PDF"
+msgstr ""
+
+#: src/generator/components/Final.tsx:661
+msgid "Download the Inconnu JSON file."
 msgstr ""
 
 #: src/pages/LandingPage.tsx:327
@@ -325,7 +333,7 @@ msgstr ""
 msgid "Export Inconnu JSON"
 msgstr ""
 
-#: src/generator/components/Final.tsx:262
+#: src/generator/components/Final.tsx:271
 msgid "Export to other tools"
 msgstr ""
 
@@ -338,7 +346,7 @@ msgstr ""
 msgid "Feature guide"
 msgstr ""
 
-#: src/generator/components/Final.tsx:318
+#: src/generator/components/Final.tsx:327
 msgid "Feature Guide"
 msgstr ""
 
@@ -346,7 +354,7 @@ msgstr ""
 msgid "Feature guide contents"
 msgstr ""
 
-#: src/generator/components/Final.tsx:326
+#: src/generator/components/Final.tsx:335
 msgid "Feedback & support"
 msgstr ""
 
@@ -354,11 +362,11 @@ msgstr ""
 msgid "Feedback & Support"
 msgstr ""
 
-#: src/generator/components/Final.tsx:166
+#: src/generator/components/Final.tsx:175
 msgid "Filling in {charName}…"
 msgstr ""
 
-#: src/generator/components/Final.tsx:166
+#: src/generator/components/Final.tsx:175
 msgid "Filling in your character…"
 msgstr ""
 
@@ -424,11 +432,15 @@ msgstr ""
 msgid "Homebrew library"
 msgstr ""
 
+#: src/generator/components/Final.tsx:654
+msgid "How to import into Inconnu"
+msgstr ""
+
 #: src/components/AppTopbar.tsx:44
 msgid "Impersonation stopped"
 msgstr ""
 
-#: src/generator/components/Final.tsx:254
+#: src/generator/components/Final.tsx:263
 msgid "JSON save file to load later"
 msgstr ""
 
@@ -440,7 +452,7 @@ msgstr ""
 msgid "Landing page"
 msgstr ""
 
-#: src/generator/components/Final.tsx:161
+#: src/generator/components/Final.tsx:170
 msgid "Loading the sheet…"
 msgstr ""
 
@@ -452,7 +464,7 @@ msgstr ""
 msgid "Main"
 msgstr ""
 
-#: src/generator/components/Final.tsx:294
+#: src/generator/components/Final.tsx:303
 msgid "Manage multiple characters in the cloud"
 msgstr ""
 
@@ -517,7 +529,7 @@ msgstr ""
 msgid "Pages"
 msgstr ""
 
-#: src/generator/components/Final.tsx:169
+#: src/generator/components/Final.tsx:178
 msgid "PDF ready"
 msgstr ""
 
@@ -529,7 +541,7 @@ msgstr ""
 msgid "Play online"
 msgstr ""
 
-#: src/generator/components/Final.tsx:224
+#: src/generator/components/Final.tsx:233
 msgid "Play this character right away"
 msgstr ""
 
@@ -558,7 +570,7 @@ msgstr ""
 msgid "Predator Type"
 msgstr ""
 
-#: src/generator/components/Final.tsx:171
+#: src/generator/components/Final.tsx:180
 msgid "Print-ready character sheet"
 msgstr ""
 
@@ -578,7 +590,7 @@ msgstr ""
 msgid "Read on"
 msgstr ""
 
-#: src/generator/components/Final.tsx:343
+#: src/generator/components/Final.tsx:352
 msgid "Reset character"
 msgstr ""
 
@@ -590,7 +602,11 @@ msgstr ""
 msgid "Roll dice"
 msgstr ""
 
-#: src/generator/components/Final.tsx:295
+#: src/generator/components/Final.tsx:664
+msgid "Run <0>/character import</0> in Discord."
+msgstr ""
+
+#: src/generator/components/Final.tsx:304
 msgid "Run play sessions online"
 msgstr ""
 
@@ -598,15 +614,15 @@ msgstr ""
 msgid "Save characters and join coteries"
 msgstr ""
 
-#: src/generator/components/Final.tsx:250
+#: src/generator/components/Final.tsx:259
 msgid "Save File"
 msgstr ""
 
-#: src/generator/components/Final.tsx:253
+#: src/generator/components/Final.tsx:262
 msgid "Save file ready"
 msgstr ""
 
-#: src/generator/components/Final.tsx:213
+#: src/generator/components/Final.tsx:222
 msgid "Saved in this browser."
 msgstr ""
 
@@ -630,7 +646,7 @@ msgstr ""
 msgid "Share your characters with your coterie"
 msgstr ""
 
-#: src/generator/components/Final.tsx:296
+#: src/generator/components/Final.tsx:305
 msgid "Share your characters with your friends"
 msgstr ""
 
@@ -708,11 +724,11 @@ msgstr ""
 msgid "Stop"
 msgstr ""
 
-#: src/generator/components/Final.tsx:219
+#: src/generator/components/Final.tsx:228
 msgid "Take it to the table"
 msgstr ""
 
-#: src/generator/components/Final.tsx:274
+#: src/generator/components/Final.tsx:283
 msgid "The download didn't work"
 msgstr ""
 
@@ -777,7 +793,7 @@ msgstr ""
 msgid "Your generation sets your starting Blood Potency and bonus XP."
 msgstr ""
 
-#: src/generator/components/Final.tsx:89
+#: src/generator/components/Final.tsx:98
 msgid "Your Kindred Awaits"
 msgstr ""
 
