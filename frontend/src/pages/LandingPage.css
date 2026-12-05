@@ -1,6 +1,12 @@
 /* Landing page — "the cover and first spread of the rulebook".
    Tokens: src/index.css (--pg-*). Docs: frontend/DESIGN.md. */
 
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.landing) {
+        scroll-behavior: smooth;
+    }
+}
+
 .landing {
     min-height: 100dvh;
     color: var(--pg-ink);
@@ -232,6 +238,7 @@
 
 .landing__chapters {
     padding-block: clamp(64px, 10vw, 128px) clamp(56px, 8vw, 104px);
+    scroll-margin-top: var(--pg-topbar-h);
 }
 
 .landing__intro {
