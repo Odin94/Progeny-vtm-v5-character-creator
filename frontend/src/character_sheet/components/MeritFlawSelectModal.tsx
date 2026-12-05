@@ -532,10 +532,9 @@ const MeritFlawSelectModal = ({ opened, onClose, options, type }: MeritFlawSelec
     ) => {
         const existingLevel = getExistingLevel(item)
         const availableLevels = item.cost.filter((level) => level > existingLevel)
-        const nextLevel = Math.min(...availableLevels)
         const xpHint =
-            mode === "xp" && availableLevels.length > 0
-                ? `${type === "merit" && availableLevels.length > 1 ? "From " : ""}${getCostForItem(item, nextLevel)} XP`
+            mode === "xp" && type === "merit" && availableLevels.length > 0
+                ? `${availableLevels.length > 1 ? "From " : ""}${getCostForItem(item, Math.min(...availableLevels))} XP`
                 : undefined
         const card = (
             <OptionCard disabled={!!blockedReason} aria-description={xpHint} {...navProps}>
@@ -593,7 +592,7 @@ const MeritFlawSelectModal = ({ opened, onClose, options, type }: MeritFlawSelec
                                 filled={selectedLevel >= level}
                                 onClick={() => setSelectedLevel(level)}
                                 disabledReason={disabledReason}
-                                xpCost={mode === "xp" ? cost : undefined}
+                                xpCost={cost > 0 ? cost : undefined}
                             />
                         )
                     })}
@@ -900,7 +899,7 @@ const MeritFlawSelectModal = ({ opened, onClose, options, type }: MeritFlawSelec
                                         filled={customLevel >= level}
                                         onClick={() => setCustomLevel(level)}
                                         disabledReason={disabledReason}
-                                        xpCost={mode === "xp" ? cost : undefined}
+                                        xpCost={cost > 0 ? cost : undefined}
                                     />
                                 )
                             })}
