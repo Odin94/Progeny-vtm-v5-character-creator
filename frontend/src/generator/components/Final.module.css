@@ -190,12 +190,12 @@
 
 .action[data-primary] {
     border-color: rgba(255, 220, 220, 0.14);
-    background: color-mix(in srgb, var(--pg-blood) 64%, var(--pg-surface-2));
+    background: color-mix(in srgb, var(--pg-blood) 44%, var(--pg-surface-2));
 }
 
 @media (hover: hover) and (pointer: fine) {
     .action[data-primary]:not(:disabled):hover {
-        background-color: color-mix(in srgb, var(--pg-blood) 80%, var(--pg-surface-2));
+        background-color: color-mix(in srgb, var(--pg-blood) 56%, var(--pg-surface-2));
     }
 }
 
