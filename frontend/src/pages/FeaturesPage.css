@@ -354,19 +354,6 @@
     background: var(--pg-gold-dim);
 }
 
-.features__placeholder {
-    display: flex;
-    align-items: center;
-    gap: var(--pg-space-3);
-    min-height: 92px;
-    padding: var(--pg-space-4) var(--pg-space-5);
-    font-size: 0.875rem;
-    color: var(--pg-ink-3);
-    background: var(--pg-sunken);
-    border: 1px dashed var(--pg-border-gold);
-    border-radius: var(--pg-radius-md);
-}
-
 /* ---- Previous / next chapter ---------------------------------------------------- */
 
 .features__pager {

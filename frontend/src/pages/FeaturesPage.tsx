@@ -4,8 +4,7 @@ import {
     IconArrowLeft,
     IconArrowRight,
     IconArrowUpRight,
-    IconChevronDown,
-    IconPhoto
+    IconChevronDown
 } from "@tabler/icons-react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState, type ReactNode } from "react"
@@ -15,6 +14,8 @@ import nicknameImage from "~/assets/feature-docs-images/account/1nickname.jpeg"
 import charactersImage from "~/assets/feature-docs-images/account/2characters.jpeg"
 import creatorImage from "~/assets/feature-docs-images/character-creation/creator.jpeg"
 import exportImage from "~/assets/feature-docs-images/character-creation/export.png"
+import generationImage from "~/assets/feature-docs-images/character-creation/generation.jpeg"
+import ceremoniesImage from "~/assets/feature-docs-images/character-creation/ceremonies.jpeg"
 import importExportImage from "~/assets/feature-docs-images/character-creation/import-export.jpeg"
 import landingImage from "~/assets/feature-docs-images/character-creation/landing.jpeg"
 import coteriesImage from "~/assets/feature-docs-images/coteries/1coteries.jpeg"
@@ -46,7 +47,7 @@ import "./FeaturesPage.css"
 type FeatureSection = {
     id: string
     title: string
-    content?: ReactNode
+    content: ReactNode
 }
 
 type FeaturePageId =
@@ -101,9 +102,8 @@ const featurePages: FeaturePage[] = [
                         <Text component="p">
                             You can use the sidebar to navigate between steps and change your mind
                             on previous entries, for example, change attributes after picking your
-                            disciplines. Some choices will reset other choices. If you pick a
-                            different clan, it will reset your chosen discipline as the new clan has
-                            access to a different set of disciplines.
+                            Disciplines. Changing your clan can reset choices that depend on it,
+                            like the Discipline powers you picked for your old clan.
                         </Text>
                         <Text component="p">
                             On wider screens you will see an overview of your character on the left
@@ -113,6 +113,44 @@ const featurePages: FeaturePage[] = [
                         <FeatureImage
                             src={creatorImage}
                             alt="Progeny guided character creator with a character overview"
+                        />
+                    </>
+                )
+            },
+            {
+                id: "generation",
+                title: "Generation and bonus XP",
+                content: (
+                    <>
+                        <Text component="p">
+                            Pick your generation in the dropdown to see your starting Blood Potency
+                            and bonus XP before you confirm. If you pick 10th or 11th generation,
+                            you also get two extra advantage dots and two extra flaw dots.
+                            Thin-bloods start at 14th generation.
+                        </Text>
+                        <FeatureImage
+                            src={generationImage}
+                            alt="Generation picker showing the starting Blood Potency and bonus XP"
+                        />
+                    </>
+                )
+            },
+            {
+                id: "rituals-and-ceremonies",
+                title: "Rituals and ceremonies",
+                content: (
+                    <>
+                        <Text component="p">
+                            If you pick a Blood Sorcery power, you’ll get a Rituals step where you
+                            can choose one free level 1 ritual. A dot in Oblivion opens the
+                            Ceremonies step, where you can choose a free level 1 ceremony. Each
+                            ceremony shows which Oblivion power it needs. If none are available, you
+                            can go back and change your powers or continue. The Mystic of the Void
+                            merit opens this step and lets you pick without the prerequisite power.
+                        </Text>
+                        <FeatureImage
+                            src={ceremoniesImage}
+                            alt="Oblivion ceremony choices showing their prerequisite powers"
                         />
                     </>
                 )
@@ -149,28 +187,35 @@ const featurePages: FeaturePage[] = [
                 content: (
                     <>
                         <Text component="p">
-                            By default, your character will be saved in your browser. This means
-                            that clearing your browser data may delete your character. To keep your
-                            character safe, click Save File to download it as a <code>.json</code>{" "}
-                            file. You can load it again from the creator sidebar or the sheet menu.
-                            Both places also let you drop the file into the file picker.
+                            The creator saves your progress in this browser, even without an
+                            account. If you come back later and click “Embrace a new character,” you
+                            can continue where you left off. When you reach the final step, click
+                            Character Sheet to play or Download PDF for a print-ready copy.
+                        </Text>
+                        <Text component="p">
+                            Clearing your browser data can delete your character. Use Save File to
+                            keep a <code>.json</code> backup that you can load again from the
+                            creator sidebar or the sheet menu.
                         </Text>
                         <FeatureImage
                             src={importExportImage}
                             alt="Loading a character file from the creator"
                         />
                         <Text component="p">
-                            You can also sign up for a free account to save your character in the
-                            cloud. This also lets you easily create and manage multiple characters
-                            in Progeny.
+                            With a free account, you can save and switch between multiple
+                            characters. When you click “Embrace a new character” with a character
+                            already open, choose Keep editing to resume or Save and start new to
+                            save it to your account and start another.
                         </Text>
                         <Text component="p">
-                            If you want to use your character outside of Progeny, you can export it
-                            to Inconnu or Foundry VTT (WoD5E). The last step of the creator has a
-                            print-ready PDF, your Progeny save file, and separate downloads for
-                            Foundry JSON, Inconnu JSON, and Inconnu Discord commands.
+                            For Foundry VTT (WoD5E) or Inconnu, pick a download under Export to
+                            other tools on the final step. Inconnu has separate downloads for JSON
+                            and Discord commands.
                         </Text>
-                        <FeatureImage src={exportImage} alt="Progeny character export options" />
+                        <FeatureImage
+                            src={exportImage}
+                            alt="Options to play, save, and export a finished character"
+                        />
                     </>
                 )
             }
@@ -377,7 +422,12 @@ const featurePages: FeaturePage[] = [
                             Click the chat button on the sheet to create a session or join one. If
                             you’re hosting, send your friends the session ID so they can join you.
                             Your dice rolls are shared automatically while you’re connected. You can
-                            turn this off with Share my rolls in the chat.
+                            turn this off with Share my rolls in the chat. For a regular group, you
+                            can also join your{" "}
+                            <Anchor component={Link} to="/features/coteries">
+                                coterie’s chat
+                            </Anchor>
+                            .
                         </Text>
                         <FeatureImage
                             src={chatImage}
@@ -417,8 +467,11 @@ const featurePages: FeaturePage[] = [
                             <List.Item>
                                 Taking personal notes on your character or Coterie
                             </List.Item>
+                            <List.Item>
+                                Creating Homebrew collections and copying collections from the
+                                Community Library
+                            </List.Item>
                         </List>
-                        <Text component="p">And then some more.</Text>
                     </>
                 )
             },
@@ -429,12 +482,8 @@ const featurePages: FeaturePage[] = [
                     <>
                         <List withPadding>
                             <List.Item>
-                                Under Profile, give yourself a nickname to display to other players
-                                on Progeny. This keeps your full email address private.
-                            </List.Item>
-                            <List.Item>
-                                If you don’t set a username, parts of your email address may be used
-                                as a placeholder nickname.
+                                Open Profile and click Edit nickname to choose the name other
+                                players see. Friends use that nickname to share characters with you.
                             </List.Item>
                             <List.Item>
                                 You can delete your account by sending me a message on any platform
@@ -513,15 +562,17 @@ const featurePages: FeaturePage[] = [
                         </Text>
                         <FeatureImage src={coteriesImage} alt="Coteries tab on the account page" />
                         <Text component="p">
-                            Open your coterie and click Invite player to get a link for a friend.
-                            Once they’ve joined, they can add a character from the Coteries tab on
-                            their account page.
+                            If you own the coterie, open it and click Invite player to get a link
+                            for a friend. Once they’ve signed in and accepted the invitation, they
+                            can open the Coteries tab on their account page and choose Add Character
+                            from the coterie’s menu.
                         </Text>
                         <Text component="p">
-                            Coteries come with a coterie-specific chat that all members can join at
-                            any time. This chat works like any other chat on Progeny: auto-shared
-                            dice rolls and ephemeral messages that will be deleted after the chat is
-                            inactive for a bit.
+                            Click Chat next to your coterie to join its session. Anyone in the
+                            coterie can join without a session ID. While you’re connected, your
+                            rolls are shared by default. Switch off Share my rolls in the chat to
+                            keep them to yourself. Chat messages expire after a period of
+                            inactivity.
                         </Text>
                     </>
                 )
@@ -533,10 +584,9 @@ const featurePages: FeaturePage[] = [
                     <>
                         <Text component="p">
                             Every member of a coterie can go to the coterie’s details view by
-                            clicking the “View” button. Here you can see a summary of everyone’s
-                            character sheet and the coterie chat. Everyone can also take private
-                            notes on the coterie or chronicle here. These notes are <em>not</em>{" "}
-                            shared with other players or the Storyteller.
+                            clicking View. Here you can see a summary of everyone’s character sheet
+                            and join the coterie chat automatically. Use Private notes to keep track
+                            of the chronicle. Only you can see those notes.
                         </Text>
                         <FeatureImage
                             src={coterieDetailsImage}
@@ -627,7 +677,8 @@ const featurePages: FeaturePage[] = [
                         <Text component="p">
                             Open a collection to read its rules. If you want to use or change it,
                             sign in and click Copy to my account. You get your own editable copy in
-                            My Homebrew.
+                            My Homebrew. While signed in, you can also rate the public collection or
+                            leave a comment on its page.
                         </Text>
                         <FeatureImage
                             src={libraryEntryImage}
@@ -654,7 +705,9 @@ const featurePages: FeaturePage[] = [
                             Progeny submits a copy of the collection as it is now for review. If you
                             edit it later, submit it again to update the public version. The last
                             approved version stays in the library while the update is being
-                            reviewed. You can check the status under Your publication requests.
+                            reviewed. You can check the status under Your publication requests. To
+                            take your collection out of the library, open its public page and choose
+                            Unpublish.
                         </Text>
                     </>
                 )
@@ -842,15 +895,6 @@ const featurePages: FeaturePage[] = [
 ]
 
 const chapterNumber = (index: number) => String(index + 1).padStart(2, "0")
-
-function ImagePlaceholder({ label = "Image coming soon" }: { label?: string }) {
-    return (
-        <div className="features__placeholder">
-            <IconPhoto size={22} stroke={1.4} />
-            <span>{label}</span>
-        </div>
-    )
-}
 
 /** A screenshot set like a plate in a rulebook: framed, with its description as caption. */
 function FeatureImage({ src, alt }: { src: string; alt: string }) {
@@ -1066,7 +1110,7 @@ export default function FeaturesPage({ pageId }: FeaturesPageProps) {
                 <div className="features__layout">
                     <aside className="features__sidebar">{navigation}</aside>
 
-                    <article className="features__article" id={currentPage.id}>
+                    <article className="features__article">
                         {currentPage.intro ? (
                             <div className="features__intro">{currentPage.intro}</div>
                         ) : null}
@@ -1084,11 +1128,7 @@ export default function FeaturesPage({ pageId }: FeaturesPageProps) {
                                     </span>
                                     {section.title}
                                 </h2>
-                                {section.content ? (
-                                    <div className="features__prose">{section.content}</div>
-                                ) : (
-                                    <ImagePlaceholder label="Content and screenshots coming soon" />
-                                )}
+                                <div className="features__prose">{section.content}</div>
                             </section>
                         ))}
 
