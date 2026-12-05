@@ -420,6 +420,7 @@
 }
 
 .kofi {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--pg-space-3);
@@ -474,6 +475,62 @@
     transition:
         transform var(--pg-dur-fast) var(--ease-out),
         color var(--pg-dur-fast) var(--ease-out);
+}
+
+.heartFountain {
+    position: absolute;
+    z-index: 1;
+    top: 35%;
+    left: 50%;
+    pointer-events: none;
+}
+
+.heartParticle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--pg-blood-bright);
+    animation: heartFountain calc(var(--heart-fountain-duration) - var(--heart-delay)) linear
+        var(--heart-delay) both;
+}
+
+.heartParticle:nth-child(3n) {
+    color: var(--mantine-color-red-3);
+}
+
+.heartParticle:nth-child(5n) {
+    color: var(--pg-gold);
+}
+
+@keyframes heartFountain {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.35);
+        animation-timing-function: var(--ease-out);
+    }
+
+    16% {
+        opacity: 0.9;
+    }
+
+    56% {
+        opacity: 0.85;
+        transform: translate(calc(var(--heart-drift) * 0.7), var(--heart-peak))
+            rotate(calc(var(--heart-rotation) * 0.45));
+        animation-timing-function: ease-in;
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(var(--heart-drift), calc(var(--heart-peak) + 52px))
+            rotate(var(--heart-rotation)) scale(0.65);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heartFountain {
+        display: none;
+    }
 }
 
 .kofiTitle {

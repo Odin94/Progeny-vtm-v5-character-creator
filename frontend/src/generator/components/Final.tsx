@@ -12,6 +12,7 @@ import {
     IconDownload,
     IconFileText,
     IconHeart,
+    IconHeartFilled,
     IconHelpHexagon,
     IconMessageCircle,
     IconQuestionMark,
@@ -20,7 +21,14 @@ import {
 } from "@tabler/icons-react"
 import { useAuth } from "../../hooks/useAuth"
 import { Alert, Button, Popover, ScrollArea } from "@mantine/core"
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import {
+    useEffect,
+    useRef,
+    useState,
+    type CSSProperties,
+    type MouseEvent,
+    type ReactNode
+} from "react"
 import ErrorDetails from "~/components/ErrorDetails"
 import { CONTACT_LINKS } from "~/constants/contactLinks"
 import ResetModal from "../../components/ResetModal"
@@ -345,21 +353,7 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                         </div>
 
                         <footer className={classes.footer}>
-                            <a
-                                href={CONTACT_LINKS.kofi.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={classes.kofi}
-                            >
-                                <IconCoffee size={20} className={classes.kofiCoffee} />
-                                <span>
-                                    <span className={classes.kofiTitle}>Support on Ko-Fi</span>
-                                    <span className={classes.kofiSub}>
-                                        Help keep Progeny growing
-                                    </span>
-                                </span>
-                                <IconHeart size={16} className={classes.kofiHeart} />
-                            </a>
+                            <KoFiLink />
                             <p className={classes.social}>
                                 Feedback or ideas? Find Odin on{" "}
                                 <a
@@ -402,6 +396,105 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
                 closeResetModal={closeResetModal}
             />
         </div>
+    )
+}
+
+const heartFountainDuration = 1000
+// Horizontal drift, peak height, rotation, size, and launch delay for each heart.
+const heartTrajectories = [
+    [-112, -76, -34, 15, 70],
+    [-96, -123, -22, 12, 0],
+    [-76, -93, -20, 20, 45],
+    [-63, -147, -32, 13, 80],
+    [-49, -105, 13, 11, 140],
+    [-35, -159, -13, 18, 30],
+    [-16, -117, -23, 12, 100],
+    [6, -171, 8, 17, 0],
+    [22, -124, 26, 13, 145],
+    [38, -153, 17, 20, 40],
+    [54, -90, -11, 12, 95],
+    [69, -135, 32, 15, 80],
+    [86, -99, 23, 18, 20],
+    [108, -77, 33, 14, 110]
+] as const
+
+function KoFiLink() {
+    const [showFountain, setShowFountain] = useState(false)
+    const navigationTimer = useRef<number | undefined>(undefined)
+
+    useEffect(() => () => window.clearTimeout(navigationTimer.current), [])
+
+    const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+        if (
+            event.defaultPrevented ||
+            !event.isTrusted ||
+            event.detail === 0 ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+            return
+        }
+
+        event.preventDefault()
+        if (navigationTimer.current !== undefined) return
+
+        const link = event.currentTarget
+        setShowFountain(true)
+        navigationTimer.current = window.setTimeout(() => {
+            navigationTimer.current = undefined
+            setShowFountain(false)
+            // Same-tab anchor navigation also works after the click's user activation expires.
+            link.click()
+        }, heartFountainDuration)
+    }
+
+    return (
+        <a
+            href={CONTACT_LINKS.kofi.href}
+            rel="noopener noreferrer"
+            className={classes.kofi}
+            onClick={handleClick}
+        >
+            <IconCoffee size={20} className={classes.kofiCoffee} aria-hidden="true" />
+            <span>
+                <span className={classes.kofiTitle}>Support on Ko-Fi</span>
+                <span className={classes.kofiSub}>Help keep Progeny growing</span>
+            </span>
+            <IconHeart size={16} className={classes.kofiHeart} aria-hidden="true" />
+            {showFountain ? (
+                <span
+                    className={classes.heartFountain}
+                    data-testid="kofi-heart-fountain"
+                    aria-hidden="true"
+                    style={
+                        {
+                            "--heart-fountain-duration": `${heartFountainDuration}ms`
+                        } as CSSProperties
+                    }
+                >
+                    {heartTrajectories.map(([drift, peak, rotation, size, delay]) => (
+                        <IconHeartFilled
+                            key={drift}
+                            size={size}
+                            className={classes.heartParticle}
+                            focusable="false"
+                            style={
+                                {
+                                    "--heart-drift": `${drift}px`,
+                                    "--heart-peak": `${peak}px`,
+                                    "--heart-rotation": `${rotation}deg`,
+                                    "--heart-delay": `${delay}ms`
+                                } as CSSProperties
+                            }
+                        />
+                    ))}
+                </span>
+            ) : null}
+        </a>
     )
 }
 
