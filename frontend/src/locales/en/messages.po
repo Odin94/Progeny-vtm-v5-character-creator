@@ -20,8 +20,8 @@ msgid "12th Gen - Neonate"
 msgstr "12th Gen - Neonate"
 
 #: src/generator/components/GenerationPicker.tsx:41
-msgid "13th Gen - Neonate"
-msgstr "13th Gen - Neonate"
+msgid "13th Gen - Neonate (default)"
+msgstr "13th Gen - Neonate (default)"
 
 #: src/generator/components/GenerationPicker.tsx:40
 msgid "14th Gen - Childer"

@@ -63,7 +63,7 @@ describe("GenerationPicker", () => {
             </MantineProvider>
         )
 
-        expect(screen.getByRole("combobox")).toHaveValue("13th Gen - Neonate")
+        expect(screen.getByRole("combobox")).toHaveValue("13th Gen - Neonate (default)")
     })
 
     it("persists the displayed default Neonate generation and its XP bonus", () => {

@@ -38,7 +38,7 @@ type GenerationOption = {
 
 const generationOptions: GenerationOption[] = [
     { value: "14", label: msg`14th Gen - Childer`, tier: msg`Childer` },
-    { value: "13", label: msg`13th Gen - Neonate`, tier: msg`Neonate` },
+    { value: "13", label: msg`13th Gen - Neonate (default)`, tier: msg`Neonate` },
     { value: "12", label: msg`12th Gen - Neonate`, tier: msg`Neonate` },
     { value: "11", label: msg`11th Gen - Ancilla`, tier: msg`Ancilla` },
     { value: "10", label: msg`10th Gen - Ancilla`, tier: msg`Ancilla` }
