@@ -922,6 +922,7 @@ const MeritsAndFlawsPicker = ({ character, setCharacter, nextStep }: MeritsAndFl
                 title={`Reset ${resetTarget === "merit" ? "Advantages" : "Flaws"}?`}
                 body={`This will remove your picked ${resetTarget === "merit" ? "advantages" : "flaws"} from this step. Predator type picks are kept.`}
                 confirmLabel="Reset"
+                preserveScrollbar
             />
         </div>
     )

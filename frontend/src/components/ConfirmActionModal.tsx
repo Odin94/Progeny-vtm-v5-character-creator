@@ -69,6 +69,8 @@ type ConfirmActionModalProps = {
     children?: ReactNode
     footer?: ReactNode
     size?: string | number
+    /** Keep the page gutter when the background already scrolls in its own container. */
+    preserveScrollbar?: boolean
     /** Raise above fixed overlays such as the docked coterie chat. */
     zIndex?: number
 }
@@ -87,6 +89,7 @@ const ConfirmActionModal = ({
     children,
     footer,
     size,
+    preserveScrollbar = false,
     zIndex
 }: ConfirmActionModalProps) => {
     const fileSaveOpen = useFileSavePromptOpen()
@@ -101,6 +104,7 @@ const ConfirmActionModal = ({
             size={size}
             zIndex={zIndex}
             onClose={onClose}
+            removeScrollProps={preserveScrollbar ? { removeScrollBar: false } : undefined}
             title=""
             centered
             withCloseButton={false}
