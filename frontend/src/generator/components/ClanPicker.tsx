@@ -5,7 +5,7 @@ import { IconBook2, IconCheck } from "@tabler/icons-react"
 import type { CSSProperties, ReactNode } from "react"
 import { trackEvent } from "../../utils/analytics"
 import { isThinbloodFlaw, isThinbloodMerit, loresheets } from "~/data/MeritsAndFlaws"
-import { ClanName, clanNameSchema, DisciplineName } from "~/data/NameSchemas"
+import type { ClanName, DisciplineName } from "~/data/NameSchemas"
 import { Character, getEmptyCharacter, MeritFlaw } from "../../data/Character"
 import { clans } from "../../data/Clans"
 import { globals } from "../../globals"
@@ -21,7 +21,7 @@ import type { HomebrewClan } from "~/data/Homebrew"
 import { replacePredatorSkillBonuses } from "~/data/predatorTypeOptions"
 import HomebrewBadge from "~/components/HomebrewBadge"
 import { getPrimaryColor } from "~/character_sheet/utils/style"
-import { GeneratorStepHero } from "./sharedGeneratorUi"
+import { GeneratorSectionDivider, GeneratorStepHero } from "./sharedGeneratorUi"
 import classes from "./ClanPicker.module.css"
 
 /** Clan accent: the same Mantine color the character sheet uses for that clan. */
@@ -29,6 +29,8 @@ const clanAccent = (clan: ClanName) => {
     const color = getPrimaryColor(clan)
     return `var(--mantine-color-${color}-${color === "gray" ? 3 : 5})`
 }
+
+const homebrewClanAccent = "var(--mantine-color-grape-5)"
 
 type ClanPickerProps = {
     character: Character
@@ -144,7 +146,7 @@ const ClanPicker = ({ character, setCharacter, nextStep, onClanChanged }: ClanPi
     ) => (
         <ClanCard
             key={`${collection.id}-${clan.id}`}
-            accent="var(--mantine-color-grape-5)"
+            accent={homebrewClanAccent}
             selected={
                 character.homebrewClan?.homebrewSource.itemId === clan.id &&
                 character.homebrewClan?.homebrewSource.collectionId === collection.id
@@ -236,19 +238,28 @@ const ClanPicker = ({ character, setCharacter, nextStep, onClanChanged }: ClanPi
                             key={section.label}
                             className={classes.section}
                             aria-label={section.label}
+                            style={{ "--clan": clanAccent(section.clans[0]) } as CSSProperties}
                         >
-                            <h3 className={classes.sectionTitle}>{section.label}</h3>
-                            <div className={classes.grid}>
-                                {section.clans
-                                    .map((c) => clanNameSchema.parse(c))
-                                    .map((clan) => createClanPick(clan))}
-                            </div>
+                            <GeneratorSectionDivider
+                                label={section.label}
+                                headingAccent="var(--clan-ink)"
+                                marginY="sm"
+                            />
+                            <div className={classes.grid}>{section.clans.map(createClanPick)}</div>
                         </section>
                     ))}
 
                     {homebrewClans.length > 0 ? (
-                        <section className={classes.section} aria-label="Homebrew Clans">
-                            <h3 className={classes.sectionTitle}>Homebrew Clans</h3>
+                        <section
+                            className={classes.section}
+                            aria-label="Homebrew Clans"
+                            style={{ "--clan": homebrewClanAccent } as CSSProperties}
+                        >
+                            <GeneratorSectionDivider
+                                label="Homebrew Clans"
+                                headingAccent="var(--clan-ink)"
+                                marginY="sm"
+                            />
                             <div className={classes.grid}>
                                 {homebrewClans.map(({ clan, collection }) =>
                                     createHomebrewClanPick(clan, collection)
@@ -268,13 +279,31 @@ const sourceFor = (
 ) => ({ itemId: clan.id, collectionId: collection.id, collectionName: collection.name })
 
 const clanSections = [
-    { label: "Rulers & Commanders", clans: ["Ventrue", "Tzimisce", "Lasombra"] },
-    { label: "Fighters & Protectors", clans: ["Brujah", "Gangrel", "Banu Haqim"] },
-    { label: "Seducers & Deceivers", clans: ["Toreador", "Ravnos", "Ministry"] },
-    { label: "Investigators & Researchers", clans: ["Malkavian", "Tremere", "Hecata"] },
-    { label: "Hidden Lurkers", clans: ["Nosferatu", "Salubri"] },
-    { label: "Advanced & Special Clans", clans: ["Caitiff", "Thin-blood"] }
-]
+    {
+        label: "Rulers & Commanders",
+        clans: ["Ventrue", "Tzimisce", "Lasombra"]
+    },
+    {
+        label: "Fighters & Protectors",
+        clans: ["Brujah", "Gangrel", "Banu Haqim"]
+    },
+    {
+        label: "Seducers & Deceivers",
+        clans: ["Toreador", "Ravnos", "Ministry"]
+    },
+    {
+        label: "Investigators & Researchers",
+        clans: ["Malkavian", "Tremere", "Hecata"]
+    },
+    {
+        label: "Hidden Lurkers",
+        clans: ["Nosferatu", "Salubri"]
+    },
+    {
+        label: "Advanced & Special Clans",
+        clans: ["Caitiff", "Thin-blood"]
+    }
+] satisfies { label: string; clans: [ClanName, ...ClanName[]] }[]
 
 type ClanCardProps = {
     name: string

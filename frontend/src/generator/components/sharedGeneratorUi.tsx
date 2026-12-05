@@ -26,6 +26,7 @@ type GeneratorStepHeroProps = {
 
 type GeneratorSectionDividerProps = {
     label: string
+    headingAccent?: string
     lineHeight?: 1 | 2
     /** @deprecated The divider uses the gold border token now; kept for API compatibility. */
     accentAlpha?: 0.3 | 0.32 | 0.38
@@ -114,11 +115,20 @@ export const GeneratorStepHero = ({
 
 export const GeneratorSectionDivider = ({
     label,
+    headingAccent,
     lineHeight = 1,
     titleSize = "0.88rem",
     marginY = "lg"
 }: GeneratorSectionDividerProps) => (
-    <Box my={marginY} className={classes.divider} role="separator" aria-label={label}>
+    <Box
+        component={headingAccent ? "h3" : "div"}
+        my={marginY}
+        className={classes.divider}
+        role={headingAccent ? undefined : "separator"}
+        aria-label={headingAccent ? undefined : label}
+        data-section-heading={headingAccent ? true : undefined}
+        style={headingAccent ? { "--section-accent": headingAccent } : undefined}
+    >
         <span className={classes.dividerRule} data-weight={lineHeight} />
         <span className={classes.dividerLabel} style={{ fontSize: titleSize }}>
             {label}

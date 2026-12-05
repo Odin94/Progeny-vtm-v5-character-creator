@@ -61,11 +61,19 @@
 .dividerRule {
     flex: 1;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, var(--pg-border-gold) 100%);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--section-rule, var(--pg-border-gold)) 100%
+    );
 }
 
 .dividerRule[data-side="end"] {
-    background: linear-gradient(90deg, var(--pg-border-gold) 0%, transparent 100%);
+    background: linear-gradient(
+        90deg,
+        var(--section-rule, var(--pg-border-gold)) 0%,
+        transparent 100%
+    );
 }
 
 .dividerRule[data-weight="2"] {
@@ -80,7 +88,7 @@
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--pg-gold);
+    color: var(--section-accent, var(--pg-gold));
     white-space: nowrap;
 }
 
@@ -90,8 +98,24 @@
     width: 5px;
     height: 5px;
     transform: rotate(45deg);
-    background: var(--pg-blood-bright);
+    background: var(--section-accent, var(--pg-blood-bright));
     flex-shrink: 0;
+}
+
+.divider[data-section-heading] {
+    --section-rule: color-mix(in srgb, var(--section-accent) 40%, transparent);
+    gap: clamp(6px, 2vw, 14px);
+}
+
+.divider[data-section-heading] .dividerLabel {
+    gap: clamp(6px, 1.5vw, 10px);
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+}
+
+.divider[data-section-heading] .dividerRule {
+    min-width: 10px;
 }
 
 /* ---- Phase prompt ---------------------------------------------------------- */

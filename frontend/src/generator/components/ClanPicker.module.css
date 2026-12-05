@@ -1,13 +1,10 @@
-.section + .section {
-    margin-top: var(--pg-space-6);
+.section,
+.card {
+    --clan-ink: color-mix(in srgb, var(--clan) 65%, var(--pg-ink));
 }
 
-.sectionTitle {
-    margin: 0 0 var(--pg-space-2);
-    color: var(--pg-gold);
-    font-family: var(--pg-font-display);
-    font-size: 0.94rem;
-    font-weight: 600;
+.section + .section {
+    margin-top: var(--pg-space-6);
 }
 
 .grid {
@@ -49,7 +46,7 @@
 
 .chosen {
     flex: none;
-    color: color-mix(in srgb, var(--clan) 65%, var(--pg-ink));
+    color: var(--clan-ink);
 }
 
 .medallion {
@@ -66,7 +63,7 @@
 }
 
 .sigil {
-    background: color-mix(in srgb, var(--clan) 65%, var(--pg-ink));
+    background: var(--clan-ink);
     mask: var(--sigil) center / contain no-repeat;
 }
 
