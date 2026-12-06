@@ -133,7 +133,7 @@ export const CookiesBanner = () => {
                     className={classes.root}
                     data-mobile={isMobile || undefined}
                 >
-                    <Panel tone="ornate" p="lg" radius="lg">
+                    <Panel className={classes.panel} p="lg" radius="lg">
                         <Group justify="space-between" align="flex-start" wrap="nowrap" mb={6}>
                             <Group gap={10} align="center" wrap="nowrap">
                                 <IconCookie size={22} stroke={1.5} className={classes.icon} />
