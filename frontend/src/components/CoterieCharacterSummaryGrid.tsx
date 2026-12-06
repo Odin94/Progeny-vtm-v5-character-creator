@@ -1,3 +1,4 @@
+import { Tooltip } from "@mantine/core"
 import { IconUsersGroup } from "@tabler/icons-react"
 import { Fragment, memo, useMemo, type CSSProperties, type MouseEvent, type ReactNode } from "react"
 import { getPrimaryColor } from "~/character_sheet/utils/style"
@@ -20,6 +21,7 @@ import {
     getPowerDisciplineIdentity,
     getPowerIdentity
 } from "~/utils/homebrewOptions"
+import { getMeritFlawCustomTextKey } from "~/utils/customText"
 import classes from "./CoterieCharacterSummaryGrid.module.css"
 
 export type ParsedCoterieMember = { member: CoterieMemberResponse; character: Character }
@@ -611,16 +613,38 @@ const Dossier = ({
                         <section className={classes.section}>
                             <SectionTitle>Merits &amp; Flaws</SectionTitle>
                             <div className={classes.traits}>
-                                {meritsAndFlaws.map((item, index) => (
-                                    <span
-                                        key={`${item.type}-${item.name}-${index}`}
-                                        className={classes.trait}
-                                        data-kind={item.type}
-                                    >
-                                        {getMeritFlawDisplayName(item)}
-                                        <span className={classes.traitLevel}>{item.level}</span>
-                                    </span>
-                                ))}
+                                {meritsAndFlaws.map((item, index) => {
+                                    const customInfo =
+                                        character.customText.meritFlaws[
+                                            getMeritFlawCustomTextKey(item)
+                                        ]
+                                    const description = [item.summary, customInfo]
+                                        .filter((text) => text?.trim())
+                                        .join("\n\n")
+                                    return (
+                                        <Tooltip
+                                            key={`${item.type}-${item.name}-${index}`}
+                                            label={description}
+                                            disabled={!description}
+                                            multiline
+                                            maw={360}
+                                            withArrow
+                                            events={{ hover: true, focus: true, touch: true }}
+                                            styles={{ tooltip: { whiteSpace: "pre-line" } }}
+                                        >
+                                            <span
+                                                className={classes.trait}
+                                                data-kind={item.type}
+                                                tabIndex={description ? 0 : undefined}
+                                            >
+                                                {getMeritFlawDisplayName(item)}
+                                                <span className={classes.traitLevel}>
+                                                    {item.level}
+                                                </span>
+                                            </span>
+                                        </Tooltip>
+                                    )
+                                })}
                             </div>
                         </section>
                     ) : null}
