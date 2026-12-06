@@ -408,7 +408,6 @@ const ChatWindow = ({
         return (
             <Indicator
                 disabled={!isConnected}
-                processing={isConnected}
                 color="green"
                 size={11}
                 offset={6}
