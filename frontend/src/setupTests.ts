@@ -4,6 +4,7 @@
 // learn more: https://github.com/testing-library/jest-dom
 import "@testing-library/jest-dom"
 import { vi } from "vitest"
+import "./i18n"
 
 // Mock URL.createObjectURL and revokeObjectURL globally for all tests
 Object.defineProperty(URL, "createObjectURL", {

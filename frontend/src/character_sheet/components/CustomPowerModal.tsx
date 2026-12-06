@@ -1,5 +1,4 @@
-import { Alert, Button, Group, Modal, NumberInput, Stack, TextInput, Textarea } from "@mantine/core"
-import { useMediaQuery } from "@mantine/hooks"
+import { Alert, Button, NumberInput, TextInput, Textarea } from "@mantine/core"
 import { useEffect, useState } from "react"
 import { Power } from "~/data/Disciplines"
 import { getDisciplineLevel, increaseDisciplineLevelForPower } from "~/data/Character"
@@ -16,7 +15,8 @@ import { SheetOptions } from "../CharacterSheet"
 import { getDisciplineCost } from "../utils/xp"
 import type { HomebrewSource } from "~/data/Homebrew"
 import { getPowerDisciplineIdentity } from "~/utils/homebrewOptions"
-import { confirmationModalWithHeaderStyles } from "~/components/ConfirmActionModal"
+import { getDisciplinePowerCustomTextKey } from "~/utils/customText"
+import { SheetModal, selectModalClasses as formClasses } from "./selectModalParts"
 
 type CustomPowerModalProps = {
     opened: boolean
@@ -38,7 +38,6 @@ const CustomPowerModal = ({
     editingPower
 }: CustomPowerModalProps) => {
     const { character, setCharacter, mode, primaryColor } = options
-    const phoneScreen = useMediaQuery("(max-width: 48em)")
     const [name, setName] = useState("")
     const [summary, setSummary] = useState("")
     const [dicePool, setDicePool] = useState("")
@@ -131,6 +130,15 @@ const CustomPowerModal = ({
         }
     }, [opened, editingPower, disciplineName, disciplineHomebrewSource, character.disciplineLevels])
 
+    // Show each validation message on the field it is about.
+    const errorField = !error
+        ? null
+        : error.startsWith("Power name")
+          ? "name"
+          : error.startsWith("Rouse")
+            ? "rouse"
+            : "level"
+
     const handleSave = () => {
         if (!name.trim()) {
             setError("Power name is required")
@@ -191,6 +199,9 @@ const CustomPowerModal = ({
             let updatedCharacter
             if (editingPower) {
                 const disciplineIdentity = getPowerDisciplineIdentity(power)
+                const oldNoteKey = getDisciplinePowerCustomTextKey(editingPower)
+                const newNoteKey = getDisciplinePowerCustomTextKey(power)
+                const notes = current.customText.disciplinePowers
                 updatedCharacter = {
                     ...current,
                     disciplines: current.disciplines.map((p) => (p === editingPower ? power : p)),
@@ -200,6 +211,14 @@ const CustomPowerModal = ({
                             getDisciplineLevel(current, disciplineIdentity),
                             power.level
                         )
+                    }
+                }
+                if (oldNoteKey !== newNoteKey && notes[oldNoteKey] && !notes[newNoteKey]) {
+                    const updatedNotes = { ...notes, [newNoteKey]: notes[oldNoteKey] }
+                    delete updatedNotes[oldNoteKey]
+                    updatedCharacter.customText = {
+                        ...current.customText,
+                        disciplinePowers: updatedNotes
                     }
                 }
             } else {
@@ -233,24 +252,29 @@ const CustomPowerModal = ({
     }
 
     return (
-        <Modal
+        <SheetModal
             opened={opened}
             onClose={onClose}
             title={editingPower ? "Edit Custom Power" : "Create Custom Power"}
-            size="md"
-            centered
-            withCloseButton={false}
-            overlayProps={{ backgroundOpacity: 0.72, blur: 8 }}
-            styles={confirmationModalWithHeaderStyles(phoneScreen)}
+            size="lg"
+            fullScreenOnPhone={false}
         >
-            <Stack gap="md">
+            <form
+                noValidate
+                className={formClasses.form}
+                onSubmit={(event) => {
+                    event.preventDefault()
+                    handleSave()
+                }}
+            >
                 <TextInput
                     label="Power Name"
                     placeholder="e.g., Time Stop"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    error={error}
+                    error={errorField === "name" ? error : undefined}
                     required
+                    data-autofocus
                     color={primaryColor}
                 />
                 <Textarea
@@ -259,6 +283,7 @@ const CustomPowerModal = ({
                     value={summary}
                     onChange={(e) => setSummary(e.target.value)}
                     rows={2}
+                    resize="vertical"
                     color={primaryColor}
                 />
                 <TextInput
@@ -278,34 +303,37 @@ const CustomPowerModal = ({
                         {dicePoolWarning}
                     </Alert>
                 ) : null}
-                <NumberInput
-                    label="Level"
-                    value={level}
-                    onChange={setLevel}
-                    min={1}
-                    max={5}
-                    required
-                    color={primaryColor}
-                />
-                <NumberInput
-                    label="Rouse Checks"
-                    value={rouseChecks}
-                    onChange={setRouseChecks}
-                    min={0}
-                    required
-                />
-                <Group justify="flex-end">
-                    <Group>
-                        <Button variant="subtle" onClick={onClose} color={primaryColor}>
-                            Cancel
-                        </Button>
-                        <Button onClick={handleSave} color={primaryColor}>
-                            Save
-                        </Button>
-                    </Group>
-                </Group>
-            </Stack>
-        </Modal>
+                <div className={`${formClasses.formRow} ${formClasses.formRowTight}`}>
+                    <NumberInput
+                        label="Level"
+                        value={level}
+                        onChange={setLevel}
+                        min={1}
+                        max={5}
+                        error={errorField === "level" ? error : undefined}
+                        required
+                        color={primaryColor}
+                    />
+                    <NumberInput
+                        label="Rouse Checks"
+                        value={rouseChecks}
+                        onChange={setRouseChecks}
+                        min={0}
+                        error={errorField === "rouse" ? error : undefined}
+                        required
+                        color={primaryColor}
+                    />
+                </div>
+                <div className={formClasses.formFooter}>
+                    <Button variant="subtle" color="gray" onClick={onClose}>
+                        Cancel
+                    </Button>
+                    <Button type="submit" color={primaryColor} ml="auto">
+                        Save
+                    </Button>
+                </div>
+            </form>
+        </SheetModal>
     )
 }
 

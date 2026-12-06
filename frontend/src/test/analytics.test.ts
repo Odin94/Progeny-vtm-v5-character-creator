@@ -160,3 +160,38 @@ describe("support identity refresh", () => {
         }
     })
 })
+
+it("preserves SDK campaign attribution when cleaning the URL in before_send", async () => {
+    const { PostHog } = await vi.importActual<typeof import("posthog-js")>("posthog-js")
+    window.history.replaceState(
+        null,
+        "",
+        "/?utm_source=reddit&utm_medium=social&utm_campaign=redesign"
+    )
+    const captured: Record<string, unknown>[] = []
+    const client = new PostHog()
+    client.init("phc_test_campaign", {
+        api_host: "http://localhost",
+        persistence: "memory",
+        capture_pageview: false,
+        autocapture: false,
+        advanced_disable_flags: true,
+        disable_external_dependency_loading: true,
+        disable_session_recording: true,
+        before_send: (event) => {
+            if (event?.event === "$pageview") {
+                captured.push(event.properties)
+                removeUtmParametersFromCurrentUrl()
+            }
+            return null
+        }
+    })
+    client.capture("$pageview")
+    expect(captured).toHaveLength(1)
+    expect(captured[0]).toMatchObject({
+        utm_source: "reddit",
+        utm_medium: "social",
+        utm_campaign: "redesign"
+    })
+    expect(window.location.search).toBe("")
+})

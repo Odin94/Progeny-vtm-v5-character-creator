@@ -1,5 +1,5 @@
+import { downloadVttCharacter, type VttDownloadFormat } from "~/generator/vttDownloads"
 import { useFileSavePromptOpen } from "~/utils/fileSavePromptStore"
-import { downloadFile } from "~/utils/fileDownload"
 import { createRecoveredCharacterCopy, readRecoveredCharacterDrafts } from "~/utils/characterDraft"
 import { ActionIcon, Button, FileButton, Modal, Stack, Text } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
@@ -35,10 +35,7 @@ import { useAuth } from "~/hooks/useAuth"
 import { api } from "~/utils/api"
 import { loadCharacterFromFile } from "~/components/LoadModal"
 import { characterPersistence } from "~/modules/characterPersistence"
-import { createWoD5EVttJson } from "~/generator/foundryWoDJsonCreator"
-import { createInconnuCommandExport } from "~/generator/inconnuCommandCreator"
-import { createInconnuJson } from "~/generator/inconnuJsonCreator"
-import { downloadJson, updateHealthAndWillpowerAndBloodPotencyAndHumanity } from "~/generator/utils"
+import { downloadJson } from "~/generator/utils"
 import { trackFeatureGuideOpened } from "~/utils/analytics"
 import { SheetOptions } from "../CharacterSheet"
 import PreferencesContent from "./PreferencesModal"
@@ -75,9 +72,15 @@ const CharacterSheetMenu = ({ options }: CharacterSheetMenuProps) => {
     const wrapperRef = useRef<HTMLDivElement>(null)
     const [wrapperMinHeight, setWrapperMinHeight] = useState<number | undefined>(undefined)
     const slideVariants = {
-        enter: (dir: number) => ({ x: shouldReduceMotion ? 0 : dir * 40, opacity: 0 }),
-        center: { x: 0, opacity: 1 },
-        exit: (dir: number) => ({ x: shouldReduceMotion ? 0 : dir * -40, opacity: 0 })
+        enter: (dir: number) => ({
+            transform: `translateX(${shouldReduceMotion ? 0 : dir * 32}px)`,
+            opacity: 0
+        }),
+        center: { transform: "translateX(0px)", opacity: 1 },
+        exit: (dir: number) => ({
+            transform: `translateX(${shouldReduceMotion ? 0 : dir * -32}px)`,
+            opacity: 0
+        })
     }
 
     const navigateTo = (nextView: MenuView) => {
@@ -106,7 +109,6 @@ const CharacterSheetMenu = ({ options }: CharacterSheetMenuProps) => {
     }
 
     const handleDownloadJSON = () => {
-        updateHealthAndWillpowerAndBloodPotencyAndHumanity(character)
         downloadJson(character, undefined, "sheet").catch((e) => {
             console.error(e)
             setDownloadError(e as Error)
@@ -114,82 +116,9 @@ const CharacterSheetMenu = ({ options }: CharacterSheetMenuProps) => {
         handleMenuClose()
     }
 
-    const handleExportToFoundry = async () => {
-        updateHealthAndWillpowerAndBloodPotencyAndHumanity(character)
+    const handleVttDownload = async (format: VttDownloadFormat) => {
         try {
-            let validationErrors: string[] = []
-            await downloadFile(
-                {
-                    filename: `foundry_wod5e_${character.name}.json`,
-                    format: "foundry-json",
-                    source: "sheet"
-                },
-                () => {
-                    const result = createWoD5EVttJson(character)
-                    validationErrors = result.validationErrors
-                    return new Blob([JSON.stringify(result.json, null, 2)], {
-                        type: "application/json"
-                    })
-                }
-            )
-
-            if (validationErrors.length > 0) {
-                const errorCount = validationErrors.length
-                const firstError = validationErrors[0]
-                const message =
-                    errorCount === 1
-                        ? `Validation error: ${firstError}`
-                        : `${errorCount} validation errors found. First error: ${firstError}`
-
-                notifications.show({
-                    title: "Validation Warning",
-                    message: `The exported JSON may not be fully compatible with Foundry VTT. ${message}`,
-                    color: "orange",
-                    autoClose: 10000
-                })
-            }
-            handleMenuClose()
-        } catch (e) {
-            console.error(e)
-            setDownloadError(e as Error)
-        }
-    }
-
-    const handleExportToInconnu = async () => {
-        updateHealthAndWillpowerAndBloodPotencyAndHumanity(character)
-        try {
-            await downloadFile(
-                {
-                    filename: `inconnu_${character.name}.json`,
-                    format: "inconnu-json",
-                    source: "sheet"
-                },
-                () =>
-                    new Blob([JSON.stringify(createInconnuJson(character), null, 2)], {
-                        type: "application/json"
-                    })
-            )
-            handleMenuClose()
-        } catch (e) {
-            console.error(e)
-            setDownloadError(e as Error)
-        }
-    }
-
-    const handleExportInconnuCommands = async () => {
-        updateHealthAndWillpowerAndBloodPotencyAndHumanity(character)
-        try {
-            await downloadFile(
-                {
-                    filename: `inconnu_${character.name}_discord_commands_progeny.txt`,
-                    format: "inconnu-commands",
-                    source: "sheet"
-                },
-                () =>
-                    new Blob([createInconnuCommandExport(createInconnuJson(character))], {
-                        type: "text/plain"
-                    })
-            )
+            await downloadVttCharacter(character, format, "sheet")
             handleMenuClose()
         } catch (e) {
             console.error(e)
@@ -245,6 +174,9 @@ const CharacterSheetMenu = ({ options }: CharacterSheetMenuProps) => {
         view === "menu" ? (
             <div>
                 <Text className="sheet-menu__title">Character sheet</Text>
+                {character.name ? (
+                    <Text className="sheet-menu__subtitle">{character.name}</Text>
+                ) : null}
             </div>
         ) : (
             <Button
@@ -262,19 +194,13 @@ const CharacterSheetMenu = ({ options }: CharacterSheetMenuProps) => {
         <>
             <ActionIcon
                 aria-label="Open character sheet menu"
-                size="xl"
-                variant="light"
-                color={primaryColor}
+                size={48}
+                variant="default"
                 radius="xl"
                 onClick={openMenu}
-                style={{
-                    position: "fixed",
-                    bottom: "2rem",
-                    right: "2rem",
-                    zIndex: 100
-                }}
+                className="sheet-menu__fab"
             >
-                <IconMenu2 size={24} />
+                <IconMenu2 size={22} stroke={1.7} />
             </ActionIcon>
 
             <Modal
@@ -360,8 +286,8 @@ const CharacterSheetMenu = ({ options }: CharacterSheetMenuProps) => {
                                 exit="exit"
                                 transition={{
                                     type: "tween",
-                                    duration: 0.18,
-                                    ease: [0.77, 0, 0.175, 1]
+                                    duration: 0.2,
+                                    ease: [0.23, 1, 0.32, 1]
                                 }}
                             >
                                 {view === "menu" ? (
@@ -558,7 +484,9 @@ const CharacterSheetMenu = ({ options }: CharacterSheetMenuProps) => {
                                                 </div>
                                                 <Button
                                                     leftSection={<IconDownload size={17} />}
-                                                    onClick={handleExportToFoundry}
+                                                    onClick={() =>
+                                                        handleVttDownload("foundry-json")
+                                                    }
                                                 >
                                                     Export JSON
                                                 </Button>
@@ -609,13 +537,17 @@ const CharacterSheetMenu = ({ options }: CharacterSheetMenuProps) => {
                                                 <div className="sheet-menu__export-actions">
                                                     <Button
                                                         leftSection={<IconDownload size={17} />}
-                                                        onClick={handleExportToInconnu}
+                                                        onClick={() =>
+                                                            handleVttDownload("inconnu-json")
+                                                        }
                                                     >
                                                         Export JSON
                                                     </Button>
                                                     <Button
                                                         leftSection={<IconBrandDiscord size={17} />}
-                                                        onClick={handleExportInconnuCommands}
+                                                        onClick={() =>
+                                                            handleVttDownload("inconnu-commands")
+                                                        }
                                                     >
                                                         Discord commands
                                                     </Button>
@@ -683,7 +615,7 @@ const CharacterSheetMenu = ({ options }: CharacterSheetMenuProps) => {
                     title="Download Error"
                     centered
                 >
-                    <ErrorDetails error={downloadError} linkColor="#9c36b5" />
+                    <ErrorDetails error={downloadError} linkColor="var(--pg-accent-bright)" />
                 </Modal>
             ) : null}
 

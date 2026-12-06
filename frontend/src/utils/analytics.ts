@@ -49,7 +49,7 @@ type FeatureGuideNavigationTarget = {
 
 /**
  * Cleans campaign parameters from the address bar after PostHog has read them
- * during initialization. `replaceState` updates the displayed URL without a
+ * for the initial pageview. `replaceState` updates the displayed URL without a
  * navigation, so it neither reloads the page nor adds a history entry.
  */
 export const removeUtmParametersFromCurrentUrl = () => {

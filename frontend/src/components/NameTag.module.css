@@ -1,0 +1,8 @@
+.tag {
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 600;
+    color: var(--pg-ink);
+    background: color-mix(in srgb, var(--pg-gold) 6%, var(--pg-surface-1));
+    border-color: var(--pg-border-gold);
+}

@@ -1,21 +1,19 @@
 import { Text } from "@mantine/core"
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import posthog from "posthog-js"
 import ErrorBoundary from "../components/ErrorBoundary"
 import { Character, getEmptyCharacter } from "../data/Character"
 import type { SetCharacter } from "~/hooks/useCharacterLocalStorage"
 import {
-    replacePredatorSkillBonuses,
+    getCharacterPredatorTypeKey,
+    getPredatorDisciplineIdentity,
     getSkillsWithoutPredatorBonuses,
-    getPredatorDisciplineIdentity
+    replacePredatorSkillBonuses
 } from "~/data/predatorTypeOptions"
 import { PredatorTypeName } from "../data/NameSchemas"
 import {
-    AttributeSetting,
     DistributionKey,
-    emptyAttributeSetting,
     emptySkillsSetting,
-    getAttributeSetting,
     getDisciplineDraft,
     getSkillDistribution,
     getSkillsSetting,
@@ -35,6 +33,7 @@ import RitualsPicker from "./components/RitualsPicker"
 import SkillsPicker from "./components/SkillsPicker"
 import TouchstonePicker from "./components/TouchstonePicker"
 import { GeneratorStepId, getNextGeneratorStepId } from "./steps"
+import { generatorUiClasses } from "./components/sharedGeneratorUi"
 import { feedbackSurveyEvents } from "~/utils/feedbackSurveys"
 import { adjustPickedMeritsAndFlawsForPredatorTypeChange } from "~/data/meritsAndFlawsResolution"
 import { updateHealthAndWillpowerAndBloodPotencyAndHumanity } from "./utils"
@@ -55,45 +54,67 @@ const Generator = ({ character, setCharacter, selectedStep, setSelectedStep }: G
     const [pickedPredatorType, setPickedPredatorType] = useState<PredatorTypeName>("")
     const [predatorTypeSpecialty, setPredatorTypeSpecialty] = useState("")
     const [predatorTypeDiscipline, setPredatorTypeDiscipline] = useState("")
-    const [attributeDraft, setAttributeDraft] = useState<AttributeSetting>(() =>
-        getAttributeSetting(character.attributes)
-    )
     const [skillsDraft, setSkillsDraft] = useState<SkillsSetting>(() =>
         getSkillsSetting(getSkillsWithoutPredatorBonuses(character))
     )
     const [skillsDistribution, setSkillsDistribution] = useState<DistributionKey | null>(() =>
         getSkillDistribution(getSkillsSetting(getSkillsWithoutPredatorBonuses(character)))
     )
-    const [generationDraft, setGenerationDraft] = useState<string | null>(() =>
-        character.generation ? character.generation.toString() : null
+    const confirmedDisciplineDraft = useMemo(
+        () => ({
+            source: JSON.stringify([
+                character.id,
+                character.clan,
+                character.homebrewClan?.homebrewSource,
+                getCharacterPredatorTypeKey(character),
+                getPredatorDisciplineIdentity(character),
+                character.predatorType.pickedPowerId,
+                character.disciplines
+            ]),
+            picks: getDisciplineDraft(character)
+        }),
+        [character]
     )
-    const [
-        { clanPowers: disciplineDraft, predatorPower: predatorDisciplineDraft },
-        setDisciplinesDraft
-    ] = useState(() =>
-        getDisciplineDraft(
-            character.disciplines,
-            character.predatorType.pickedDiscipline,
-            getPredatorDisciplineIdentity(character)
+    const [disciplinesDraft, setDisciplinesDraft] = useState<typeof confirmedDisciplineDraft>()
+    // A sheet edit can arrive via the storage listener while the creator is open.
+    // Reuse pending choices only while the saved powers and award still match their source.
+    const currentDisciplineDraft =
+        disciplinesDraft?.source === confirmedDisciplineDraft.source
+            ? disciplinesDraft
+            : confirmedDisciplineDraft
+    const { clanPowers: disciplineDraft, predatorPower: predatorDisciplineDraft } =
+        currentDisciplineDraft.picks
+
+    useEffect(() => {
+        setDisciplinesDraft((current) =>
+            current?.source === confirmedDisciplineDraft.source ? current : undefined
         )
-    )
+    }, [confirmedDisciplineDraft.source])
+
+    const updateDisciplineDraft = (update: Partial<typeof confirmedDisciplineDraft.picks>) => {
+        setDisciplinesDraft((current) => {
+            const base =
+                current?.source === confirmedDisciplineDraft.source
+                    ? current
+                    : confirmedDisciplineDraft
+            return { source: base.source, picks: { ...base.picks, ...update } }
+        })
+    }
+
+    const clearPredatorTypeDisciplineDraft = () => {
+        updateDisciplineDraft({ clanPowers: [], predatorPower: undefined })
+    }
 
     const clearClanDependentDrafts = () => {
-        setDisciplinesDraft({ clanPowers: [], predatorPower: undefined })
+        clearPredatorTypeDisciplineDraft()
         setPickedPredatorType("")
         setPredatorTypeSpecialty("")
         setPredatorTypeDiscipline("")
     }
 
-    const clearPredatorTypeDisciplineDraft = () => {
-        setDisciplinesDraft({ clanPowers: [], predatorPower: undefined })
-    }
-
     const clearCharacterDrafts = () => {
-        setAttributeDraft(emptyAttributeSetting)
         setSkillsDraft(emptySkillsSetting)
         setSkillsDistribution(null)
-        setGenerationDraft(null)
         clearClanDependentDrafts()
     }
 
@@ -112,7 +133,9 @@ const Generator = ({ character, setCharacter, selectedStep, setSelectedStep }: G
             disciplines: hadPredatorType ? [] : character.disciplines,
             disciplineLevels: hadPredatorType ? {} : character.disciplineLevels,
             rituals: hadPredatorType ? [] : character.rituals,
-            ceremonies: hadPredatorType ? [] : character.ceremonies
+            freeRitual: hadPredatorType ? undefined : character.freeRitual,
+            ceremonies: hadPredatorType ? [] : character.ceremonies,
+            freeCeremony: hadPredatorType ? undefined : character.freeCeremony
         }
 
         updateHealthAndWillpowerAndBloodPotencyAndHumanity(nextCharacter)
@@ -120,7 +143,7 @@ const Generator = ({ character, setCharacter, selectedStep, setSelectedStep }: G
         if (hadPredatorType) {
             clearPredatorTypeDisciplineDraft()
         } else {
-            setDisciplinesDraft((current) => ({ ...current, predatorPower: undefined }))
+            updateDisciplineDraft({ predatorPower: undefined })
         }
         setPickedPredatorType("")
         setPredatorTypeSpecialty("")
@@ -175,8 +198,6 @@ const Generator = ({ character, setCharacter, selectedStep, setSelectedStep }: G
                         character={character}
                         setCharacter={setCharacter}
                         nextStep={nextStep}
-                        pickedAttributes={attributeDraft}
-                        setPickedAttributes={setAttributeDraft}
                     />
                 )
             case "skills":
@@ -197,8 +218,6 @@ const Generator = ({ character, setCharacter, selectedStep, setSelectedStep }: G
                         character={character}
                         setCharacter={setCharacter}
                         nextStep={nextStep}
-                        generation={generationDraft}
-                        setGeneration={setGenerationDraft}
                     />
                 )
             case "predator-type":
@@ -232,12 +251,10 @@ const Generator = ({ character, setCharacter, selectedStep, setSelectedStep }: G
                         setCharacter={setCharacter}
                         nextStep={nextStep}
                         pickedPowers={disciplineDraft}
-                        setPickedPowers={(clanPowers) =>
-                            setDisciplinesDraft((current) => ({ ...current, clanPowers }))
-                        }
+                        setPickedPowers={(clanPowers) => updateDisciplineDraft({ clanPowers })}
                         pickedPredatorTypePower={predatorDisciplineDraft}
                         setPickedPredatorTypePower={(predatorPower) =>
-                            setDisciplinesDraft((current) => ({ ...current, predatorPower }))
+                            updateDisciplineDraft({ predatorPower })
                         }
                     />
                 )
@@ -299,6 +316,7 @@ const Generator = ({ character, setCharacter, selectedStep, setSelectedStep }: G
                 flex: 1,
                 minHeight: 0,
                 boxSizing: "border-box",
+                paddingTop: "var(--generator-top-offset, 0px)",
                 paddingLeft: "var(--navbar-offset, 0px)",
                 paddingRight: "var(--aside-offset, 0px)"
             }}
@@ -317,7 +335,21 @@ const Generator = ({ character, setCharacter, selectedStep, setSelectedStep }: G
                     minHeight: 0
                 }}
             >
-                <ErrorBoundary key={selectedStep}>{getStepComponent()}</ErrorBoundary>
+                {/* Opacity-only fade: a transform here would re-anchor the absolute scroll shells. */}
+                <div
+                    key={selectedStep}
+                    className={generatorUiClasses.stepEnter}
+                    style={{
+                        width: "100%",
+                        height: "100%",
+                        minHeight: 0,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center"
+                    }}
+                >
+                    <ErrorBoundary key={selectedStep}>{getStepComponent()}</ErrorBoundary>
+                </div>
             </div>
         </div>
     )

@@ -1,0 +1,258 @@
+/* Character dossier in the creator's left rail: what the rite has decided so far. */
+
+.root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    gap: var(--pg-space-4);
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.scroll {
+    flex: 1;
+    min-height: 0;
+}
+
+.dossier {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pg-space-5);
+    padding: 2px 4px var(--pg-space-6);
+}
+
+/* ---- Identity ------------------------------------------------------------------- */
+
+.identity {
+    --clan: var(--pg-blood-bright);
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-3);
+    padding: var(--pg-space-2) 0 var(--pg-space-4);
+    border-bottom: 1px solid var(--pg-border);
+}
+
+.identityText {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.sigilWrap {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+}
+
+.sigil {
+    width: 32px;
+    height: 32px;
+    background: color-mix(in srgb, var(--clan) 62%, var(--pg-ink));
+    mask: var(--sigil) center / contain no-repeat;
+}
+
+.name {
+    font-family: var(--pg-font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: var(--pg-tracking-display);
+    line-height: 1.2;
+    color: var(--pg-ink);
+    overflow-wrap: anywhere;
+}
+
+.name[data-placeholder] {
+    color: var(--pg-ink-3);
+}
+
+.lineage {
+    font-family: var(--pg-font-lore);
+    font-size: 0.98rem;
+    color: var(--pg-ink-3);
+    overflow-wrap: anywhere;
+}
+
+.lineage b {
+    font-weight: 600;
+    color: var(--pg-ink-2);
+}
+
+/* ---- Sections ------------------------------------------------------------------- */
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--pg-font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pg-gold);
+}
+
+.sectionTitle::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    transform: rotate(45deg);
+    background: var(--pg-blood-bright);
+    flex-shrink: 0;
+}
+
+.sectionTitle::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--pg-border-gold), transparent);
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.groupLabel {
+    font-family: var(--pg-font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: var(--pg-tracking-caps);
+    text-transform: uppercase;
+    color: var(--pg-ink-4);
+    margin: 4px 0 2px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 22px;
+    font-family: var(--pg-font-body);
+    font-size: 0.82rem;
+    color: var(--pg-ink-2);
+}
+
+.rowName {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.fieldLabel {
+    font-family: var(--pg-font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: var(--pg-tracking-caps);
+    text-transform: uppercase;
+    color: var(--pg-ink-4);
+}
+
+.fieldValue {
+    font-family: var(--pg-font-lore);
+    font-size: 0.98rem;
+    line-height: 1.3;
+    color: var(--pg-ink-2);
+    overflow-wrap: anywhere;
+}
+
+.description {
+    font-family: var(--pg-font-lore);
+    font-size: 0.98rem;
+    line-height: 1.35;
+    color: var(--pg-ink-3);
+    font-style: italic;
+}
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.listItem {
+    position: relative;
+    padding-left: 14px;
+    font-family: var(--pg-font-body);
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--pg-ink-2);
+}
+
+.listItem::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.55em;
+    width: 4px;
+    height: 4px;
+    transform: rotate(45deg);
+    background: var(--pg-ink-4);
+}
+
+.listItem[data-rite]::before {
+    background: var(--pg-blood-bright);
+}
+
+.muted {
+    font-family: var(--pg-font-lore);
+    font-size: 0.92rem;
+    color: var(--pg-ink-3);
+}
+
+/* ---- Switch character modal ----------------------------------------------------- */
+
+.characterRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.characterName {
+    font-family: var(--pg-font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: var(--pg-tracking-display);
+    color: var(--pg-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.characterMeta {
+    font-family: var(--pg-font-body);
+    font-size: 0.78rem;
+    color: var(--pg-ink-3);
+}

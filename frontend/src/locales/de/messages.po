@@ -1,0 +1,802 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-01 22:31+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: de\n"
+
+#: src/generator/components/GenerationPicker.tsx:44
+msgid "10th Gen - Ancilla"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:43
+msgid "11th Gen - Ancilla"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:42
+msgid "12th Gen - Neonate"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:41
+msgid "13th Gen - Neonate (default)"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:40
+msgid "14th Gen - Childer"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:94
+#: src/components/QuickNavigator.tsx:182
+#: src/pages/LandingPage.tsx:447
+#: src/pages/MePage.tsx:1671
+msgid "Account"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:48
+#: src/pages/LandingPage.tsx:40
+msgid "Account & multiple characters"
+msgstr ""
+
+#: src/pages/AdminImpersonationPage.tsx:347
+#: src/pages/AdminImpersonationPage.tsx:542
+msgid "Actions"
+msgstr ""
+
+#: src/pages/AdminImpersonationPage.tsx:341
+msgid "Actions for {candidateLabel}"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:237
+msgid "Additional Flaws"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:223
+msgid "Additional Merits"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:101
+#: src/components/AppTopbar.tsx:104
+#: src/components/QuickNavigator.tsx:215
+msgid "Admin"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:405
+#: src/character_sheet/sections/TopData.tsx:408
+msgid "Ambition"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:43
+#: src/generator/components/GenerationPicker.tsx:44
+msgid "Ancilla"
+msgstr ""
+
+#: src/generator/steps.ts:40
+msgid "Attributes"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:199
+msgid "Author custom rules and collections"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:421
+msgid "Auto-share your dice rolls with your coterie & Storyteller (optional)"
+msgstr ""
+
+#: src/generator/steps.ts:44
+msgid "Basics"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:196
+msgid "Blood Potency"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:209
+msgid "Bonus XP"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:206
+msgid "Browse community collections"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:194
+msgid "Browse the library"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:111
+msgid "Browse the public library"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:66
+msgid "Build original rules collections and enable them for your coteries."
+msgstr ""
+
+#: src/generator/steps.ts:47
+msgid "Ceremonies"
+msgstr ""
+
+#: src/generator/components/Final.tsx:198
+msgid "Character complete"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:46
+#: src/pages/LandingPage.tsx:38
+msgid "Character creation"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:305
+msgid "Character creation for Vampire: The Masquerade V5"
+msgstr ""
+
+#: src/sidebar/AsideBar.tsx:81
+msgid "Character creation steps"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:165
+msgid "Character creator"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:233
+msgid "Character exports"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:275
+msgid "Character name"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:47
+#: src/components/QuickNavigator.tsx:173
+#: src/pages/LandingPage.tsx:39
+#: src/pages/LandingPage.tsx:416
+msgid "Character sheet"
+msgstr ""
+
+#: src/generator/components/Final.tsx:232
+msgid "Character Sheet"
+msgstr ""
+
+#: src/pages/MePage.tsx:92
+msgid "Characters"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:183
+msgid "Characters, coteries and settings"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:433
+msgid "Chat and auto-share dice rolls in play sessions"
+msgstr ""
+
+#: src/generator/components/Final.tsx:106
+msgid "Childe of {sireName}"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:40
+msgid "Childer"
+msgstr ""
+
+#: src/generator/components/Final.tsx:669
+msgid "Choose <0>Progeny</0> for <1>source</1>, attach the JSON under <2>file</2>, and submit."
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:300
+#: src/generator/steps.ts:39
+msgid "Clan"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:156
+msgid "Close side bar"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:76
+msgid "Community Library"
+msgstr ""
+
+#: src/generator/components/sharedGeneratorUi.tsx:268
+msgid "Confirm"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:527
+#: src/pages/LandingPage.tsx:528
+msgid "Contact"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:481
+msgid "Contents"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:223
+#: src/generator/components/Final.tsx:343
+msgid "Cookie preferences"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:246
+#: src/pages/MePage.tsx:93
+msgid "Coteries"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:49
+#: src/pages/LandingPage.tsx:41
+msgid "Coteries & playing together"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:95
+#: src/components/QuickNavigator.tsx:129
+msgid "Could not export character"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:168
+msgid "Could not load your collections"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:51
+msgid "Could not stop impersonation"
+msgstr ""
+
+#: src/generator/components/Final.tsx:300
+msgid "Create a free account"
+msgstr ""
+
+#: src/generator/components/Final.tsx:314
+msgid "Create Account"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:431
+msgid "Create an account to manage your characters in the cloud"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:110
+msgid "Create or load a character first."
+msgstr ""
+
+#: src/pages/LandingPage.tsx:308
+msgid "Create your character here and use it anywhere: export to PDF and virtual tabletops, or play from the Progeny online character sheet."
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:191
+msgid "Create your first collection"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:384
+msgid "Create, play, and share"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:547
+msgid "Credits"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:51
+#: src/pages/LandingPage.tsx:43
+msgid "Credits & contact"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:294
+msgid "Delete Homebrew Collection"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:151
+msgid "Delete…"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:425
+#: src/character_sheet/sections/TopData.tsx:428
+msgid "Desire"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:138
+msgid "Disable for my characters"
+msgstr ""
+
+#: src/generator/steps.ts:45
+msgid "Disciplines"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:63
+msgid "Download character JSON"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:81
+msgid "Download Inconnu Discord commands"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:57
+#: src/generator/components/Final.tsx:245
+msgid "Download PDF"
+msgstr ""
+
+#: src/generator/components/Final.tsx:661
+msgid "Download the Inconnu JSON file."
+msgstr ""
+
+#: src/pages/LandingPage.tsx:327
+msgid "Embrace a new character"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:139
+msgid "Enable for all my characters"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:354
+msgid "Experience"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:368
+msgid "Experience spent"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:69
+msgid "Export Foundry VTT JSON"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:75
+msgid "Export Inconnu JSON"
+msgstr ""
+
+#: src/generator/components/Final.tsx:271
+msgid "Export to other tools"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:398
+msgid "Export to PDF, Foundry or Inconnu - or play in Progeny"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:464
+#: src/pages/MePage.tsx:1682
+msgid "Feature guide"
+msgstr ""
+
+#: src/generator/components/Final.tsx:327
+msgid "Feature Guide"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:480
+msgid "Feature guide contents"
+msgstr ""
+
+#: src/generator/components/Final.tsx:335
+msgid "Feedback & support"
+msgstr ""
+
+#: src/pages/MePage.tsx:1699
+msgid "Feedback & Support"
+msgstr ""
+
+#: src/generator/components/Final.tsx:175
+msgid "Filling in {charName}…"
+msgstr ""
+
+#: src/generator/components/Final.tsx:175
+msgid "Filling in your character…"
+msgstr ""
+
+#: src/generator/steps.ts:50
+msgid "Final"
+msgstr ""
+
+#: src/sidebar/AsideBar.tsx:158
+msgid "Finish the earlier steps first"
+msgstr ""
+
+#. Sheet mode for editing without spending XP
+#: src/character_sheet/CharacterSheet.tsx:239
+msgid "Free"
+msgstr ""
+
+#: src/character_sheet/CharacterSheet.tsx:235
+msgid "Free edit, no XP costs"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:309
+#: src/character_sheet/sections/TopData.tsx:311
+#: src/generator/components/GenerationPicker.tsx:139
+#: src/generator/steps.ts:42
+msgid "Generation"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:60
+msgid "Generator"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:272
+msgid "Guide"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:394
+msgid "Guided character creation"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:166
+msgid "Guided step-by-step creation"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:418
+msgid "Highly automated online character sheet"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:158
+msgid "Home"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:50
+#: src/pages/LandingPage.tsx:42
+#: src/pages/MePage.tsx:1691
+msgid "Homebrew"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:259
+msgid "Homebrew collections"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:205
+msgid "Homebrew library"
+msgstr ""
+
+#: src/generator/components/Final.tsx:654
+msgid "How to import into Inconnu"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:44
+msgid "Impersonation stopped"
+msgstr ""
+
+#: src/generator/components/Final.tsx:263
+msgid "JSON save file to load later"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:310
+msgid "Jump to a page or export…"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:159
+msgid "Landing page"
+msgstr ""
+
+#: src/generator/components/Final.tsx:170
+msgid "Loading the sheet…"
+msgstr ""
+
+#: src/character_sheet/CharacterSheet.tsx:213
+msgid "Lock editing, except for hunger, health etc."
+msgstr ""
+
+#: src/components/AppTopbar.tsx:82
+msgid "Main"
+msgstr ""
+
+#: src/generator/components/Final.tsx:303
+msgid "Manage multiple characters in the cloud"
+msgstr ""
+
+#: src/generator/steps.ts:49
+msgid "Merits"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:198
+msgid "My homebrew"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:64
+msgid "My Homebrew"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:41
+#: src/generator/components/GenerationPicker.tsx:42
+msgid "Neonate"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:79
+msgid "New collection"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:109
+msgid "No character to export"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:290
+msgid "No matches"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:131
+msgid "Open collection"
+msgstr ""
+
+#: src/character_sheet/CharacterSheet.tsx:271
+msgid "Open dice roller"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:143
+msgid "Open quick navigation"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:156
+msgid "Open side bar"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:96
+msgid "Open the character creator to recover this draft."
+msgstr ""
+
+#: src/pages/LandingPage.tsx:477
+msgid "Open the guide"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:398
+msgid "Overspent"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:231
+msgid "Pages"
+msgstr ""
+
+#: src/generator/components/Final.tsx:178
+msgid "PDF ready"
+msgstr ""
+
+#: src/character_sheet/CharacterSheet.tsx:216
+msgid "Play"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:429
+msgid "Play online"
+msgstr ""
+
+#: src/generator/components/Final.tsx:233
+msgid "Play this character right away"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:174
+msgid "Play, track damage, roll dice"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:340
+#: src/character_sheet/sections/TopData.tsx:343
+msgid "Player"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:52
+msgid "Please try again."
+msgstr ""
+
+#: src/pages/LandingPage.tsx:420
+msgid "Powerful dice roller, including one-click rouse check and remorse rolls"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:301
+msgid "Predator type"
+msgstr ""
+
+#: src/generator/steps.ts:43
+msgid "Predator Type"
+msgstr ""
+
+#: src/generator/components/Final.tsx:180
+msgid "Print-ready character sheet"
+msgstr ""
+
+#: src/pages/MePage.tsx:94
+msgid "Profile"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:77
+msgid "Progeny home"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:134
+msgid "Quick navigation"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:371
+msgid "Read on"
+msgstr ""
+
+#: src/generator/components/Final.tsx:352
+msgid "Reset character"
+msgstr ""
+
+#: src/generator/steps.ts:46
+msgid "Rituals"
+msgstr ""
+
+#: src/character_sheet/CharacterSheet.tsx:265
+msgid "Roll dice"
+msgstr ""
+
+#: src/generator/components/Final.tsx:664
+msgid "Run <0>/character import</0> in Discord."
+msgstr ""
+
+#: src/generator/components/Final.tsx:304
+msgid "Run play sessions online"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:191
+msgid "Save characters and join coteries"
+msgstr ""
+
+#: src/generator/components/Final.tsx:259
+msgid "Save File"
+msgstr ""
+
+#: src/generator/components/Final.tsx:262
+msgid "Save file ready"
+msgstr ""
+
+#: src/generator/components/Final.tsx:222
+msgid "Saved in this browser."
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:311
+msgid "Search pages and exports"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:137
+msgid "Select a clan"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:192
+msgid "Select a predator type"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:138
+msgid "Select your generation"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:432
+msgid "Share your characters with your coterie"
+msgstr ""
+
+#: src/generator/components/Final.tsx:305
+msgid "Share your characters with your friends"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:61
+msgid "Sheet"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:94
+#: src/components/QuickNavigator.tsx:190
+#: src/pages/HomebrewPage.tsx:108
+#: src/pages/LandingPage.tsx:253
+msgid "Sign in"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:103
+msgid "Sign in to create Homebrew"
+msgstr ""
+
+#: src/pages/MePage.tsx:1708
+msgid "Sign Out"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:94
+#: src/pages/LandingPage.tsx:252
+msgid "Signing in…"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:326
+#: src/character_sheet/sections/TopData.tsx:329
+msgid "Sire"
+msgstr ""
+
+#: src/generator/steps.ts:41
+msgid "Skills"
+msgstr ""
+
+#: src/character_sheet/CharacterSheet.tsx:224
+msgid "Spend XP to upgrade your character"
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:363
+msgid "spent"
+msgstr ""
+
+#. placeholder {0}: character.experience
+#: src/character_sheet/sections/TopData.tsx:394
+msgid "spent {spentXP} / {0}"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:187
+msgid "Start a collection for your Disciplines, Powers, Loresheets, Merits, Flaws, and Clans."
+msgstr ""
+
+#: src/pages/LandingPage.tsx:407
+msgid "Start creating"
+msgstr ""
+
+#: src/sidebar/StepProgressStrip.tsx:43
+msgid "Step {stepNumber} of {totalSteps}: {stepLabel}. Hide all steps"
+msgstr ""
+
+#: src/sidebar/StepProgressStrip.tsx:44
+msgid "Step {stepNumber} of {totalSteps}: {stepLabel}. Show all steps"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:396
+msgid "Step by step creation, easy to use even for newcomers"
+msgstr ""
+
+#: src/sidebar/StepProgressStrip.tsx:58
+msgid "Steps"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:126
+msgid "Stop"
+msgstr ""
+
+#: src/generator/components/Final.tsx:228
+msgid "Take it to the table"
+msgstr ""
+
+#: src/generator/components/Final.tsx:283
+msgid "The download didn't work"
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:128
+msgid "Thin-bloods can only begin at 14th generation."
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:382
+msgid "Total experience"
+msgstr ""
+
+#: src/generator/steps.ts:48
+msgid "Touchstones"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:177
+msgid "Try again"
+msgstr ""
+
+#: src/components/QuickNavigator.tsx:130
+msgid "Try the download again."
+msgstr ""
+
+#: src/character_sheet/sections/TopData.tsx:278
+#: src/character_sheet/sections/TopData.tsx:283
+msgid "Unnamed Character"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:419
+msgid "Use free-edit or XP-spending mode to grow your character"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:397
+msgid "Use without an account: Your character is saved in your browser"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:467
+msgid "Walkthroughs, tips and visual references for every part of Progeny."
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:104
+msgid "Write Disciplines, Merits, Loresheets and more for your chronicle."
+msgstr ""
+
+#: src/character_sheet/CharacterSheet.tsx:227
+msgid "XP"
+msgstr ""
+
+#: src/components/AppTopbar.tsx:45
+msgid "You are back in your superadmin account."
+msgstr ""
+
+#: src/pages/LandingPage.tsx:250
+msgid "Your account"
+msgstr ""
+
+#: src/pages/LandingPage.tsx:437
+msgid "Your account saves your characters, arranges them into coteries and shares read-only versions with your friends. Account features, like all of Progeny, are completely free."
+msgstr ""
+
+#: src/generator/components/GenerationPicker.tsx:129
+msgid "Your generation sets your starting Blood Potency and bonus XP."
+msgstr ""
+
+#: src/generator/components/Final.tsx:98
+msgid "Your Kindred Awaits"
+msgstr ""
+
+#: src/pages/HomebrewPage.tsx:186
+msgid "Your workbench is empty."
+msgstr ""

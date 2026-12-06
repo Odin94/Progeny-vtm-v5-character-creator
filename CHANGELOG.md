@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- Keep navigation, creator file import, Homebrew editors, and admin user actions reachable on small screens.
+
+- Refresh the feature guide screenshots and add guides for Homebrew, loresheets, notes, dice settings, and the quick navigator.
+
+- Make dice modifier rows clickable across their full width, fix the 3D dice context menu, and move Sort dice and Remove dice next to the roll controls.
+
+- Restore custom notes for discipline powers, merits, and flaws in every sheet mode.
+
+- Show coterie dossiers side by side when space allows, simplify creator and homebrew controls, speed up sheet mode switches, and keep legacy dice visible in the roller.
+
+- Add character downloads and VTT exports to the quick navigator, make loresheet tiers clickable, and soften accents across the creator and sheet.
+
+- Resume unfinished Attribute picks after a reload, recalculate starting XP when generation changes, and preserve learned powers, rituals, and ceremonies when revisiting creator choices.
+
+- Restore Progeny’s gothic redesign with quieter shared controls, a scannable clan catalog, a character sheet that uses the chosen clan color for key details, and a compact account roster.
+- Bring back the red ankh and clan cards, add a clan-colored glow to the sheet, flatten pip and Hunger markers, show available XP first, and move Sign Out to the right on the account page.
+- Simplify the start page actions, keep the creator dossier visible on laptops, and soften player name tags and clan accents in coteries.
+- Add a quick navigator (Ctrl+K / ⌘K) for jumping to pages, coteries and homebrew collections, right-click menus on characters, coteries and homebrew lists, and drag-and-drop or paste for JSON and image uploads.
 - Add a Reset to default button to the 3D dice throw settings.
 - Angle sorted dice faces slightly toward the camera so every die in the grid reads evenly, without the bright environment flare that rolled dice keep.
 - Open the dice roller without rerendering the whole sheet, and prepare WebGL in idle time after the controls paint. Keep sorting manual after rerolls, and allow Sort dice to finish and arrange an active roll immediately.

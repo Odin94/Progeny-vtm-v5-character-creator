@@ -1,9 +1,16 @@
 import { configDefaults, defineConfig } from "vitest/config"
+import { lingui } from "@lingui/vite-plugin"
 import react from "@vitejs/plugin-react"
 import { resolve } from "path"
 
 export default defineConfig({
     plugins: [
+        lingui({
+            cwd: __dirname,
+            macroTransform: true,
+            failOnMissing: true,
+            failOnCompileError: true
+        }),
         react({
             jsxImportSource: "@emotion/react",
             babel: {

@@ -1,13 +1,14 @@
 import { Input, InputProps, MantineTheme, parseThemeColor } from "@mantine/core"
 
 const getFocusBorderColor = (theme: MantineTheme, color: unknown) => {
-    const focusColor = typeof color === "string" ? color : theme.primaryColor
+    const defaultColor = "var(--pg-surface-focus, var(--mantine-primary-color-filled))"
+    if (typeof color !== "string") return defaultColor
 
     try {
-        const parsed = parseThemeColor({ color: focusColor, theme })
+        const parsed = parseThemeColor({ color, theme })
         return parsed.variable ? `var(${parsed.variable})` : parsed.value
     } catch {
-        return "var(--mantine-primary-color-filled)"
+        return defaultColor
     }
 }
 
