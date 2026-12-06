@@ -103,6 +103,8 @@ const CharacterNotesControl = memo(
 
                 <Modal
                     opened={notesOpened}
+                    // html reserves a stable scrollbar gutter; avoid adding a second body gap.
+                    removeScrollProps={{ removeScrollBar: false }}
                     onClose={closeNotes}
                     size="min(80rem, calc(100vw - 2rem))"
                     centered
@@ -244,6 +246,7 @@ const CharacterNotesControl = memo(
 
                 <Modal
                     opened={historyOpened}
+                    removeScrollProps={{ removeScrollBar: false }}
                     onClose={closeHistory}
                     title={
                         <Group gap="sm">

@@ -1212,6 +1212,8 @@ const CoteriePage = ({ coterieId }: CoteriePageProps) => {
 
             <Modal
                 opened={notesOpened}
+                // html reserves a stable scrollbar gutter; avoid adding a second body gap.
+                removeScrollProps={{ removeScrollBar: false }}
                 onClose={closeNotes}
                 size={
                     desktopChatDocked
@@ -1364,6 +1366,7 @@ const CoteriePage = ({ coterieId }: CoteriePageProps) => {
 
             <Modal
                 opened={historyOpened}
+                removeScrollProps={{ removeScrollBar: false }}
                 onClose={() => setHistoryOpened(false)}
                 title="Version history"
                 centered
