@@ -19,7 +19,7 @@ import {
 } from "~/data/Ceremonies"
 import { SheetOptions } from "../CharacterSheet"
 import DisciplineSelectModal from "../components/DisciplineSelectModal"
-import DisciplinePowerCard, { RouseCost } from "../components/DisciplinePowerCard"
+import DisciplinePowerCard, { DicePool, RouseCost } from "../components/DisciplinePowerCard"
 import Pips from "../components/Pips"
 import HomebrewBadge from "~/components/HomebrewBadge"
 import CustomDisciplineModal from "../components/CustomDisciplineModal"
@@ -500,7 +500,7 @@ const Disciplines = ({ options }: DisciplinesProps) => {
                 {details}
                 <div className={classes.cardFoot}>
                     {item.dicePool ? (
-                        <span className={classes.dicePool}>{item.dicePool}</span>
+                        <DicePool dicePool={item.dicePool} character={character} />
                     ) : (
                         <span />
                     )}

@@ -1619,3 +1619,24 @@
 .backgroundOption:active {
     transform: scale(var(--pg-press-scale));
 }
+
+.dicePool[data-roll] {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline dotted var(--pg-ink-4);
+    text-underline-offset: 3px;
+}
+
+.dicePool[data-roll]:hover {
+    color: var(--pg-accent);
+}
+
+.dicePool[data-roll]:focus-visible {
+    outline: 2px solid var(--pg-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+}

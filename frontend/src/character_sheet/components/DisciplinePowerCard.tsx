@@ -1,8 +1,12 @@
 import { Text, Textarea, Tooltip } from "@mantine/core"
 import type { MouseEvent, ReactNode } from "react"
-import { Power } from "~/data/Disciplines"
+import { disciplines, Power } from "~/data/Disciplines"
 import { Character } from "~/data/Character"
 import { getValueForKey } from "~/generator/utils"
+import { attributesKeySchema } from "~/data/Attributes"
+import { skillsKeySchema } from "~/data/Skills"
+import { useCharacterSheetStore, type SelectedDicePool } from "../stores/characterSheetStore"
+import { useDiceRollModalStore } from "../stores/diceRollModalStore"
 import classes from "../sheet.module.css"
 import HomebrewBadge from "~/components/HomebrewBadge"
 
@@ -79,16 +83,94 @@ export const RouseCost = ({ count }: { count: number }) => (
     </span>
 )
 
-const DicePool = ({ dicePool, character }: { dicePool: string; character?: Character }) => {
+export const resolveDicePool = (text: string, character: Character): SelectedDicePool | null => {
+    const pool: SelectedDicePool = {
+        attribute: null,
+        secondAttribute: null,
+        skill: null,
+        discipline: null,
+        selectedSpecialties: [],
+        bloodSurge: false,
+        selectedDisciplinePowers: [],
+        selectedMeritFlaws: []
+    }
+    const disciplineNames = new Set([
+        ...Object.keys(disciplines),
+        ...character.disciplines.map((power) => power.discipline.toLowerCase()),
+        ...Object.values(character.customDisciplines).map((discipline) =>
+            discipline.name.toLowerCase()
+        )
+    ])
+    for (const component of text.split("+")) {
+        const alternatives = component.split("/").map((part) => part.trim().toLowerCase())
+        if (
+            alternatives.some(
+                (name) =>
+                    !attributesKeySchema.safeParse(name).success &&
+                    !skillsKeySchema.safeParse(name).success &&
+                    !disciplineNames.has(name)
+            )
+        )
+            return null
+        const name = alternatives.reduce((best, candidate) =>
+            getValueForKey(candidate, character) > getValueForKey(best, character)
+                ? candidate
+                : best
+        )
+        const attribute = attributesKeySchema.safeParse(name)
+        const skill = skillsKeySchema.safeParse(name)
+        if (attribute.success) {
+            if (!pool.attribute) pool.attribute = attribute.data
+            else if (!pool.secondAttribute && !pool.skill && !pool.discipline)
+                pool.secondAttribute = attribute.data
+            else return null
+        } else if (skill.success) {
+            if (pool.skill || pool.discipline || pool.secondAttribute) return null
+            pool.skill = skill.data
+        } else {
+            if (pool.skill || pool.discipline || pool.secondAttribute) return null
+            pool.discipline = name
+        }
+    }
+    return pool
+}
+
+export const DicePool = ({
+    dicePool,
+    character,
+    interactive = true
+}: {
+    dicePool: string
+    character?: Character
+    interactive?: boolean
+}) => {
     const values = character ? calculateDicePoolValues(dicePool, character) : null
+    const pool = character && interactive ? resolveDicePool(dicePool, character) : null
+    const content = pool ? (
+        <button
+            type="button"
+            className={classes.dicePool}
+            data-roll
+            aria-label={`Roll ${dicePool}`}
+            onClick={(event) => {
+                event.stopPropagation()
+                useCharacterSheetStore.getState().setSelectedDicePool(pool)
+                useDiceRollModalStore.getState().openSelectedPool()
+            }}
+        >
+            {dicePool}
+        </button>
+    ) : (
+        <span className={classes.dicePool} data-help={values ? true : undefined}>
+            {dicePool}
+        </span>
+    )
     return values ? (
         <Tooltip label={values} withArrow>
-            <span className={classes.dicePool} data-help>
-                {dicePool}
-            </span>
+            {content}
         </Tooltip>
     ) : (
-        <span className={classes.dicePool}>{dicePool}</span>
+        content
     )
 }
 
@@ -168,7 +250,11 @@ const DisciplinePowerCard = ({
             ) : null}
             <div className={classes.cardFoot}>
                 {hasDicePool ? (
-                    <DicePool dicePool={power.dicePool} character={character} />
+                    <DicePool
+                        dicePool={power.dicePool}
+                        character={character}
+                        interactive={!inModal}
+                    />
                 ) : (
                     <span />
                 )}
