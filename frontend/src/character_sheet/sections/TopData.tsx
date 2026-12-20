@@ -310,14 +310,10 @@ const TopData = ({ options }: TopDataProps) => {
                             <NumberInput
                                 aria-label={t`Generation`}
                                 value={generationField.value}
-                                onChange={(value) => {
-                                    const numValue =
-                                        typeof value === "string"
-                                            ? parseInt(value) || 0
-                                            : value || 0
-                                    generationField.onChange(numValue)
-                                }}
+                                onChange={generationField.onChange}
                                 min={0}
+                                max={Number.MAX_SAFE_INTEGER}
+                                allowDecimal={false}
                                 size="sm"
                                 color={primaryColor}
                             />
@@ -369,6 +365,8 @@ const TopData = ({ options }: TopDataProps) => {
                                             value={experienceSpentField.value}
                                             onChange={experienceSpentField.onChange}
                                             min={0}
+                                            max={Number.MAX_SAFE_INTEGER}
+                                            allowDecimal={false}
                                             size="sm"
                                             hideControls
                                             color={primaryColor}
@@ -383,6 +381,8 @@ const TopData = ({ options }: TopDataProps) => {
                                         value={experienceField.value}
                                         onChange={experienceField.onChange}
                                         min={0}
+                                        max={Number.MAX_SAFE_INTEGER}
+                                        allowDecimal={false}
                                         size="sm"
                                         hideControls
                                         color={primaryColor}

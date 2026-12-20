@@ -14,9 +14,14 @@ export const getGenerationExperience = (
         return { experience: character.experience, generationBonusXp: character.generationBonusXp }
     }
     const previousBonus = Math.min(character.experience, character.generationBonusXp ?? 0)
-    const generationBonusXp = getGenerationBonusXp(generation)
+    const earnedXp = character.experience - previousBonus
+    // Only track the grant that fits, so a later change can't subtract earned XP.
+    const generationBonusXp = Math.min(
+        getGenerationBonusXp(generation),
+        Number.MAX_SAFE_INTEGER - earnedXp
+    )
     return {
-        experience: character.experience - previousBonus + generationBonusXp,
+        experience: earnedXp + generationBonusXp,
         generationBonusXp
     }
 }

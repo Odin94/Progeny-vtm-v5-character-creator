@@ -110,6 +110,13 @@ describe("GenerationPicker", () => {
         expect(getCharacterWithGeneration(updated, 13)).toBe(updated)
     })
 
+    it("keeps a generation change at the safe integer limit reversible", () => {
+        const character = { ...getEmptyCharacter(), experience: Number.MAX_SAFE_INTEGER - 2 }
+        const updated = getCharacterWithGeneration(character, 10)
+        expect(updated).toMatchObject({ experience: Number.MAX_SAFE_INTEGER, generationBonusXp: 2 })
+        expect(getCharacterWithGeneration(updated, 14).experience).toBe(character.experience)
+    })
+
     it("does not subtract XP with no recorded grant", () => {
         const character = { ...getEmptyCharacter(), generation: 10, experience: 7 }
 

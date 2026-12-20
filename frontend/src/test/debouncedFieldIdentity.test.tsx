@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { rememberCharacterDraft, retainCharacterDraftIdentity } from "~/utils/characterDraft"
-import { getEmptyCharacter, type Character } from "~/data/Character"
+import { characterSchema, getEmptyCharacter, type Character } from "~/data/Character"
 import {
     useDebouncedUncontrolledNumberField,
     useDebouncedUncontrolledStringField
@@ -45,6 +45,55 @@ describe("delayed character field identity", () => {
             expect(recovered.description).toBe("Private A edit")
         }
     )
+    it.each([
+        ["1000000000000000000", Number.MAX_SAFE_INTEGER],
+        [1e18, Number.MAX_SAFE_INTEGER],
+        [3.7, 3],
+        ["", 0],
+        [-1, 0],
+        [42, 42]
+    ] as const)("keeps %s safe to reload even before blur", (input, expected) => {
+        let current = getEmptyCharacter()
+        const { result } = renderHook(() =>
+            useDebouncedUncontrolledNumberField({
+                character: current,
+                setCharacter: (update) => {
+                    current = typeof update === "function" ? update(current) : update
+                },
+                field: "experience"
+            })
+        )
+        act(() => result.current.onChange(input))
+        expect(result.current.value).toBe(expected)
+        act(() => vi.advanceTimersByTime(200))
+        expect(characterSchema.parse(JSON.parse(JSON.stringify(current))).experience).toBe(expected)
+    })
+
+    it("clamps spent XP before writing the nested field and retains other trackers", () => {
+        let current = getEmptyCharacter()
+        current.ephemeral.hunger = 3
+        const { result } = renderHook(() =>
+            useDebouncedUncontrolledNumberField({
+                character: current,
+                setCharacter: (update) => {
+                    current = typeof update === "function" ? update(current) : update
+                },
+                field: "ephemeral.experienceSpent",
+                getValue: (character) => character.ephemeral.experienceSpent,
+                updateFn: (character, experienceSpent) => ({
+                    ...character,
+                    ephemeral: { ...character.ephemeral, experienceSpent }
+                })
+            })
+        )
+        act(() => result.current.onChange("99999999999999999999"))
+        act(() => vi.advanceTimersByTime(200))
+        expect(characterSchema.parse(current).ephemeral).toMatchObject({
+            hunger: 3,
+            experienceSpent: Number.MAX_SAFE_INTEGER
+        })
+    })
+
     it("guards the functional updater even when a memoized field has not rerendered", () => {
         let current = { ...getEmptyCharacter(), id: "A", name: "A" }
         const { result } = renderHook(() =>

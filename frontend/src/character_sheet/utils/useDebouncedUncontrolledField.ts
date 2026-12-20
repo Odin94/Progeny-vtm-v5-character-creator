@@ -163,7 +163,9 @@ export const useDebouncedUncontrolledNumberField = ({
     const onChange = useCallback(
         (nextValue: string | number) => {
             const parsed = typeof nextValue === "string" ? parseInt(nextValue, 10) : nextValue
-            result.onChange(Math.max(0, Number.isNaN(parsed) ? 0 : parsed))
+            // Mantine can emit oversized numbers as strings before its blur clamp.
+            const integer = Number.isNaN(parsed) ? 0 : Math.trunc(parsed)
+            result.onChange(Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, integer)))
         },
         [result.onChange]
     )
