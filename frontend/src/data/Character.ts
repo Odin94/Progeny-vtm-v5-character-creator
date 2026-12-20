@@ -407,12 +407,16 @@ export const applyCharacterCompatibilityPatches = (parsed: Record<string, unknow
             predatorType["pickedMeritsAndFlaws"] = []
         }
     }
-    if (!parsed["availableDisciplineNames"]) {
-        // backwards compatibility for characters that were saved before Caitiff were added
-        const clan = clanNameSchema.parse(parsed["clan"])
-        const clanDisciplines = clans[clan].nativeDisciplines
-
-        parsed["availableDisciplineNames"] = Array.from(new Set(clanDisciplines))
+    if (parsed["availableDisciplineNames"] == null) {
+        // Legacy drafts can have no clan yet. Keep unknown names for field-level
+        // validation and repair instead of throwing an anonymous union error here.
+        const homebrew = characterSchema.shape.homebrewClan.safeParse(parsed["homebrewClan"]).data
+        const clan = clanNameSchema.safeParse(parsed["clan"]).data
+        if (parsed["clan"] == null || (homebrew && !clan && parsed["clan"] === homebrew.name)) {
+            parsed["clan"] = ""
+        }
+        const native = homebrew?.nativeDisciplines ?? clans[clan ?? ""].nativeDisciplines
+        parsed["availableDisciplineNames"] = Array.from(new Set(native))
     }
     if (!parsed["notes"]) parsed["notes"] = ""
     if (!parsed["id"]) parsed["id"] = ""
@@ -498,12 +502,11 @@ export const patchV7ToV8Compatibility = (parsed: Record<string, unknown>): void 
 }
 
 export const patchV8ToV9Compatibility = (parsed: Record<string, unknown>): void => {
-    if (
-        (typeof parsed["version"] !== "number" || parsed["version"] < 9) &&
-        !parsed["disciplineLevels"]
-    ) {
+    // Some newer saves also lack ratings. Never overwrite stored dots, which
+    // can legitimately exceed the number of powers.
+    if (parsed["disciplineLevels"] == null) {
         const powers = Array.isArray(parsed["disciplines"])
-            ? (parsed["disciplines"] as Power[])
+            ? parsed["disciplines"].flatMap((entry) => powerSchema.safeParse(entry).data ?? [])
             : []
         parsed["disciplineLevels"] = getDisciplineLevelsFromPowers(powers)
     }

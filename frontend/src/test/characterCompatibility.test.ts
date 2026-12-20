@@ -88,26 +88,69 @@ describe("character compatibility patches", () => {
         expect(parsed.version).toBe(schemaVersion)
     })
 
-    it("preserves pre-v9 discipline ratings from their selected power counts", () => {
-        const parsed: Record<string, unknown> = {
+    it("loads an unversioned draft without a clan or discipline list", () => {
+        const parsed = {
             ...getEmptyCharacter(),
-            version: 8,
-            disciplines: [
-                disciplines.celerity.powers[0],
-                disciplines.celerity.powers[1],
-                disciplines.potence.powers[0]
-            ],
-            disciplineLevels: undefined
+            version: undefined,
+            clan: undefined,
+            availableDisciplineNames: undefined
         }
-
         applyCharacterCompatibilityPatches(parsed)
-
-        expect(parsed.disciplineLevels).toEqual({
-            "official:celerity": 2,
-            "official:potence": 1
+        expect(characterSchema.parse(parsed)).toMatchObject({
+            clan: "",
+            availableDisciplineNames: []
         })
-        expect(parsed.version).toBe(schemaVersion)
     })
+
+    it.each([8, 10, 11, schemaVersion])(
+        "rebuilds missing v%i discipline ratings from selected powers",
+        (version) => {
+            const parsed: Record<string, unknown> = {
+                ...getEmptyCharacter(),
+                version,
+                disciplines: [
+                    disciplines.celerity.powers[0],
+                    disciplines.celerity.powers[1],
+                    disciplines.potence.powers[0]
+                ],
+                disciplineLevels: undefined
+            }
+
+            applyCharacterCompatibilityPatches(parsed)
+
+            expect(parsed.disciplineLevels).toEqual({
+                "official:celerity": 2,
+                "official:potence": 1
+            })
+            expect(parsed.version).toBe(schemaVersion)
+        }
+    )
+
+    it("retains stored ratings even when they differ from power counts", () => {
+        const parsed = {
+            ...getEmptyCharacter(),
+            version: 10,
+            disciplineLevels: { "official:celerity": 3 }
+        }
+        applyCharacterCompatibilityPatches(parsed)
+        expect(parsed.disciplineLevels).toEqual({ "official:celerity": 3 })
+    })
+
+    it.each(["availableDisciplineNames", "disciplineLevels"])(
+        "keeps malformed %s values visible for repair",
+        (field) => {
+            for (const value of ["", false, 0]) {
+                const parsed: Record<string, unknown> = {
+                    ...getEmptyCharacter(),
+                    version: 8,
+                    [field]: value
+                }
+                applyCharacterCompatibilityPatches(parsed)
+                expect(parsed[field]).toBe(value)
+                expect(characterSchema.safeParse(parsed).success).toBe(false)
+            }
+        }
+    )
 
     it("adds empty custom-text maps to pre-v11 characters", () => {
         const parsed: Record<string, unknown> = {
@@ -181,6 +224,36 @@ describe("character compatibility patches", () => {
 
         expect(getCharacterExcludedPredatorTypes(character)).toEqual(["Alleycat"])
         expect(getCharacterExcludedMeritsAndFlaws(character)).toEqual(["Beautiful"])
+    })
+
+    it("recovers a legacy homebrew clan using its saved definition", () => {
+        const parsed = {
+            ...getEmptyCharacter(),
+            clan: "Moonborn",
+            availableDisciplineNames: undefined,
+            homebrewClan: {
+                name: "Moonborn",
+                summary: "",
+                description: "",
+                logo: "",
+                bane: "",
+                compulsion: "",
+                nativeDisciplines: ["auspex"],
+                excludedPredatorTypes: [],
+                excludedMeritsAndFlaws: [],
+                homebrewSource: {
+                    itemId: "clan-1",
+                    collectionId: "collection-1",
+                    collectionName: "Night Arts"
+                }
+            }
+        }
+        applyCharacterCompatibilityPatches(parsed)
+        expect(characterSchema.parse(parsed)).toMatchObject({
+            clan: "",
+            homebrewClan: parsed.homebrewClan,
+            availableDisciplineNames: ["auspex"]
+        })
     })
 
     it("uses Homebrew clan traits instead of the empty official clan", () => {

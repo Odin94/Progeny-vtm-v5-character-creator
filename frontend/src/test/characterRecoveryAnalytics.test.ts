@@ -10,6 +10,7 @@ import { previewCharacterRepair } from "~/utils/repairCharacter"
 import { useCharacterLocalStorage } from "~/hooks/useCharacterLocalStorage"
 import { characterApiResponseSchema } from "~/utils/characterApi"
 import { loadCharacterFromJson } from "~/components/LoadModal"
+import { CHARACTER_RECOVERY_KEY } from "~/modules/characterIntake"
 
 vi.mock("posthog-js", () => ({ default: { capture: vi.fn(), captureException: vi.fn() } }))
 let sequence = 0
@@ -98,6 +99,26 @@ describe("character recovery telemetry", () => {
         expect(posthog.captureException).toHaveBeenCalledWith(
             expect.any(Error),
             expect.objectContaining({ validation_source: "api", character_id: character.id })
+        )
+    })
+
+    it("identifies an unknown legacy clan and archives the untouched import for repair", async () => {
+        const raw = JSON.stringify({
+            ...getEmptyCharacter(),
+            version: undefined,
+            clan: "Unknown clan",
+            availableDisciplineNames: undefined
+        })
+        await expect(loadCharacterFromJson(raw)).rejects.toMatchObject({
+            issues: [expect.objectContaining({ path: ["clan"] })]
+        })
+        expect(JSON.parse(localStorage.getItem(CHARACTER_RECOVERY_KEY)!)[0].data).toBe(raw)
+        expect(posthog.captureException).toHaveBeenCalledWith(
+            expect.any(Error),
+            expect.objectContaining({
+                validation_phase: "schema",
+                validation_issues: [{ path: "clan", code: "invalid_union" }]
+            })
         )
     })
 
