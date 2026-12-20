@@ -11,6 +11,70 @@ import {
 import { getBasicTestCharacter } from "./testUtils"
 
 describe("MeritsAndFlawsPicker predator type merits and flaws", () => {
+    it("keeps a homebrew Beautiful distinct from the Siren grant even when changing types", () => {
+        const character = getBasicTestCharacter()
+        character.predatorType = {
+            name: "Siren",
+            pickedDiscipline: "presence",
+            pickedSpecialties: [],
+            pickedMeritsAndFlaws: []
+        }
+        const custom = {
+            name: "Beautiful",
+            type: "merit" as const,
+            level: 1,
+            summary: "",
+            excludes: [],
+            homebrewSource: { collectionId: "custom", collectionName: "Custom", itemId: "looks" }
+        }
+        character.merits = [custom]
+        const grants = getPredatorTypeMeritsByName(character)
+        expect(getResolvedMeritsAndFlaws(character).merits).toMatchObject([
+            { meritFlaw: custom, isFromPredatorType: false },
+            { meritFlaw: { name: "Beautiful", level: 2 }, isFromPredatorType: true }
+        ])
+        expect(isMeritFlawCoveredByPredatorTypeGrant(custom, grants)).toBe(false)
+        expect(getMeritFlawPointCost(custom, grants)).toBe(1)
+        expect(
+            adjustPickedMeritsAndFlawsForPredatorTypeChange(character, {
+                ...character.predatorType,
+                name: ""
+            }).merits
+        ).toEqual([custom])
+    })
+
+    it("applies a homebrew grant only to upgrades from the matching collection", () => {
+        const character = getBasicTestCharacter()
+        const grant = {
+            name: "Contacts",
+            type: "merit" as const,
+            level: 1,
+            summary: "",
+            excludes: [],
+            homebrewSource: { collectionId: "a", collectionName: "A", itemId: "contacts" }
+        }
+        character.predatorType = {
+            name: "",
+            pickedDiscipline: "",
+            pickedSpecialties: [],
+            pickedMeritsAndFlaws: [grant]
+        }
+        const upgrade = { ...grant, level: 3 }
+        const other = {
+            ...grant,
+            homebrewSource: { ...grant.homebrewSource, collectionId: "b", collectionName: "B" }
+        }
+        character.merits = [upgrade, other]
+        const grants = getPredatorTypeMeritsByName(character)
+        expect(grants.has("Contacts")).toBe(false)
+        expect(getMeritFlawPointCost(upgrade, grants)).toBe(2)
+        expect(getMeritFlawPointCost(other, grants)).toBe(1)
+        expect(getResolvedMeritsAndFlaws(character).merits).toMatchObject([
+            { meritFlaw: other, isFromPredatorType: false },
+            { meritFlaw: upgrade, isUpgradedFromPredatorType: true }
+        ])
+    })
+
     it("allows Beautiful to upgrade to full-cost Stunning", () => {
         const character = {
             ...getBasicTestCharacter(),

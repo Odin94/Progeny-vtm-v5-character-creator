@@ -1,6 +1,7 @@
 import type { Character, MeritFlaw } from "./Character"
 import { getLoresheetBonusMeritsAndFlaws } from "./loresheetBonuses"
 import { getCharacterPredatorType } from "~/data/predatorTypeOptions"
+import { getMeritFlawIdentity } from "~/utils/homebrewOptions"
 
 export type ResolvedMeritFlaw = {
     meritFlaw: MeritFlaw
@@ -42,22 +43,23 @@ export const addMeritFlawExclusions = (
 export const getCatalogMeritFlawName = (name: string) =>
     predatorTypeMeritFlawCatalogNameAliases.get(name) ?? name
 
+// Catalog aliases apply only to official items. A homebrew item can share their name.
+const getGrantKey = (item: Pick<MeritFlaw, "name" | "type" | "homebrewSource">) =>
+    item.homebrewSource ? getMeritFlawIdentity(item, item.type) : getCatalogMeritFlawName(item.name)
+
 export const isMeritFlawCoveredByPredatorTypeGrant = (
     meritFlaw: MeritFlaw,
     predatorTypeMeritsByName: Map<string, MeritFlaw>
 ) => {
-    const predatorTypeMeritFlaw = predatorTypeMeritsByName.get(
-        getCatalogMeritFlawName(meritFlaw.name)
-    )
+    const predatorTypeMeritFlaw = predatorTypeMeritsByName.get(getGrantKey(meritFlaw))
     return (
         predatorTypeMeritFlaw?.type === meritFlaw.type &&
         predatorTypeMeritFlaw.level >= meritFlaw.level
     )
 }
 
-const getMeritFlawKey = (
-    meritFlaw: Pick<MeritFlaw, "name" | "type"> & Partial<Pick<MeritFlaw, "text">>
-) => `${meritFlaw.type}:${getCatalogMeritFlawName(meritFlaw.name)}:${meritFlaw.text ?? ""}`
+const getMeritFlawKey = (meritFlaw: Pick<MeritFlaw, "name" | "type" | "homebrewSource" | "text">) =>
+    `${meritFlaw.type}:${getGrantKey(meritFlaw)}:${meritFlaw.text ?? ""}`
 
 export const getMeritFlawDisplayName = (
     meritFlaw: Pick<MeritFlaw, "name" | "text" | "homebrewSource">
@@ -114,8 +116,8 @@ export const getPredatorTypeMeritsByName = (character: Character): Map<string, M
 
     const byName = new Map<string, MeritFlaw>()
     byKey.forEach((meritFlaw) => {
-        byName.set(meritFlaw.name, meritFlaw)
-        byName.set(getCatalogMeritFlawName(meritFlaw.name), meritFlaw)
+        if (!meritFlaw.homebrewSource) byName.set(meritFlaw.name, meritFlaw)
+        byName.set(getGrantKey(meritFlaw), meritFlaw)
     })
 
     return byName
@@ -125,9 +127,7 @@ export const getMeritFlawPointCost = (
     meritFlaw: MeritFlaw,
     predatorTypeMeritsByName: Map<string, MeritFlaw>
 ): number => {
-    const predatorTypeMeritFlaw = predatorTypeMeritsByName.get(
-        getCatalogMeritFlawName(meritFlaw.name)
-    )
+    const predatorTypeMeritFlaw = predatorTypeMeritsByName.get(getGrantKey(meritFlaw))
     return Math.max(0, meritFlaw.level - (predatorTypeMeritFlaw?.level ?? 0))
 }
 
@@ -142,15 +142,12 @@ export const adjustPickedMeritsAndFlawsForPredatorTypeChange = (
     })
 
     const adjustMeritFlaw = (meritFlaw: MeritFlaw): MeritFlaw | null => {
-        const previousPredatorTypeMeritFlaw = previousPredatorTypeMeritsByName.get(
-            getCatalogMeritFlawName(meritFlaw.name)
-        )
+        const key = getGrantKey(meritFlaw)
+        const previousPredatorTypeMeritFlaw = previousPredatorTypeMeritsByName.get(key)
         if (!previousPredatorTypeMeritFlaw || previousPredatorTypeMeritFlaw.type !== meritFlaw.type)
             return meritFlaw
 
-        const nextPredatorTypeMeritFlaw = nextPredatorTypeMeritsByName.get(
-            getCatalogMeritFlawName(meritFlaw.name)
-        )
+        const nextPredatorTypeMeritFlaw = nextPredatorTypeMeritsByName.get(key)
         if (
             nextPredatorTypeMeritFlaw?.type === meritFlaw.type &&
             nextPredatorTypeMeritFlaw.level === previousPredatorTypeMeritFlaw.level

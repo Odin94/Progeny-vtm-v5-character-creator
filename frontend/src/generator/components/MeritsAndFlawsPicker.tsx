@@ -182,9 +182,9 @@ const MeritOrFlawCard = memo(
         const excludingItems = exclusionMap.get(meritOrFlaw.name) ?? []
         const isExcluded = excludingItems.length > 0
 
-        const meritInPredatorType = meritOrFlaw.homebrewSource
-            ? undefined
-            : predatorTypeMeritsByName.get(meritOrFlaw.name)
+        const meritInPredatorType = predatorTypeMeritsByName.get(
+            meritOrFlaw.homebrewSource ? meritFlawIdentity : meritOrFlaw.name
+        )
         const meritInPredatorTypeLevel = meritInPredatorType?.level ?? 0
         const isPicked = Boolean(alreadyPickedItem ?? meritInPredatorType)
         const isSingleTier = wholeCard && meritOrFlaw.cost.length === 1
