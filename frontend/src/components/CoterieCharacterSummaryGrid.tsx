@@ -264,23 +264,24 @@ const SectionTitle = ({ children }: { children: ReactNode }) => (
     <h4 className={classes.sectionTitle}>{children}</h4>
 )
 
-const Dossier = ({
+const DossierContent = ({
     member,
     character,
     vitals: liveVitals,
-    actions,
+    renderMemberActions,
     highlighted,
     onContextMenu
 }: {
     member: CoterieMemberResponse
     character: Character
     vitals?: CharacterVitals
-    actions?: ReactNode
+    renderMemberActions?: CoterieCharacterSummaryGridProps["renderMemberActions"]
     highlighted: boolean
     onContextMenu?: CoterieCharacterSummaryGridProps["onMemberContextMenu"]
 }) => {
     const clan = character.clan ? clans[character.clan] : null
     const playerName = getMemberPlayerName(member, character)
+    const actions = renderMemberActions?.(member, character)
     const disciplineGroups = getDisciplineGroups(character)
     const meritsAndFlaws = useMemo(() => {
         const { merits, flaws } = getResolvedMeritsAndFlaws(character)
@@ -625,27 +626,30 @@ const Dossier = ({
                                     const description = [item.summary, customInfo]
                                         .filter((text) => text?.trim())
                                         .join("\n\n")
+                                    const key = `${item.type}-${item.name}-${index}`
+                                    const trait = (
+                                        <span
+                                            key={key}
+                                            className={classes.trait}
+                                            data-kind={item.type}
+                                            tabIndex={description ? 0 : undefined}
+                                        >
+                                            {getMeritFlawDisplayName(item)}
+                                            <span className={classes.traitLevel}>{item.level}</span>
+                                        </span>
+                                    )
+                                    if (!description) return trait
                                     return (
                                         <Tooltip
-                                            key={`${item.type}-${item.name}-${index}`}
+                                            key={key}
                                             label={description}
-                                            disabled={!description}
                                             multiline
                                             maw={360}
                                             withArrow
                                             events={{ hover: true, focus: true, touch: true }}
                                             styles={{ tooltip: { whiteSpace: "pre-line" } }}
                                         >
-                                            <span
-                                                className={classes.trait}
-                                                data-kind={item.type}
-                                                tabIndex={description ? 0 : undefined}
-                                            >
-                                                {getMeritFlawDisplayName(item)}
-                                                <span className={classes.traitLevel}>
-                                                    {item.level}
-                                                </span>
-                                            </span>
+                                            {trait}
                                         </Tooltip>
                                     )
                                 })}
@@ -657,6 +661,8 @@ const Dossier = ({
         </article>
     )
 }
+
+const Dossier = memo(DossierContent)
 
 const CoterieCharacterSummaryGrid = ({
     members,
@@ -691,7 +697,7 @@ const CoterieCharacterSummaryGrid = ({
                         member={member}
                         character={character}
                         vitals={vitalsByCharacterId[member.characterId]}
-                        actions={renderMemberActions?.(member, character)}
+                        renderMemberActions={renderMemberActions}
                         highlighted={highlightedCharacterId === member.characterId}
                         onContextMenu={onMemberContextMenu}
                     />

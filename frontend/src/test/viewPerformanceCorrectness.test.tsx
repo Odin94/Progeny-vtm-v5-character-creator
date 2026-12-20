@@ -5,6 +5,7 @@ import UserProfileSection from "~/pages/sections/UserProfileSection"
 import CoterieCharacterSummaryGrid from "~/components/CoterieCharacterSummaryGrid"
 import { characterSchema, getEmptyCharacter } from "~/data/Character"
 import { getCharacterVitals } from "~/utils/characterVitals"
+import { getMeritFlawCustomTextKey } from "~/utils/customText"
 
 Object.defineProperty(window, "matchMedia", {
     value: vi.fn(() => ({
@@ -71,6 +72,7 @@ it("shows predator specialties and resolved grants on a coterie card", () => {
         ]
     }
     character.merits = [{ name: "Resources", level: 3, type: "merit", summary: "", excludes: [] }]
+    character.customText.meritFlaws[getMeritFlawCustomTextKey(character.merits[0])] = "Trust fund"
     render(
         <MantineProvider>
             <CoterieCharacterSummaryGrid
@@ -96,8 +98,52 @@ it("shows predator specialties and resolved grants on a coterie card", () => {
     expect(screen.getByText("Threats, Coercion")).toBeInTheDocument()
     expect(screen.getByText("Security")).toBeInTheDocument()
     expect(screen.getByText("Contacts")).toHaveTextContent("Contacts2")
+    expect(screen.getByText("Contacts")).not.toHaveAttribute("tabindex")
     expect(screen.getByText("Enemy")).toHaveAttribute("data-kind", "flaw")
+    expect(screen.getByText("Enemy")).toHaveAttribute("tabindex", "0")
     expect(screen.getByText("Resources")).toHaveTextContent("Resources3")
+    expect(screen.getByText("Resources")).toHaveAttribute("tabindex", "0")
+})
+
+it("updates only the changed dossier while keeping member actions and highlights current", () => {
+    const members = ["Alice", "Bob"].map((name) => ({
+        id: name,
+        characterId: name,
+        createdAt: "2026-10-03",
+        character: {
+            id: name,
+            name,
+            data: { ...getEmptyCharacter(), name },
+            version: 1,
+            createdAt: "2026-10-03",
+            updatedAt: "2026-10-03"
+        }
+    }))
+    const actions = vi.fn(({ characterId }: { characterId: string }) => (
+        <button>Remove {characterId}</button>
+    ))
+    const view = (hunger: number, highlight?: string, canRemove = true) => (
+        <MantineProvider>
+            <CoterieCharacterSummaryGrid
+                members={members}
+                vitalsByCharacterId={{
+                    Alice: { ...getCharacterVitals(getEmptyCharacter()), hunger }
+                }}
+                highlightedCharacterId={highlight}
+                renderMemberActions={canRemove ? actions : undefined}
+                emptyState={<p>No members</p>}
+            />
+        </MantineProvider>
+    )
+    const { rerender } = render(view(1))
+    actions.mockClear()
+    rerender(view(3))
+    expect(screen.getByLabelText("Hunger 3")).toBeInTheDocument()
+    expect(actions.mock.calls.map(([member]) => member.characterId)).toEqual(["Alice"])
+    expect(screen.getByText("Remove Bob")).toBeInTheDocument()
+    rerender(view(3, "Bob", false))
+    expect(screen.getByRole("article", { name: "Bob" })).toHaveAttribute("data-highlighted")
+    expect(screen.queryByText("Remove Bob")).not.toBeInTheDocument()
 })
 
 it("refreshes coterie live vitals without reparsing unchanged members and refreshes replaced members", () => {
