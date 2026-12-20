@@ -5,10 +5,12 @@ import { predatorDisciplineKey } from "./PredatorTypeRules"
 
 export const getCharacterPredatorType = (
     character: Pick<Character, "predatorType">
-): PredatorType =>
-    character.predatorType?.homebrew ??
-    PredatorTypes[character.predatorType?.name ?? ""] ??
-    PredatorTypes[""]
+): PredatorType => {
+    const predator = character.predatorType
+    if (predator?.homebrew) return predator.homebrew
+    const name = predator?.name ?? ""
+    return Object.hasOwn(PredatorTypes, name) ? PredatorTypes[name] : PredatorTypes[""]
+}
 
 export const getPredatorTypeKey = (predator: PredatorType) =>
     predator.homebrewSource

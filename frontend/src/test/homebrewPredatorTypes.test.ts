@@ -48,6 +48,21 @@ const withPredator = () => {
 }
 
 describe("homebrew predator types", () => {
+    it.each(["Unknown", "constructor", "toString"])(
+        "keeps saved grants for an unrecognized predator type named %s",
+        (name) => {
+            const character = getEmptyCharacter()
+            character.predatorType.name = name
+            character.predatorType.pickedMeritsAndFlaws = [
+                { name: "Contacts", level: 2, type: "merit", summary: "", excludes: [] }
+            ]
+            const { merits } = getResolvedMeritsAndFlaws(character)
+            expect(merits.map(({ meritFlaw }) => meritFlaw)).toEqual(
+                character.predatorType.pickedMeritsAndFlaws
+            )
+        }
+    )
+
     it("upgrades v11 official characters without inventing homebrew grants", () => {
         const original = getEmptyCharacter()
         original.predatorType.name = "Farmer"
