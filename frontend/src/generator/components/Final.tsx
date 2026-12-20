@@ -117,14 +117,14 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
     })
 
     const handleCharacterSheet = () => {
-        window.history.pushState({}, "", "/sheet")
-        window.location.reload()
+        // A pushState followed by reload starts the router's lazy imports and
+        // immediately cancels them, triggering Vite's preload recovery.
+        window.location.assign("/sheet")
     }
 
     const handleOpenFeatures = () => {
         trackFeatureGuideOpened("character-creation-complete")
-        window.history.pushState({}, "", "/features")
-        window.location.reload()
+        window.location.assign("/features")
     }
 
     const handleDownloadPDF = async () => {
