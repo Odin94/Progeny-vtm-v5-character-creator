@@ -493,7 +493,9 @@ const DisciplinesPicker = ({
                             ) : null}
                         </span>
                         <span className={classes.tomeMeta}>
-                            {pickedPowerCount > 0 ? `${pickedPowerCount} picked` : null}
+                            {pickedPowerCount > 0 ? (
+                                <span key={pickedPowerCount}>{`${pickedPowerCount} picked`}</span>
+                            ) : null}
                             <Dots filled={pickedPowerCount} total={slotCount} size="lg" />
                         </span>
                     </span>

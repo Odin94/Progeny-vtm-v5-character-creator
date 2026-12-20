@@ -167,12 +167,14 @@ const Final = ({ character, setCharacter, setSelectedStep, onCharacterReset }: F
         pdfStage === "loading" ? (
             <>
                 <Dots filled={1} total={2} />
-                {t`Loading the sheet…`}
+                <span key="loading">{t`Loading the sheet…`}</span>
             </>
         ) : pdfStage === "filling" ? (
             <>
                 <Dots filled={2} total={2} />
-                {charName ? t`Filling in ${charName}…` : t`Filling in your character…`}
+                <span key="filling">
+                    {charName ? t`Filling in ${charName}…` : t`Filling in your character…`}
+                </span>
             </>
         ) : pdfStage === "done" ? (
             t`PDF ready`
