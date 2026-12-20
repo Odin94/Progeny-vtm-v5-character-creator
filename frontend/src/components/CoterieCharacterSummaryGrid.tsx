@@ -8,9 +8,9 @@ import { attributesKeySchema } from "~/data/Attributes"
 import { type Character } from "~/data/Character"
 import { clans } from "~/data/Clans"
 import { disciplines } from "~/data/Disciplines"
-import { getMeritFlawDisplayName } from "~/data/meritsAndFlawsResolution"
+import { getMeritFlawDisplayName, getResolvedMeritsAndFlaws } from "~/data/meritsAndFlawsResolution"
 import type { DisciplineName } from "~/data/NameSchemas"
-import { skillsKeySchema } from "~/data/Skills"
+import type { SkillsKey } from "~/data/Skills"
 import { upcase } from "~/generator/utils"
 import type { CoterieMemberResponse } from "~/utils/api"
 import { parseCharacterData } from "~/utils/characterData"
@@ -282,7 +282,23 @@ const Dossier = ({
     const clan = character.clan ? clans[character.clan] : null
     const playerName = getMemberPlayerName(member, character)
     const disciplineGroups = getDisciplineGroups(character)
-    const meritsAndFlaws = [...character.merits, ...character.flaws]
+    const meritsAndFlaws = useMemo(() => {
+        const { merits, flaws } = getResolvedMeritsAndFlaws(character)
+        return [...merits, ...flaws].map(({ meritFlaw }) => meritFlaw)
+    }, [character])
+    const specialtiesBySkill = useMemo(() => {
+        const grouped = new Map<SkillsKey, string[]>()
+        for (const { skill, name } of [
+            ...character.skillSpecialties,
+            ...character.predatorType.pickedSpecialties
+        ]) {
+            if (!name.trim()) continue
+            const names = grouped.get(skill) ?? []
+            names.push(name)
+            grouped.set(skill, names)
+        }
+        return grouped
+    }, [character.skillSpecialties, character.predatorType.pickedSpecialties])
     const vitals = liveVitals ?? getCharacterVitals(character)
     const maxHealth = Math.max(0, Math.min(10, vitals.maxHealth))
     const superficialDamage = Math.max(0, Math.min(maxHealth, vitals.superficialDamage))
@@ -483,9 +499,9 @@ const Dossier = ({
                         <SectionTitle>Skills</SectionTitle>
                         <div className={classes.ratingColumns}>
                             {skillGroups.map((group) => {
-                                const nonZeroSkills = group.items.filter(
+                                const visibleSkills = group.items.filter(
                                     (skill) =>
-                                        (character.skills[skillsKeySchema.parse(skill)] ?? 0) > 0
+                                        character.skills[skill] > 0 || specialtiesBySkill.has(skill)
                                 )
 
                                 return (
@@ -493,31 +509,19 @@ const Dossier = ({
                                         <span className={classes.ratingGroupLabel}>
                                             {group.label}
                                         </span>
-                                        {nonZeroSkills.length > 0 ? (
-                                            nonZeroSkills.map((skill) => {
-                                                const specialties =
-                                                    character.skillSpecialties.filter(
-                                                        (specialty) => specialty.skill === skill
-                                                    )
+                                        {visibleSkills.length > 0 ? (
+                                            visibleSkills.map((skill) => {
+                                                const specialties = specialtiesBySkill.get(skill)
 
                                                 return (
                                                     <div key={skill}>
                                                         <RatingRow
                                                             label={skill}
-                                                            value={
-                                                                character.skills[
-                                                                    skillsKeySchema.parse(skill)
-                                                                ] ?? 0
-                                                            }
+                                                            value={character.skills[skill]}
                                                         />
-                                                        {specialties.length > 0 ? (
+                                                        {specialties ? (
                                                             <div className={classes.specialty}>
-                                                                {specialties
-                                                                    .map(
-                                                                        (specialty) =>
-                                                                            specialty.name
-                                                                    )
-                                                                    .join(", ")}
+                                                                {specialties.join(", ")}
                                                             </div>
                                                         ) : null}
                                                     </div>

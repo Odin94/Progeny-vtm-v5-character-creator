@@ -52,6 +52,54 @@ it("submits the current local nickname draft and resets cancel/reopen and extern
     rerender(view(true, "Externally updated"))
     expect(screen.getByDisplayValue("Externally updated")).toBeInTheDocument()
 })
+it("shows predator specialties and resolved grants on a coterie card", () => {
+    const character = getEmptyCharacter()
+    character.skills.intimidation = 2
+    character.skillSpecialties = [{ skill: "intimidation", name: "Threats" }]
+    character.predatorType = {
+        name: "Extortionist",
+        pickedDiscipline: "dominate",
+        pickedSpecialties: [
+            { skill: "intimidation", name: "Coercion" },
+            { skill: "intimidation", name: "" },
+            { skill: "larceny", name: "Security" }
+        ],
+        pickedMeritsAndFlaws: [
+            { name: "Contacts", level: 2, type: "merit", summary: "", excludes: [] },
+            { name: "Resources", level: 1, type: "merit", summary: "", excludes: [] },
+            { name: "Enemy", level: 2, type: "flaw", summary: "Police", excludes: [] }
+        ]
+    }
+    character.merits = [{ name: "Resources", level: 3, type: "merit", summary: "", excludes: [] }]
+    render(
+        <MantineProvider>
+            <CoterieCharacterSummaryGrid
+                members={[
+                    {
+                        id: "member",
+                        characterId: "character",
+                        createdAt: "2026-10-03",
+                        character: {
+                            id: "character",
+                            name: "Vampire",
+                            data: character,
+                            version: 1,
+                            createdAt: "2026-10-03",
+                            updatedAt: "2026-10-03"
+                        }
+                    }
+                ]}
+                vitalsByCharacterId={{}}
+            />
+        </MantineProvider>
+    )
+    expect(screen.getByText("Threats, Coercion")).toBeInTheDocument()
+    expect(screen.getByText("Security")).toBeInTheDocument()
+    expect(screen.getByText("Contacts")).toHaveTextContent("Contacts2")
+    expect(screen.getByText("Enemy")).toHaveAttribute("data-kind", "flaw")
+    expect(screen.getByText("Resources")).toHaveTextContent("Resources3")
+})
+
 it("refreshes coterie live vitals without reparsing unchanged members and refreshes replaced members", () => {
     const character = { ...getEmptyCharacter(), name: "Original Vampire" }
     const member = {
